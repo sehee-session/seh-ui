@@ -6,6 +6,8 @@ export { Spinner } from './spinner/spinner';
 export type { SpinnerSize } from './spinner/spinner';
 export { nested } from './styles/nested';
 export { vars } from './styles/theme.css';
+export { Tabs } from './tabs/tabs';
+export type { TabsVariant } from './tabs/tabs';
 export { Textarea } from './textarea/textarea';
 export type { TextareaSize, TextareaVariant } from './textarea/textarea';
 export { VisuallyHidden } from './visually-hidden/visually-hidden';
