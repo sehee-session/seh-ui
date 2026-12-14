@@ -1,5 +1,7 @@
 export { Button, buttonClassName } from './button/button';
 export type { ButtonSize, ButtonVariant } from './button/button';
+export { Confirm } from './confirm/confirm';
+export type { ConfirmVariant } from './confirm/confirm';
 export { Input } from './input/input';
 export type { InputSize, InputVariant } from './input/input';
 export { Spinner } from './spinner/spinner';
