@@ -32,9 +32,15 @@ export default defineConfig([
       'react/react-in-jsx-scope': 'off',
       'func-style': ['error', 'expression'],
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      'no-empty': ['error', { allowEmptyCatch: true }],
+      'no-duplicate-imports': ['error', { allowSeparateTypeImports: true }],
       '@typescript-eslint/no-unused-vars': [
         'error',
-        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+        },
       ],
     },
   },
