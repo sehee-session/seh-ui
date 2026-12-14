@@ -1,5 +1,7 @@
 export { Button, buttonClassName } from './button/button';
 export type { ButtonSize, ButtonVariant } from './button/button';
+export { ColorModeToggle } from './color-mode-toggle/color-mode-toggle';
+export type { ColorMode } from './color-mode-toggle/color-mode-toggle';
 export { Input } from './input/input';
 export type { InputSize, InputVariant } from './input/input';
 export { Spinner } from './spinner/spinner';
