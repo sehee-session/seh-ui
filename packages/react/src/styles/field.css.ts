@@ -38,9 +38,10 @@ export const fieldVariants = styleVariants({
         '&:focus-visible': {
           borderColor: vars.color.accent,
           outline: `2px solid ${vars.color.accent}`,
-          outlineOffset: '3px',
+          outlineOffset: '-1px',
         },
         [invalid]: { borderColor: vars.color.danger },
+        [`${invalid}:focus-visible`]: { outlineColor: vars.color.danger },
       },
     },
   ],
