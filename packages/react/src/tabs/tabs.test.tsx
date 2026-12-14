@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ComponentProps, useState } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { Tabs, type TabsVariant } from './tabs';
 import * as styles from './tabs.css';
 
@@ -106,6 +106,38 @@ describe('Tabs', () => {
     await userEvent.click(screen.getByRole('button', { name: 'B로' }));
     expectSelected('B');
   });
+
+  it('value를 주면 onValueChange도 있어야 한다', () => {
+    type RootProps = ComponentProps<typeof Tabs.Root>;
+
+    expectTypeOf<{ value: string }>().not.toExtend<RootProps>();
+    expectTypeOf<{ defaultValue: string }>().toExtend<RootProps>();
+  });
+
+  it.each(['b', 'none'])(
+    '선택된 탭에 들어갈 수 없으면(%s) 첫 활성 탭으로 들어간다',
+    async (defaultValue) => {
+      render(
+        <Tabs.Root defaultValue={defaultValue}>
+          <Tabs.List>
+            <Tabs.Tab value="a">A</Tabs.Tab>
+            <Tabs.Tab value="b" disabled>
+              B
+            </Tabs.Tab>
+            <Tabs.Tab value="c">C</Tabs.Tab>
+          </Tabs.List>
+        </Tabs.Root>,
+      );
+
+      await userEvent.tab();
+      expect(tab('A')).toHaveFocus();
+
+      await userEvent.keyboard('{ArrowRight}');
+      expectSelected('C');
+      expect(tab('C')).toHaveAttribute('tabindex', '0');
+      expect(tab('A')).toHaveAttribute('tabindex', '-1');
+    },
+  );
 
   it('Tab 키는 선택된 탭 하나에만 들렀다가 패널로 간다', async () => {
     renderTabs();

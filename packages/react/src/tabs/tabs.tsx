@@ -33,10 +33,17 @@ const join = (...classNames: (string | undefined)[]) =>
 
 type RootProps = Omit<ComponentProps<'div'>, 'defaultValue'> & {
   variant?: TabsVariant;
-  onValueChange?: (value: string) => void;
 } & (
-    | { value: string; defaultValue?: never }
-    | { value?: never; defaultValue: string }
+    | {
+        value: string;
+        defaultValue?: never;
+        onValueChange: (value: string) => void;
+      }
+    | {
+        value?: never;
+        defaultValue: string;
+        onValueChange?: (value: string) => void;
+      }
   );
 
 const Root = ({
@@ -106,6 +113,18 @@ const placeIndicator = (list: HTMLElement, indicator: HTMLElement) => {
   list.toggleAttribute('data-indicator', width > 0);
 };
 
+const syncTabStop = (list: HTMLElement) => {
+  const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const enabled = tabs.filter((tab) => !tab.disabled);
+  const stop =
+    enabled.find((tab) => tab.getAttribute('aria-selected') === 'true') ??
+    enabled[0];
+
+  tabs.forEach((tab) => {
+    tab.tabIndex = tab === stop ? 0 : -1;
+  });
+};
+
 const Indicator = () => {
   const { variant } = useTabs();
   const ref = useRef<HTMLSpanElement>(null);
@@ -115,6 +134,7 @@ const Indicator = () => {
     const list = indicator.parentElement!;
     const place = () => placeIndicator(list, indicator);
 
+    syncTabStop(list);
     place();
     if (typeof ResizeObserver === 'undefined') return;
 
