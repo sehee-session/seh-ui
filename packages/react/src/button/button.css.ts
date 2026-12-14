@@ -50,7 +50,7 @@ export const buttonSizes = styleVariants({
 
   md: {
     vars: {
-      [height]: `calc(${vars.size.xl} + ${vars.spacing.sm})`,
+      [height]: `calc(${vars.size.xl} * 1.25)`,
       [iconSize]: vars.size.md,
     },
     padding: `0 ${vars.spacing.md}`,
