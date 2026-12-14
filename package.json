@@ -7,6 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "pnpm build && pnpm -r --parallel run dev",
     "build": "pnpm -r run build",
     "typecheck": "tsc && pnpm -r run typecheck",
     "test": "vitest run",
