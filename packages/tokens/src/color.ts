@@ -1,7 +1,7 @@
 export const lightColor = {
-  bg: '#f6f7f8',
-  surface: '#eceef0',
-  border: '#d5d9dd',
+  bg: '#fafbfc',
+  surface: '#f2f4f5',
+  border: '#e1e4e8',
   text: '#1c2024',
   textDim: '#636a75',
   accent: '#0f766e',
