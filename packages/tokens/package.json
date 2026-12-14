@@ -1,0 +1,21 @@
+{
+  "name": "@seh-ui/tokens",
+  "version": "0.0.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "@seh-ui/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "dev": "vite build --watch --emptyOutDir false",
+    "typecheck": "tsc"
+  },
+  "sideEffects": false
+}

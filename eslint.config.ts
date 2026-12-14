@@ -1,0 +1,70 @@
+import js from '@eslint/js';
+import pluginReact from 'eslint-plugin-react';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
+
+const frameworkImports = {
+  group: [
+    'react-router',
+    'react-router/*',
+    'next',
+    'next/*',
+    '@tanstack/*',
+    '@base-ui/*',
+  ],
+  message: 'seh-ui는 특정 프레임워크와 Base UI에 묶이지 않는다.',
+};
+
+export default defineConfig([
+  globalIgnores(['**/dist/', '**/coverage/', '.claude/']),
+  {
+    files: ['**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
+    plugins: { js },
+    extends: ['js/recommended'],
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
+  },
+  tseslint.configs.recommended,
+  pluginReact.configs.flat.recommended,
+  {
+    settings: { react: { version: '19.2' } },
+    rules: {
+      'react/react-in-jsx-scope': 'off',
+      'func-style': ['error', 'expression'],
+      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      'no-empty': ['error', { allowEmptyCatch: true }],
+      'no-duplicate-imports': ['error', { allowSeparateTypeImports: true }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+        },
+      ],
+    },
+  },
+  {
+    files: ['packages/react/src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [frameworkImports] }],
+    },
+  },
+  {
+    files: ['packages/tokens/src/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            frameworkImports,
+            {
+              group: ['react', 'react-dom', '@vanilla-extract/*'],
+              message: 'tokens는 순수 TS 객체만 둔다.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+]);
