@@ -1,0 +1,12 @@
+{
+  "name": "@seh-ui/docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@seh-ui/react": "workspace:*"
+  }
+}
