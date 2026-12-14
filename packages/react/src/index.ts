@@ -1,5 +1,6 @@
 export { Button, buttonClassName } from './button/button';
 export type { ButtonSize, ButtonVariant } from './button/button';
+export { Feedback } from './feedback/feedback';
 export { Input } from './input/input';
 export type { InputSize, InputVariant } from './input/input';
 export { Spinner } from './spinner/spinner';
