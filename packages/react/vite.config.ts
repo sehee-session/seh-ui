@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
 import { defineConfig, type Plugin } from 'vite';
 
@@ -10,8 +12,28 @@ const ensureStylesheet = (): Plugin => ({
   },
 });
 
+const emitGlobalStylesheet = (): Plugin => {
+  const path = fileURLToPath(
+    new URL('./src/styles/global.css', import.meta.url),
+  );
+
+  return {
+    name: 'emit-global-stylesheet',
+    buildStart() {
+      this.addWatchFile(path);
+    },
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'global.css',
+        source: readFileSync(path, 'utf8'),
+      });
+    },
+  };
+};
+
 export default defineConfig({
-  plugins: [vanillaExtractPlugin(), ensureStylesheet()],
+  plugins: [vanillaExtractPlugin(), ensureStylesheet(), emitGlobalStylesheet()],
   build: {
     lib: { entry: 'src/index.ts', formats: ['es'], cssFileName: 'styles' },
     sourcemap: true,
