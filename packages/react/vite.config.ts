@@ -3,15 +3,6 @@ import { fileURLToPath } from 'node:url';
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
 import { defineConfig, type Plugin } from 'vite';
 
-const ensureStylesheet = (): Plugin => ({
-  name: 'ensure-stylesheet',
-  generateBundle(_, bundle) {
-    if (!bundle['styles.css']) {
-      this.emitFile({ type: 'asset', fileName: 'styles.css', source: '' });
-    }
-  },
-});
-
 const emitGlobalStylesheet = (): Plugin => {
   const path = fileURLToPath(
     new URL('./src/styles/global.css', import.meta.url),
@@ -33,7 +24,7 @@ const emitGlobalStylesheet = (): Plugin => {
 };
 
 export default defineConfig({
-  plugins: [vanillaExtractPlugin(), ensureStylesheet(), emitGlobalStylesheet()],
+  plugins: [vanillaExtractPlugin(), emitGlobalStylesheet()],
   build: {
     lib: { entry: 'src/index.ts', formats: ['es'], cssFileName: 'styles' },
     sourcemap: true,
