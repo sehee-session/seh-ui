@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
-import { defineConfig, type Plugin } from 'vite';
+import { defaultClientConditions, defineConfig, type Plugin } from 'vite';
 
 const emitGlobalStylesheet = (): Plugin => {
   const path = fileURLToPath(
@@ -24,6 +24,7 @@ const emitGlobalStylesheet = (): Plugin => {
 };
 
 export default defineConfig({
+  resolve: { conditions: ['@seh-ui/source', ...defaultClientConditions] },
   plugins: [vanillaExtractPlugin(), emitGlobalStylesheet()],
   build: {
     lib: { entry: 'src/index.ts', formats: ['es'], cssFileName: 'styles' },
