@@ -4,5 +4,5 @@
     "types": ["vite/client"],
     "noEmit": true
   },
-  "include": ["src"]
+  "include": ["src", "../react/vitest.setup.ts"]
 }

@@ -6,11 +6,26 @@ export default defineConfig({
   plugins: [vanillaExtractPlugin()],
   resolve: { conditions: ['@seh-ui/source', ...defaultClientConditions] },
   test: {
-    environment: 'jsdom',
-    pool: 'vmThreads',
-    include: ['packages/*/src/**/*.test.{ts,tsx}'],
-    setupFiles: ['./packages/react/vitest.setup.ts'],
     restoreMocks: true,
-    passWithNoTests: true,
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'dom',
+          environment: 'jsdom',
+          pool: 'vmThreads',
+          include: ['packages/*/src/**/*.test.{ts,tsx}'],
+          setupFiles: ['./packages/react/vitest.setup.ts'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'node',
+          environment: 'node',
+          include: ['packages/*/*.test.ts'],
+        },
+      },
+    ],
   },
 });
