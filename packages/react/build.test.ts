@@ -58,3 +58,20 @@ test('global.css는 링크 밑줄을 없애지 않는다', () => {
   expect(css).toContain(':where(a)');
   expect(css).not.toContain('text-decoration: none');
 });
+
+test('동작 줄이기 설정이면 Spinner 회전을 끈다', () => {
+  const styles = readCss('styles.css');
+  const keyframes = styles.match(
+    /@keyframes (\w+) \{\s*to \{\s*transform: rotate\(360deg\)/,
+  )?.[1];
+  const rotating = styles.match(
+    new RegExp(`(\\.\\w+) \\{[^}]*animation: ${keyframes} `),
+  )?.[1];
+
+  expect(rotating).toBeDefined();
+  expect(styles).toMatch(
+    new RegExp(
+      `prefers-reduced-motion: reduce\\) \\{\\s*\\${rotating} \\{\\s*animation: none`,
+    ),
+  );
+});
