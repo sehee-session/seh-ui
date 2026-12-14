@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build, type Rolldown } from 'vite';
-import { expect, test } from 'vitest';
+import { beforeAll, expect, test } from 'vitest';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 
-test('package.json의 exports가 가리키는 파일이 빌드에서 나온다', async () => {
+let files: Rolldown.RolldownOutput['output'];
+
+beforeAll(async () => {
   const result = await build({
     root,
     configFile: `${root}vite.config.ts`,
@@ -13,11 +15,39 @@ test('package.json의 exports가 가리키는 파일이 빌드에서 나온다',
     build: { write: false },
   });
   const outputs = [result].flat() as Rolldown.RolldownOutput[];
-  const files = outputs.flatMap(({ output }) =>
-    output.map(({ fileName }) => `./dist/${fileName}`),
-  );
+  files = outputs.flatMap(({ output }) => output) as typeof files;
+}, 30_000);
+
+const readCss = (fileName: string) => {
+  const file = files.find((output) => output.fileName === fileName);
+  return file?.type === 'asset' ? String(file.source) : '';
+};
+
+test('package.json의 exports가 가리키는 파일이 빌드에서 나온다', () => {
+  const fileNames = files.map(({ fileName }) => `./dist/${fileName}`);
   const { exports } = JSON.parse(readFileSync(`${root}package.json`, 'utf8'));
 
-  expect(files).toContain(exports['.'].default);
-  expect(files).toContain(exports['./styles.css']);
-}, 30_000);
+  expect(fileNames).toContain(exports['.'].default);
+  expect(fileNames).toContain(exports['./styles.css']);
+  expect(fileNames).toContain(exports['./global.css']);
+});
+
+test('global.css가 쓰는 변수는 모두 styles.css에 있다', () => {
+  const used = [...readCss('global.css').matchAll(/var\((--[\w-]+)\)/g)].map(
+    ([, name]) => name,
+  );
+  const styles = readCss('styles.css');
+
+  expect(used).not.toHaveLength(0);
+  expect(used.filter((name) => !styles.includes(`${name}:`))).toEqual([]);
+});
+
+test('data-theme과 OS 설정으로 테마가 바뀐다', () => {
+  const styles = readCss('styles.css');
+
+  expect(styles).toMatch(/\[data-theme=.?light.?\]/);
+  expect(styles).toMatch(/\[data-theme=.?dark.?\]/);
+  expect(styles).toMatch(
+    /prefers-color-scheme:\s*dark[^{]*\{\s*:root:not\(\[data-theme\]\)/,
+  );
+});
