@@ -59,19 +59,25 @@ test('global.css는 링크 밑줄을 없애지 않는다', () => {
   expect(css).not.toContain('text-decoration: none');
 });
 
-test('동작 줄이기 설정이면 Spinner 회전을 끈다', () => {
+test('동작 줄이기 설정이면 Spinner와 Icon의 회전을 끈다', () => {
   const styles = readCss('styles.css');
-  const keyframes = styles.match(
-    /@keyframes (\w+) \{\s*to \{\s*transform: rotate\(360deg\)/,
-  )?.[1];
-  const rotating = styles.match(
-    new RegExp(`(\\.\\w+) \\{[^}]*animation: ${keyframes} `),
-  )?.[1];
-
-  expect(rotating).toBeDefined();
-  expect(styles).toMatch(
-    new RegExp(
-      `prefers-reduced-motion: reduce\\) \\{\\s*\\${rotating} \\{\\s*animation: none`,
+  const rotations = [
+    ...styles.matchAll(
+      /@keyframes (\w+) \{\s*to \{\s*transform: rotate\(360deg\)/g,
     ),
+  ].map(([, name]) => name);
+  const rotating = rotations.map(
+    (name) =>
+      styles.match(new RegExp(`(\\.\\w+) \\{[^}]*animation: ${name} `))?.[1],
   );
+
+  expect(rotating).toHaveLength(2);
+  for (const selector of rotating) {
+    expect(selector).toBeDefined();
+    expect(styles).toMatch(
+      new RegExp(
+        `prefers-reduced-motion: reduce\\) \\{\\s*\\${selector} \\{\\s*animation: none`,
+      ),
+    );
+  }
 });
