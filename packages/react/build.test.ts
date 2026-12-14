@@ -51,3 +51,10 @@ test('data-theme과 OS 설정으로 테마가 바뀐다', () => {
     /prefers-color-scheme:\s*dark[^{]*\{\s*:root:not\(\[data-theme\]\)/,
   );
 });
+
+test('global.css는 링크 밑줄을 없애지 않는다', () => {
+  const css = readCss('global.css');
+
+  expect(css).toContain(':where(a)');
+  expect(css).not.toContain('text-decoration: none');
+});
