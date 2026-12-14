@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
-import { Spinner } from '../index';
+import { Button, Spinner } from '../index';
 import * as styles from './spinner.css';
 
 describe('Spinner', () => {
@@ -24,6 +24,17 @@ describe('Spinner', () => {
       'aria-hidden',
       'true',
     );
+  });
+
+  it('버튼 안에서 aria-hidden이면 버튼 이름에 섞이지 않는다', () => {
+    render(
+      <Button>
+        <Spinner aria-hidden />
+        저장
+      </Button>,
+    );
+
+    expect(screen.getByRole('button', { name: '저장' })).toBeInTheDocument();
   });
 
   it('기본 크기는 md이고 className을 함께 붙인다', () => {

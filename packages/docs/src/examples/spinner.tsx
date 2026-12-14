@@ -25,11 +25,11 @@ const SpinnerExample = () => (
     </div>
     <div style={row}>
       <Button disabled>
-        <Spinner label="저장하는 중" />
+        <Spinner aria-hidden />
         저장
       </Button>
       <Button variant="secondary" disabled>
-        <Spinner size="sm" />
+        <Spinner size="sm" aria-hidden />
         불러오기
       </Button>
     </div>
