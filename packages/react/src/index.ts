@@ -1,5 +1,7 @@
 export { Button, buttonClassName } from './button/button';
 export type { ButtonSize, ButtonVariant } from './button/button';
+export { Icon } from './icon/icon';
+export type { IconName, IconSize } from './icon/icon';
 export { Input } from './input/input';
 export type { InputSize, InputVariant } from './input/input';
 export { Select } from './select/select';
