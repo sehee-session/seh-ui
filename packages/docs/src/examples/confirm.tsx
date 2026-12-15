@@ -1,4 +1,4 @@
-import { Button, Confirm, vars } from '@seh-ui/react';
+import { Button, confirm, Confirm, ConfirmProvider, vars } from '@seh-ui/react';
 import { useState } from 'react';
 
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, 1000));
@@ -7,8 +7,20 @@ const ConfirmExample = () => {
   const [open, setOpen] = useState(false);
   const [result, setResult] = useState('아직 확인한 것이 없습니다.');
 
+  const publish = async () => {
+    const confirmed = await confirm.open({
+      title: '발행할까요?',
+      description: '발행하면 모두가 볼 수 있어요.',
+      confirmText: '발행하기',
+      onConfirm: wait,
+    });
+
+    setResult(confirmed ? '발행했습니다.' : '발행을 취소했습니다.');
+  };
+
   return (
     <>
+      <ConfirmProvider />
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: vars.spacing.sm }}>
         <Confirm
           trigger={<Button variant="danger">삭제</Button>}
@@ -21,6 +33,7 @@ const ConfirmExample = () => {
             setResult('삭제했습니다.');
           }}
         />
+        <Button onClick={publish}>confirm.open으로 열기</Button>
         <Button variant="secondary" onClick={() => setOpen(true)}>
           open으로 열기
         </Button>
