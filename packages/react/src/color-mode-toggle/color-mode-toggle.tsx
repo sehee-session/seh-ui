@@ -1,8 +1,16 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { Button } from '../button/button';
-import { MoonIcon, SunIcon } from './icons';
+import { Icon } from '../icon/icon';
 
-export type ColorMode = 'light' | 'dark';
+export type ColorMode = 'light' | 'dark' | 'system';
+
+const order: ColorMode[] = ['light', 'dark', 'system'];
+
+const labels: Record<ColorMode, string> = {
+  light: '라이트 모드로 전환',
+  dark: '다크 모드로 전환',
+  system: '기기 설정 따르기로 전환',
+};
 
 type ColorModeToggleProps = Omit<
   ComponentProps<typeof Button>,
@@ -12,21 +20,28 @@ type ColorModeToggleProps = Omit<
   onModeChange: (mode: ColorMode) => void;
   lightIcon?: ReactNode;
   darkIcon?: ReactNode;
+  systemIcon?: ReactNode;
 };
 
 export const ColorModeToggle = ({
   mode,
   onModeChange,
-  lightIcon = <SunIcon />,
-  darkIcon = <MoonIcon />,
+  lightIcon = <Icon icon="sun" />,
+  darkIcon = <Icon icon="moon" />,
+  systemIcon = <Icon icon="monitor" />,
   onClick,
   ...props
 }: ColorModeToggleProps) => {
-  const next = mode === 'light' ? 'dark' : 'light';
+  const next = order[(order.indexOf(mode) + 1) % order.length];
+  const icons: Record<ColorMode, ReactNode> = {
+    light: lightIcon,
+    dark: darkIcon,
+    system: systemIcon,
+  };
 
   return (
     <Button
-      aria-label={next === 'dark' ? '다크 모드로 전환' : '라이트 모드로 전환'}
+      aria-label={labels[next]}
       {...props}
       variant="icon"
       onClick={(event) => {
@@ -34,7 +49,7 @@ export const ColorModeToggle = ({
         if (!event.defaultPrevented) onModeChange(next);
       }}
     >
-      {mode === 'light' ? lightIcon : darkIcon}
+      {icons[mode]}
     </Button>
   );
 };
