@@ -135,7 +135,7 @@ export const iconVariants = styleVariants({
   info: [icon, { color: vars.color.text }],
   success: [icon, { color: vars.color.success }],
   error: [icon, { color: vars.color.danger }],
-  warning: [icon, { color: vars.color.text }],
+  warning: [icon, { color: vars.color.warning }],
   loading: [
     icon,
     {

@@ -8,6 +8,7 @@ export const lightColor = {
   onAccent: '#fafafa',
   danger: '#c81e1e',
   success: '#137a37',
+  warning: '#c96a00',
 };
 
 export const darkColor: typeof lightColor = {
@@ -20,4 +21,5 @@ export const darkColor: typeof lightColor = {
   onAccent: '#050505',
   danger: '#f85149',
   success: '#16a34a',
+  warning: '#f59e0b',
 };
