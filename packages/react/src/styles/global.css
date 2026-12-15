@@ -1,0 +1,80 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:where(body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) {
+  margin: 0;
+}
+
+:where(h1) {
+  font-size: var(--seh-ui-font-size-4xl);
+}
+
+:where(h2) {
+  font-size: var(--seh-ui-font-size-3xl);
+}
+
+:where(h3) {
+  font-size: var(--seh-ui-font-size-2xl);
+}
+
+:where(h4) {
+  font-size: var(--seh-ui-font-size-xl);
+}
+
+:where(h5) {
+  font-size: var(--seh-ui-font-size-lg);
+}
+
+:where(h6) {
+  font-size: var(--seh-ui-font-size-md);
+}
+
+:where(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(button, input, textarea, select) {
+  font: inherit;
+}
+
+:where(button) {
+  cursor: pointer;
+}
+
+:where(img, picture, video, canvas, svg) {
+  display: block;
+  max-width: 100%;
+}
+
+:where(a) {
+  color: inherit;
+}
+
+:where(table) {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+:where(html) {
+  -webkit-text-size-adjust: 100%;
+}
+
+:where(body) {
+  min-height: 100vh;
+  font-family:
+    'Pretendard Variable',
+    Pretendard,
+    system-ui,
+    -apple-system,
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    sans-serif;
+  background-color: var(--seh-ui-color-bg);
+  color: var(--seh-ui-color-text);
+  line-height: 1.5;
+}

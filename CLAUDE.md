@@ -26,6 +26,17 @@ type ButtonProps = ComponentProps<'button'> & {
 };
 ```
 
+### 한 파일에서 같은 모듈은 import 한 줄로 합친다
+
+```ts
+// O
+import { formatDate, parseDate } from './date';
+
+// X
+import { formatDate } from './date';
+import { parseDate } from './date';
+```
+
 ### 파일명은 kebab-case를 쓴다
 
 `button.tsx`, `button.css.ts`
