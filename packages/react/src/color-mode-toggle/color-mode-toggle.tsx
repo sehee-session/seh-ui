@@ -1,23 +1,25 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { Button } from '../button/button';
 import { Icon } from '../icon/icon';
+import { Select } from '../select/select';
+import * as styles from './color-mode-toggle.css';
 
 export type ColorMode = 'light' | 'dark' | 'system';
 
-const order: ColorMode[] = ['light', 'dark', 'system'];
+const modes: ColorMode[] = ['light', 'dark', 'system'];
 
 const labels: Record<ColorMode, string> = {
-  light: '라이트 모드로 전환',
-  dark: '다크 모드로 전환',
-  system: '기기 설정 따르기로 전환',
+  light: '라이트',
+  dark: '다크',
+  system: '기기 설정',
 };
 
 type ColorModeToggleProps = Omit<
-  ComponentProps<typeof Button>,
-  'variant' | 'children'
+  ComponentProps<typeof Select.Trigger>,
+  'children' | 'variant' | 'placeholder' | 'icon' | 'size'
 > & {
   mode: ColorMode;
   onModeChange: (mode: ColorMode) => void;
+  size?: keyof typeof styles.triggerSizes;
   lightIcon?: ReactNode;
   darkIcon?: ReactNode;
   systemIcon?: ReactNode;
@@ -26,30 +28,49 @@ type ColorModeToggleProps = Omit<
 export const ColorModeToggle = ({
   mode,
   onModeChange,
+  size = 'md',
   lightIcon = <Icon icon="sun" />,
   darkIcon = <Icon icon="moon" />,
   systemIcon = <Icon icon="monitor" />,
-  onClick,
+  className,
   ...props
 }: ColorModeToggleProps) => {
-  const next = order[(order.indexOf(mode) + 1) % order.length];
   const icons: Record<ColorMode, ReactNode> = {
     light: lightIcon,
     dark: darkIcon,
     system: systemIcon,
   };
+  const items = modes.map((value) => ({ value, label: labels[value] }));
 
   return (
-    <Button
-      aria-label={labels[next]}
-      {...props}
-      variant="icon"
-      onClick={(event) => {
-        onClick?.(event);
-        if (!event.defaultPrevented) onModeChange(next);
+    <Select.Root
+      items={items}
+      value={mode}
+      onValueChange={(value) => {
+        const next = modes.find((candidate) => candidate === value);
+        if (next) onModeChange(next);
       }}
     >
-      {icons[mode]}
-    </Button>
+      <Select.Trigger
+        aria-label="색상 모드"
+        {...props}
+        size={size}
+        className={[styles.triggerSizes[size], styles.trigger, className]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        {icons[mode]}
+      </Select.Trigger>
+      <Select.Popup>
+        {modes.map((value) => (
+          <Select.Item key={value} value={value}>
+            <span className={styles.option}>
+              {icons[value]}
+              {labels[value]}
+            </span>
+          </Select.Item>
+        ))}
+      </Select.Popup>
+    </Select.Root>
   );
 };
