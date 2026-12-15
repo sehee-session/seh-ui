@@ -4,18 +4,48 @@ import { describe, expect, it } from 'vitest';
 import { Button, Icon, type IconName } from '../index';
 import * as styles from './icon.css';
 
-const names: IconName[] = [
-  'close',
-  'sun',
-  'moon',
-  'expand',
-  'check',
-  'info',
-  'success',
-  'error',
-  'warning',
-  'loading',
-];
+const allNames: Record<IconName, true> = {
+  close: true,
+  sun: true,
+  moon: true,
+  monitor: true,
+  expand: true,
+  check: true,
+  info: true,
+  success: true,
+  error: true,
+  warning: true,
+  prev: true,
+  next: true,
+  up: true,
+  down: true,
+  sort: true,
+  save: true,
+  write: true,
+  edit: true,
+  delete: true,
+  preview: true,
+  image: true,
+  copy: true,
+  copySuccess: true,
+  bold: true,
+  italic: true,
+  lineThrough: true,
+  code: true,
+  link: true,
+  ul: true,
+  ol: true,
+  table: true,
+  settings: true,
+  signOut: true,
+  withdrawal: true,
+  latest: true,
+  series: true,
+  story: true,
+  empty: true,
+};
+
+const names = Object.keys(allNames) as IconName[];
 
 const renderIcon = (ui: Parameters<typeof render>[0]) =>
   render(ui).container.querySelector('svg')!;
@@ -72,11 +102,6 @@ describe('Icon', () => {
 
     expect(svg).toHaveClass(styles.iconSizes.lg);
     expect(svg).not.toHaveAttribute('size');
-  });
-
-  it('loading만 회전한다', () => {
-    expect(renderIcon(<Icon icon="loading" />)).toHaveClass(styles.spin);
-    expect(renderIcon(<Icon icon="close" />)).not.toHaveClass(styles.spin);
   });
 
   it('다른 아이콘을 넘기면 같은 크기와 접근성 설정으로 그린다', () => {
