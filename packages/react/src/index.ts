@@ -2,6 +2,8 @@ export { Button, buttonClassName } from './button/button';
 export type { ButtonSize, ButtonVariant } from './button/button';
 export { Input } from './input/input';
 export type { InputSize, InputVariant } from './input/input';
+export { Select } from './select/select';
+export type { SelectOption, SelectSize, SelectVariant } from './select/select';
 export { Spinner } from './spinner/spinner';
 export type { SpinnerSize } from './spinner/spinner';
 export { nested } from './styles/nested';
