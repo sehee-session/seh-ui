@@ -92,12 +92,43 @@ describe('ColorModeToggle', () => {
     expect(new Set(icons).size).toBe(3);
 
     render(<ColorModeToggle mode="system" onModeChange={vi.fn()} />);
-    expect(trigger()).toHaveTextContent('');
     expect(trigger()).toHaveAccessibleName('색상 모드');
+    expect(trigger()).toHaveAccessibleDescription('기기 설정');
     expect(trigger().querySelector('svg')).toHaveAttribute(
       'aria-hidden',
       'true',
     );
+  });
+
+  it('지금 모드를 설명으로 알리고 넘겨 준 aria-describedby도 지킨다', () => {
+    render(
+      <>
+        <p id="hint">헤더 설정</p>
+        <ColorModeToggle
+          mode="dark"
+          onModeChange={vi.fn()}
+          aria-describedby="hint"
+        />
+      </>,
+    );
+
+    expect(trigger()).toHaveAccessibleDescription('헤더 설정 다크');
+  });
+
+  it('열린 채로 disabled가 되면 목록의 선택도 막는다', async () => {
+    const onModeChange = vi.fn();
+    const { rerender } = render(
+      <ColorModeToggle mode="light" onModeChange={onModeChange} />,
+    );
+    await userEvent.click(trigger());
+
+    rerender(
+      <ColorModeToggle mode="light" onModeChange={onModeChange} disabled />,
+    );
+    const option = screen.queryByRole('option', { name: '다크' });
+    if (option) await userEvent.click(option);
+
+    expect(onModeChange).not.toHaveBeenCalled();
   });
 
   it('lightIcon, darkIcon, systemIcon으로 아이콘을 바꾼다', async () => {

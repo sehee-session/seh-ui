@@ -1,6 +1,7 @@
-import type { ComponentProps, ReactNode } from 'react';
+import { type ComponentProps, type ReactNode, useId } from 'react';
 import { Icon } from '../icon/icon';
 import { Select } from '../select/select';
+import { VisuallyHidden } from '../visually-hidden/visually-hidden';
 import * as styles from './color-mode-toggle.css';
 
 export type ColorMode = 'light' | 'dark' | 'system';
@@ -33,8 +34,11 @@ export const ColorModeToggle = ({
   darkIcon = <Icon icon="moon" />,
   systemIcon = <Icon icon="monitor" />,
   className,
+  disabled,
+  'aria-describedby': ariaDescribedby,
   ...props
 }: ColorModeToggleProps) => {
+  const modeId = useId();
   const icons: Record<ColorMode, ReactNode> = {
     light: lightIcon,
     dark: darkIcon,
@@ -46,6 +50,7 @@ export const ColorModeToggle = ({
     <Select.Root
       items={items}
       value={mode}
+      disabled={disabled}
       onValueChange={(value) => {
         const next = modes.find((candidate) => candidate === value);
         if (next) onModeChange(next);
@@ -54,12 +59,14 @@ export const ColorModeToggle = ({
       <Select.Trigger
         aria-label="색상 모드"
         {...props}
+        aria-describedby={[ariaDescribedby, modeId].filter(Boolean).join(' ')}
         size={size}
         className={[styles.triggerSizes[size], styles.trigger, className]
           .filter(Boolean)
           .join(' ')}
       >
         {icons[mode]}
+        <VisuallyHidden id={modeId}>{labels[mode]}</VisuallyHidden>
       </Select.Trigger>
       <Select.Popup>
         {modes.map((value) => (
