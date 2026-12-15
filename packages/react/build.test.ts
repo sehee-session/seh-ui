@@ -75,3 +75,10 @@ test('동작 줄이기 설정이면 Spinner 회전을 끈다', () => {
     ),
   );
 });
+
+test('toast.warning 아이콘은 warning 색을 쓴다', () => {
+  const styles = readCss('styles.css');
+
+  expect(styles).toContain('--seh-ui-color-warning:');
+  expect(styles).toContain('color: var(--seh-ui-color-warning)');
+});

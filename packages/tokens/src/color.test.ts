@@ -19,6 +19,7 @@ const contrast = (a: string, b: string) => {
 };
 
 const TEXT_MIN = 4.5;
+const ICON_MIN = 3;
 
 describe.each([
   ['라이트', lightColor],
@@ -42,4 +43,11 @@ describe.each([
       );
     },
   );
+
+  it('warning 아이콘은 bg·surface 위에서 3:1 이상이다', () => {
+    expect(contrast(color.warning, color.bg)).toBeGreaterThanOrEqual(ICON_MIN);
+    expect(contrast(color.warning, color.surface)).toBeGreaterThanOrEqual(
+      ICON_MIN,
+    );
+  });
 });
