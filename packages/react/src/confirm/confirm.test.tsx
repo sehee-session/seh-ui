@@ -1,4 +1,5 @@
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -20,6 +21,8 @@ import { Button } from '../button/button';
 import { buttonVariants } from '../button/button.css';
 import { Confirm } from './confirm';
 import * as styles from './confirm.css';
+import { ConfirmProvider } from './confirm-provider';
+import { confirm, type ConfirmOptions } from './confirm-store';
 
 const showModal = vi.fn(function (this: HTMLDialogElement) {
   if (this.open) return;
@@ -344,5 +347,107 @@ describe('Confirm open 방식', () => {
     expectTypeOf<
       Base & { open: boolean; onOpenChange: (open: boolean) => void }
     >().toExtend<Props>();
+  });
+});
+
+describe('confirm.open', () => {
+  const request = (options: Partial<ConfirmOptions> = {}) => {
+    const result = vi.fn();
+    act(() => {
+      void confirm
+        .open({
+          title: '발행할까요?',
+          description: '모두가 볼 수 있어요.',
+          ...options,
+        })
+        .then(result);
+    });
+    return result;
+  };
+
+  it('확인하면 onConfirm이 끝난 뒤 true를 돌려주고 닫는다', async () => {
+    render(<ConfirmProvider />);
+    const { resolve, onConfirm } = deferred();
+    const result = request({ onConfirm, confirmText: '발행하기' });
+
+    await userEvent.click(button('발행하기'));
+    await tick();
+
+    expect(button('처리 중...')).toBeDisabled();
+    expect(result).not.toHaveBeenCalled();
+
+    resolve();
+
+    await waitFor(expectClosed);
+    expect(result).toHaveBeenCalledExactlyOnceWith(true);
+  });
+
+  it('onConfirm 없이도 확인하면 true를 돌려준다', async () => {
+    render(<ConfirmProvider />);
+    const result = request();
+
+    await userEvent.click(button('확인'));
+
+    await waitFor(expectClosed);
+    expect(result).toHaveBeenCalledExactlyOnceWith(true);
+  });
+
+  it.each(['취소', 'Esc'])('%s로 닫으면 false를 돌려준다', async (way) => {
+    render(<ConfirmProvider />);
+    const onConfirm = vi.fn();
+    const result = request({ onConfirm });
+
+    if (way === 'Esc') await userEvent.keyboard('{Escape}');
+    else await userEvent.click(button('취소'));
+
+    await waitFor(expectClosed);
+    expect(result).toHaveBeenCalledExactlyOnceWith(false);
+    expect(onConfirm).not.toHaveBeenCalled();
+  });
+
+  it('onConfirm이 실패하면 열어 두고 취소해야 false가 된다', async () => {
+    render(<ConfirmProvider />);
+    const result = request({
+      onConfirm: vi.fn().mockRejectedValue(new Error('발행 실패')),
+    });
+
+    await userEvent.click(button('확인'));
+    await waitFor(() => expect(button('확인')).toBeEnabled());
+    expect(result).not.toHaveBeenCalled();
+
+    await userEvent.click(button('취소'));
+
+    await waitFor(expectClosed);
+    expect(result).toHaveBeenCalledExactlyOnceWith(false);
+  });
+
+  it('여러 번 부르면 하나씩 차례로 보여준다', async () => {
+    render(<ConfirmProvider />);
+    const first = request({ title: '첫 번째' });
+    const second = request({ title: '두 번째' });
+
+    expect(dialog()).toHaveAccessibleName('첫 번째');
+    await userEvent.click(button('확인'));
+
+    await waitFor(() => expect(dialog()).toHaveAccessibleName('두 번째'));
+    expect((dialog() as HTMLDialogElement).open).toBe(true);
+    expect(button('취소')).toHaveFocus();
+    expect(second).not.toHaveBeenCalled();
+
+    await userEvent.click(button('취소'));
+
+    await waitFor(expectClosed);
+    expect(first).toHaveBeenCalledExactlyOnceWith(true);
+    expect(second).toHaveBeenCalledExactlyOnceWith(false);
+  });
+
+  it('Provider가 붙기 전에 부른 것도 보여준다', async () => {
+    const result = request();
+    render(<ConfirmProvider />);
+
+    await userEvent.click(button('취소'));
+
+    await waitFor(expectClosed);
+    expect(result).toHaveBeenCalledExactlyOnceWith(false);
   });
 });
