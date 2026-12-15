@@ -1,6 +1,7 @@
 import {
   type CSSProperties,
   type PointerEvent,
+  type ReactNode,
   useCallback,
   useEffect,
   useRef,
@@ -22,6 +23,9 @@ import {
 import * as styles from './toast.css';
 
 const SWIPE_THRESHOLD = 80;
+
+const hasContent = (node: ReactNode) =>
+  node != null && node !== false && node !== true && node !== '';
 
 type ToastProviderProps = {
   icons?: ToastIcons;
@@ -248,7 +252,9 @@ const Toast = ({
       <div className={styles.content}>
         <div className={styles.message}>{message}</div>
 
-        {description && <div className={styles.description}>{description}</div>}
+        {hasContent(description) && (
+          <div className={styles.description}>{description}</div>
+        )}
       </div>
 
       <Button

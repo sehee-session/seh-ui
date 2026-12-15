@@ -54,6 +54,33 @@ describe('ToastProvider', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
+  it.each([
+    ['숫자 0', 0],
+    ['문자열', '설명'],
+  ])('description이 %s이면 설명 영역을 그린다', (_, description) => {
+    render(<ToastProvider />);
+
+    add({ id: '1', description });
+
+    expect(
+      getToast('message 1').querySelector(`.${styles.description}`),
+    ).not.toBeNull();
+  });
+
+  it.each([
+    ['빈 문자열', ''],
+    ['false', false],
+    ['null', null],
+  ])('description이 %s이면 설명 영역을 그리지 않는다', (_, description) => {
+    render(<ToastProvider />);
+
+    add({ id: '1', description });
+
+    expect(
+      getToast('message 1').querySelector(`.${styles.description}`),
+    ).toBeNull();
+  });
+
   it('서버에서는 토스트 없이 빈 영역만 그린다', () => {
     addToast({ id: '1', type: 'default', message: '서버', visible: true });
 
