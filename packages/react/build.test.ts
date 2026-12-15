@@ -76,9 +76,19 @@ test('동작 줄이기 설정이면 Spinner 회전을 끈다', () => {
   );
 });
 
-test('toast.warning 아이콘은 warning 색을 쓴다', () => {
+test('toast.warning 아이콘 규칙이 warning 색을 쓴다', () => {
+  const chunk = files.find(({ fileName }) => fileName === 'toast/toast.css.js');
+  const classNames =
+    chunk?.type === 'chunk'
+      ? chunk.code.match(/warning: "([^"]+)"/)?.[1].split(' ')
+      : undefined;
   const styles = readCss('styles.css');
+  const usesWarning = (className: string) =>
+    new RegExp(
+      `\\.${className} \\{[^}]*color: var\\(--seh-ui-color-warning\\)`,
+    ).test(styles);
 
+  expect(classNames).toBeDefined();
+  expect(classNames!.some(usesWarning)).toBe(true);
   expect(styles).toContain('--seh-ui-color-warning:');
-  expect(styles).toContain('color: var(--seh-ui-color-warning)');
 });
