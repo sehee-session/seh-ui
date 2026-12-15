@@ -1,6 +1,7 @@
 import {
   type ComponentProps,
   createContext,
+  Fragment,
   type KeyboardEvent,
   type ReactNode,
   type RefObject,
@@ -40,7 +41,9 @@ export type SelectOption = {
 
 type SelectContextValue = {
   items: SelectOption[];
-  selected: string | null;
+  multiple: boolean;
+  selected: (string | null)[];
+  isSelected: (value: string | null) => boolean;
   select: (value: string | null) => void;
   disabled: boolean;
   open: boolean;
@@ -67,45 +70,80 @@ const useSelect = () => {
 const join = (...classNames: (string | undefined)[]) =>
   classNames.filter(Boolean).join(' ');
 
+type ValueProps<T> =
+  | {
+      value: T;
+      defaultValue?: never;
+      onValueChange: (value: T) => void;
+    }
+  | {
+      value?: never;
+      defaultValue?: T;
+      onValueChange?: (value: T) => void;
+    };
+
 type RootProps = {
   items: SelectOption[];
   disabled?: boolean;
   children: ReactNode;
 } & (
-  | {
-      value: string | null;
-      defaultValue?: never;
-      onValueChange: (value: string | null) => void;
-    }
-  | {
-      value?: never;
-      defaultValue?: string | null;
-      onValueChange?: (value: string | null) => void;
-    }
+  | ({ multiple?: false } & ValueProps<string | null>)
+  | ({ multiple: true } & ValueProps<string[]>)
 );
+
+type Value = string | string[] | null;
 
 const Root = ({
   items,
+  multiple = false,
   value,
-  defaultValue = null,
+  defaultValue,
   onValueChange,
   disabled = false,
   children,
 }: RootProps) => {
   const id = useId();
-  const [uncontrolled, setUncontrolled] = useState(defaultValue);
+  const [uncontrolled, setUncontrolled] = useState<Value>(
+    defaultValue ?? (multiple ? [] : null),
+  );
   const [requestedOpen, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>();
   const initialPick = useRef<Pick>(pickSelected);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
-  const selected = value === undefined ? uncontrolled : value;
+  const current = value === undefined ? uncontrolled : value;
+  const selected = Array.isArray(current)
+    ? current
+    : current === null
+      ? []
+      : [current];
   const open = requestedOpen && !disabled;
 
-  const select = (next: string | null) => {
-    if (next === selected) return;
+  const change = (next: Value) => {
     setUncontrolled(next);
-    onValueChange?.(next);
+    (onValueChange as ((value: Value) => void) | undefined)?.(next);
+  };
+
+  const isSelected = (option: string | null) =>
+    option === null ? selected.length === 0 : selected.includes(option);
+
+  const select = (option: string | null) => {
+    if (!multiple) {
+      if (option !== current) change(option);
+      return;
+    }
+
+    if (option === null) {
+      if (selected.length > 0) change([]);
+      return;
+    }
+
+    const values = selected as string[];
+    change(
+      values.includes(option)
+        ? values.filter((value) => value !== option)
+        : [...values, option],
+    );
   };
 
   const close = () => {
@@ -137,7 +175,9 @@ const Root = ({
     <SelectContext
       value={{
         items,
+        multiple,
         selected,
+        isSelected,
         select,
         disabled,
         open,
@@ -193,7 +233,7 @@ const moveKeys: Record<string, Pick> = {
 const searchTimeout = 500;
 
 const useTriggerKeys = () => {
-  const { open, close, move, popupRef, activeId } = useSelect();
+  const { multiple, open, close, move, popupRef, activeId } = useSelect();
   const search = useRef({ query: '', time: 0 });
 
   const commit = () => {
@@ -234,9 +274,11 @@ const useTriggerKeys = () => {
       return close();
     }
 
-    if (key === 'Enter' || key === ' ' || (key === 'ArrowUp' && event.altKey)) {
+    const altUp = key === 'ArrowUp' && event.altKey;
+
+    if (key === 'Enter' || key === ' ' || altUp) {
       event.preventDefault();
-      return commit();
+      return multiple && altUp ? close() : commit();
     }
 
     const pick = moveKeys[key];
@@ -272,11 +314,24 @@ const Trigger = ({
   ...props
 }: TriggerProps) => {
   const context = useSelect();
-  const { items, selected, open, close, move, triggerRef } = context;
+  const { items, multiple, selected, open, close, move, triggerRef } = context;
   const handleKeys = useTriggerKeys();
   const isDisabled = disabled || context.disabled;
-  const item = items.find(({ value }) => value === selected);
-  const label = item ? item.label : selected;
+  const labelOf = (value: string | null) => {
+    const item = items.find((item) => item.value === value);
+    return item ? item.label : value;
+  };
+  const label =
+    selected.length === 0
+      ? multiple
+        ? null
+        : labelOf(null)
+      : selected.map((value, index) => (
+          <Fragment key={value}>
+            {index > 0 && ', '}
+            {labelOf(value)}
+          </Fragment>
+        ));
 
   useImperativeHandle(ref, () => triggerRef.current!, [triggerRef]);
 
@@ -347,6 +402,7 @@ const PopupList = ({
   ...props
 }: ComponentProps<'div'>) => {
   const {
+    multiple,
     close,
     highlight,
     initialPick,
@@ -407,6 +463,7 @@ const PopupList = ({
       ref={popupRef}
       id={listId}
       role="listbox"
+      aria-multiselectable={multiple || undefined}
       className={join(styles.popup, className)}
       onMouseDown={(event) => {
         onMouseDown?.(event);
@@ -438,9 +495,10 @@ const Item = ({
   onPointerMove,
   ...props
 }: ItemProps) => {
-  const { selected, select, close, activeId, setActiveId } = useSelect();
+  const context = useSelect();
+  const { multiple, select, close, activeId, setActiveId } = context;
   const id = useId();
-  const isSelected = selected === value;
+  const isSelected = context.isSelected(value);
 
   return (
     <div
@@ -456,7 +514,7 @@ const Item = ({
         if (event.defaultPrevented || disabled) return;
 
         select(value);
-        close();
+        if (!multiple) close();
       }}
       onPointerMove={(event) => {
         onPointerMove?.(event);

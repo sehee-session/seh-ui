@@ -27,6 +27,7 @@ const column: CSSProperties = {
 
 const SelectExample = () => {
   const [fruit, setFruit] = useState<string | null>(null);
+  const [basket, setBasket] = useState<string[]>([]);
 
   return (
     <>
@@ -43,6 +44,24 @@ const SelectExample = () => {
                   value={item.value}
                   disabled={item.value === 'grape'}
                 >
+                  {item.label}
+                </Select.Item>
+              ))}
+            </Select.Popup>
+          </Select.Root>
+        </div>
+        <div>
+          <Select.Root
+            multiple
+            items={fruits}
+            value={basket}
+            onValueChange={setBasket}
+          >
+            <Select.Label>여러 과일</Select.Label>
+            <Select.Trigger placeholder="여러 개 선택" />
+            <Select.Popup>
+              {fruits.map((item) => (
+                <Select.Item key={item.value} value={item.value}>
                   {item.label}
                 </Select.Item>
               ))}
