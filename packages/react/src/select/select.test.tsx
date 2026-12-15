@@ -603,3 +603,46 @@ describe('Select multiple', () => {
     expect(screen.getByText('여러 개 선택')).toBeInTheDocument();
   });
 });
+
+describe('Select 리뷰 반영', () => {
+  it('닫았다 바로 다시 열면 이전에 친 글자를 이어 붙이지 않는다', async () => {
+    const user = userEvent.setup();
+    renderSelect();
+    await focusTrigger(user);
+
+    await user.keyboard('복');
+    expectHighlighted('복숭아');
+    fireEvent.pointerDown(document.body);
+    expectClosed();
+    await user.keyboard('숭');
+
+    expectHighlighted('사과');
+  });
+
+  it('Label이 없으면 listbox가 없는 요소를 가리키지 않고 버튼의 이름을 따른다', async () => {
+    const user = userEvent.setup();
+    render(
+      <Select.Root items={items} defaultValue="pear">
+        <Select.Trigger aria-label="과일" />
+        <Select.Popup>
+          <Select.Item value="pear">배</Select.Item>
+        </Select.Popup>
+      </Select.Root>,
+    );
+
+    await user.click(trigger());
+
+    expect(trigger()).toHaveAccessibleName('과일');
+    expect(screen.getByRole('listbox')).not.toHaveAttribute('aria-labelledby');
+    expect(screen.getByRole('listbox')).toHaveAccessibleName('과일');
+  });
+
+  it('Label이 있으면 버튼과 listbox 모두 Label이 이름이다', async () => {
+    const user = userEvent.setup();
+    renderSelect();
+
+    await user.click(trigger());
+
+    expect(screen.getByRole('listbox')).toHaveAccessibleName('과일');
+  });
+});

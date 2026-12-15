@@ -56,6 +56,8 @@ type SelectContextValue = {
   triggerRef: RefObject<HTMLButtonElement | null>;
   popupRef: RefObject<HTMLDivElement | null>;
   labelId: string;
+  hasLabel: boolean;
+  setHasLabel: (hasLabel: boolean) => void;
   listId: string;
 };
 
@@ -108,6 +110,7 @@ const Root = ({
   );
   const [requestedOpen, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>();
+  const [hasLabel, setHasLabel] = useState(false);
   const initialPick = useRef<Pick>(pickSelected);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
@@ -190,6 +193,8 @@ const Root = ({
         triggerRef,
         popupRef,
         labelId: `${id}-label`,
+        hasLabel,
+        setHasLabel,
         listId: `${id}-list`,
       }}
     >
@@ -199,7 +204,12 @@ const Root = ({
 };
 
 const Label = ({ className, onClick, ...props }: ComponentProps<'span'>) => {
-  const { labelId, triggerRef } = useSelect();
+  const { labelId, setHasLabel, triggerRef } = useSelect();
+
+  useLayoutEffect(() => {
+    setHasLabel(true);
+    return () => setHasLabel(false);
+  }, [setHasLabel]);
 
   return (
     <span
@@ -235,6 +245,10 @@ const searchTimeout = 500;
 const useTriggerKeys = () => {
   const { multiple, open, close, move, popupRef, activeId } = useSelect();
   const search = useRef({ query: '', time: 0 });
+
+  useEffect(() => {
+    if (!open) search.current.time = 0;
+  }, [open]);
 
   const commit = () => {
     const active = activeId ? document.getElementById(activeId) : null;
@@ -347,7 +361,8 @@ const Trigger = ({
       aria-activedescendant={open ? context.activeId : undefined}
       aria-label={ariaLabel}
       aria-labelledby={
-        ariaLabelledby ?? (ariaLabel ? undefined : context.labelId)
+        ariaLabelledby ??
+        (ariaLabel || !context.hasLabel ? undefined : context.labelId)
       }
       disabled={isDisabled}
       className={join(
@@ -409,6 +424,7 @@ const PopupList = ({
     triggerRef,
     popupRef,
     labelId,
+    hasLabel,
     listId,
   } = useSelect();
   const closeRef = useRef(close);
@@ -456,9 +472,16 @@ const PopupList = ({
     };
   }, [popupRef, triggerRef]);
 
+  const trigger = triggerRef.current;
+
   return (
     <div
-      aria-labelledby={labelId}
+      aria-label={trigger?.getAttribute('aria-label') ?? undefined}
+      aria-labelledby={
+        hasLabel
+          ? labelId
+          : (trigger?.getAttribute('aria-labelledby') ?? undefined)
+      }
       {...props}
       ref={popupRef}
       id={listId}
