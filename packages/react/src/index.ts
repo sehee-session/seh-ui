@@ -26,4 +26,6 @@ export { toast } from './toast/toast';
 export type { ToastOptions } from './toast/toast';
 export { ToastProvider } from './toast/toast-provider';
 export type { ToastType } from './toast/toast-store';
+export { Typography } from './typography/typography';
+export type { TypographyVariant } from './typography/typography';
 export { VisuallyHidden } from './visually-hidden/visually-hidden';
