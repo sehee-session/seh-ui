@@ -1,4 +1,4 @@
-import { gray, green, orange, red, yellow } from './scale';
+import { gray, green, orange, rose, yellow } from './scale';
 
 type ColorTokens = Record<
   | 'bg'
@@ -24,7 +24,7 @@ export const lightColor: ColorTokens = {
   textDim: gray[600],
   accent: orange[700],
   onAccent: '#fafafa',
-  danger: red[700],
+  danger: rose[700],
   success: green[700],
   warning: yellow[700],
 };
@@ -38,7 +38,7 @@ export const darkColor: ColorTokens = {
   textDim: gray[500],
   accent: orange[500],
   onAccent: '#050505',
-  danger: red[500],
+  danger: rose[400],
   success: green[600],
   warning: yellow[500],
 };

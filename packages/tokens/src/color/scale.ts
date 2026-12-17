@@ -27,18 +27,18 @@ export const orange = {
   950: '#431407',
 } as const;
 
-export const red = {
-  50: '#fef2f2',
-  100: '#fee2e2',
-  200: '#fecaca',
-  300: '#fca5a5',
-  400: '#f87171',
-  500: '#f85149',
-  600: '#dc2626',
-  700: '#c81e1e',
-  800: '#991b1b',
-  900: '#7f1d1d',
-  950: '#450a0a',
+export const rose = {
+  50: '#fff1f2',
+  100: '#ffe4e6',
+  200: '#fecdd3',
+  300: '#fda4af',
+  400: '#fb7185',
+  500: '#f43f5e',
+  600: '#e11d48',
+  700: '#be123c',
+  800: '#9f1239',
+  900: '#881337',
+  950: '#4c0519',
 } as const;
 
 export const green = {
