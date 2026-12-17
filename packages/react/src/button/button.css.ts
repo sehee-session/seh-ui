@@ -90,7 +90,7 @@ export const buttonVariants = styleVariants({
     base,
     {
       backgroundColor: vars.color.bg,
-      borderColor: vars.color.border,
+      borderColor: vars.color.borderStrong,
       color: vars.color.text,
 
       selectors: {

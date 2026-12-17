@@ -226,6 +226,9 @@ importers:
       '@seh-ui/react':
         specifier: workspace:*
         version: link:../react
+      '@seh-ui/tokens':
+        specifier: workspace:*
+        version: link:../tokens
     devDependencies:
       '@testing-library/dom':
         specifier: ^10.4.2
