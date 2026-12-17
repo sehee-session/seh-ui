@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { Typography } from '../typography/typography';
+import { typographyVariants } from '../typography/typography.css';
 import * as styles from './feedback.css';
 
 type FeedbackProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {
@@ -8,6 +8,12 @@ type FeedbackProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {
   description?: ReactNode;
   action?: ReactNode;
 };
+
+const hasNode = (node: ReactNode) =>
+  node !== null &&
+  node !== undefined &&
+  typeof node !== 'boolean' &&
+  node !== '';
 
 export const Feedback = ({
   thumbnail,
@@ -21,17 +27,19 @@ export const Feedback = ({
     {...props}
     className={[styles.container, className].filter(Boolean).join(' ')}
   >
-    {thumbnail && <div className={styles.thumbnail}>{thumbnail}</div>}
+    {hasNode(thumbnail) && <div className={styles.thumbnail}>{thumbnail}</div>}
 
     <div className={styles.content}>
-      <Typography variant="h6" as="p" className={styles.title}>
+      <div className={[typographyVariants.h6, styles.title].join(' ')}>
         {title}
-      </Typography>
-      {description && (
-        <Typography className={styles.description}>{description}</Typography>
+      </div>
+      {hasNode(description) && (
+        <div className={[typographyVariants.p, styles.description].join(' ')}>
+          {description}
+        </div>
       )}
     </div>
 
-    {action && <div className={styles.action}>{action}</div>}
+    {hasNode(action) && <div className={styles.action}>{action}</div>}
   </div>
 );
