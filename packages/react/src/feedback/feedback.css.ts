@@ -30,13 +30,10 @@ export const content = style({
 });
 
 export const title = style({
-  fontSize: vars.fontSize.md,
-  fontWeight: vars.fontWeight.semibold,
   color: vars.color.text,
 });
 
 export const description = style({
-  fontSize: vars.fontSize.sm,
   color: vars.color.textDim,
 });
 
