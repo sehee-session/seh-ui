@@ -7,7 +7,7 @@ const base = style({
   boxSizing: 'border-box',
   width: '100%',
   padding: `0 ${inset}`,
-  border: `1px solid ${vars.color.border}`,
+  border: `1px solid ${vars.color.borderStrong}`,
   backgroundColor: 'transparent',
   color: vars.color.text,
   fontFamily: 'inherit',
