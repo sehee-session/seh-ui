@@ -1,5 +1,8 @@
 import { nested, vars } from '@seh-ui/react';
+import { gray, green, orange, rose, yellow } from '@seh-ui/tokens';
 import type { CSSProperties, ReactNode } from 'react';
+
+const scales = { gray, orange, rose, green, yellow };
 
 const row: CSSProperties = {
   display: 'flex',
@@ -59,6 +62,15 @@ const Tokens = () => (
         </Item>
       ))}
     </Group>
+    {Object.entries(scales).map(([family, steps]) => (
+      <Group key={family} title={`color scale · ${family}`}>
+        {Object.entries(steps).map(([step, value]) => (
+          <Item key={step} name={`${step} ${value}`}>
+            <div style={{ ...box, backgroundColor: value }} />
+          </Item>
+        ))}
+      </Group>
+    ))}
     <Group title="spacing">
       {Object.entries(vars.spacing).map(([name, value]) => (
         <Item key={name} name={name}>
