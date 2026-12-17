@@ -10,6 +10,8 @@ export type { ConfirmOptions } from './confirm/confirm-store';
 export { Feedback } from './feedback/feedback';
 export { Icon } from './icon/icon';
 export type { IconName, IconSize } from './icon/icon';
+export { Card } from './card/card';
+export type { CardDirection } from './card/card';
 export { Input } from './input/input';
 export type { InputSize, InputVariant } from './input/input';
 export { Select } from './select/select';
