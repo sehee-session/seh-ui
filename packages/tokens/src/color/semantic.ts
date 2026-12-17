@@ -4,6 +4,7 @@ type ColorTokens = Record<
   | 'bg'
   | 'surface'
   | 'border'
+  | 'borderStrong'
   | 'text'
   | 'textDim'
   | 'accent'
@@ -18,6 +19,7 @@ export const lightColor: ColorTokens = {
   bg: gray[50],
   surface: gray[100],
   border: gray[200],
+  borderStrong: gray[500],
   text: gray[900],
   textDim: gray[600],
   accent: orange[700],
@@ -31,6 +33,7 @@ export const darkColor: ColorTokens = {
   bg: gray[1000],
   surface: gray[950],
   border: gray[800],
+  borderStrong: gray[600],
   text: gray[300],
   textDim: gray[500],
   accent: orange[500],
