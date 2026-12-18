@@ -10,6 +10,7 @@ export type { ConfirmOptions } from './confirm/confirm-store';
 export { Divider } from './divider/divider';
 export type { DividerOrientation } from './divider/divider';
 export { Feedback } from './feedback/feedback';
+export { Field } from './field/field';
 export { Icon } from './icon/icon';
 export type { IconName, IconSize } from './icon/icon';
 export { Card } from './card/card';
