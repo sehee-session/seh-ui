@@ -1,3 +1,5 @@
+export { Avatar } from './avatar/avatar';
+export type { AvatarSize } from './avatar/avatar';
 export { Button, buttonClassName } from './button/button';
 export type { ButtonSize, ButtonVariant } from './button/button';
 export { ColorModeToggle } from './color-mode-toggle/color-mode-toggle';
