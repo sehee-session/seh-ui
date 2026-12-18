@@ -7,6 +7,8 @@ export type { ConfirmVariant } from './confirm/confirm';
 export { ConfirmProvider } from './confirm/confirm-provider';
 export { confirm } from './confirm/confirm-store';
 export type { ConfirmOptions } from './confirm/confirm-store';
+export { Divider } from './divider/divider';
+export type { DividerOrientation } from './divider/divider';
 export { Feedback } from './feedback/feedback';
 export { Icon } from './icon/icon';
 export type { IconName, IconSize } from './icon/icon';
