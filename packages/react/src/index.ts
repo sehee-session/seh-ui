@@ -20,6 +20,8 @@ export { Spinner } from './spinner/spinner';
 export type { SpinnerSize } from './spinner/spinner';
 export { nested } from './styles/nested';
 export { vars } from './styles/theme.css';
+export { TableOfContents } from './table-of-contents/table-of-contents';
+export type { TableOfContentsItem } from './table-of-contents/table-of-contents';
 export { Tabs } from './tabs/tabs';
 export type { TabsVariant } from './tabs/tabs';
 export { Textarea } from './textarea/textarea';
