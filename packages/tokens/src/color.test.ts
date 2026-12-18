@@ -69,7 +69,7 @@ describe.each([
     },
   );
 
-  it.each(['accent', 'danger', 'success'] as const)(
+  it.each(['accent', 'danger', 'success', 'warning'] as const)(
     '%s 배경 위의 onAccent 글자는 4.5:1 이상이다',
     (name) => {
       expect(contrast(color.onAccent, color[name])).toBeGreaterThanOrEqual(
