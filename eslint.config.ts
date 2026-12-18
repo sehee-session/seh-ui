@@ -16,6 +16,12 @@ const frameworkImports = {
   message: 'seh-ui는 특정 프레임워크와 Base UI에 묶이지 않는다.',
 };
 
+const scaleTokens = {
+  name: '@seh-ui/tokens',
+  importNames: ['gray', 'orange', 'rose', 'green', 'yellow'],
+  message: '컴포넌트는 scale 대신 vars.color의 semantic 이름을 쓴다.',
+};
+
 export default defineConfig([
   globalIgnores(['**/dist/', '**/coverage/', '.claude/']),
   {
@@ -47,7 +53,10 @@ export default defineConfig([
   {
     files: ['packages/react/src/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': ['error', { patterns: [frameworkImports] }],
+      'no-restricted-imports': [
+        'error',
+        { paths: [scaleTokens], patterns: [frameworkImports] },
+      ],
     },
   },
   {
