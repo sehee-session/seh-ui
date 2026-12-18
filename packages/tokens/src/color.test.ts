@@ -78,6 +78,10 @@ describe.each([
     },
   );
 
+  it('text 배경 위의 bg 글자는 4.5:1 이상이다', () => {
+    expect(contrast(color.bg, color.text)).toBeGreaterThanOrEqual(TEXT_MIN);
+  });
+
   it('warning 아이콘은 bg·surface 위에서 3:1 이상이다', () => {
     expect(contrast(color.warning, color.bg)).toBeGreaterThanOrEqual(ICON_MIN);
     expect(contrast(color.warning, color.surface)).toBeGreaterThanOrEqual(
