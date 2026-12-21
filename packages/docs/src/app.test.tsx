@@ -95,3 +95,38 @@ test('메뉴 버튼으로 모바일 사이드바를 열고 닫는다', () => {
     'false',
   );
 });
+
+test('홈에 소개, 시작하기, 설계 원칙, 컴포넌트 둘러보기가 있다', () => {
+  render(<App />);
+  for (const name of [
+    '시작하기',
+    '설계 원칙',
+    '색은 scale과 semantic으로 나눈다',
+    '접근성을 기본으로 둔다',
+    '특정 프레임워크에 묶이지 않는다',
+    '컴포넌트 둘러보기',
+  ]) {
+    expect(screen.getByRole('heading', { name })).toBeInTheDocument();
+  }
+});
+
+test('홈의 컴포넌트 둘러보기 링크가 해당 페이지로 이어진다', () => {
+  render(<App />);
+  const main = screen.getByRole('main');
+  expect(within(main).getByRole('link', { name: 'button' })).toHaveAttribute(
+    'href',
+    '#/button',
+  );
+  expect(within(main).getByRole('link', { name: 'tokens' })).toHaveAttribute(
+    'href',
+    '#/tokens',
+  );
+});
+
+test('홈의 코드 영역은 키보드로 스크롤할 수 있다', () => {
+  render(<App />);
+  expect(screen.getByLabelText('사용 예', { selector: 'pre' })).toHaveAttribute(
+    'tabindex',
+    '0',
+  );
+});
