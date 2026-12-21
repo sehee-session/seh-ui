@@ -27,6 +27,18 @@ describe('Progress', () => {
     expect(getBar()).toHaveStyle({ width: '30%' });
   });
 
+  it.each([-10, 0, Number.NaN])(
+    'max가 %s처럼 유효하지 않으면 기본값 100을 쓴다',
+    (max) => {
+      render(<Progress value={50} max={max} aria-label="진행" />);
+
+      const progress = screen.getByRole('progressbar');
+      expect(progress).toHaveAttribute('aria-valuemax', '100');
+      expect(progress).toHaveAttribute('aria-valuenow', '50');
+      expect(getBar()).toHaveStyle({ width: '50%' });
+    },
+  );
+
   it('범위를 벗어난 값은 0과 max 사이로 맞춘다', () => {
     const { rerender } = render(<Progress value={150} aria-label="진행" />);
     expect(screen.getByRole('progressbar')).toHaveAttribute(
