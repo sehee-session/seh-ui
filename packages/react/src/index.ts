@@ -22,6 +22,8 @@ export { Card } from './card/card';
 export type { CardDirection } from './card/card';
 export { Input } from './input/input';
 export type { InputSize, InputVariant } from './input/input';
+export { Progress } from './progress/progress';
+export type { ProgressSize } from './progress/progress';
 export { Select } from './select/select';
 export type { SelectOption, SelectSize, SelectVariant } from './select/select';
 export { Spinner } from './spinner/spinner';
