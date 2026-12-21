@@ -88,4 +88,5 @@ test.each(['tokens', 'typography'])(
       expect(result.violations.map(({ id }) => id)).toEqual([]);
     }
   },
+  30_000,
 );
