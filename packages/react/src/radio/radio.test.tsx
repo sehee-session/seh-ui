@@ -75,6 +75,12 @@ describe('Radio', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it('label이 0이어도 라벨로 렌더링한다', () => {
+    render(<Radio label={0} />);
+
+    expect(screen.getByRole('radio', { name: '0' })).toBeInTheDocument();
+  });
+
   it('ref로 input 요소를 받는다', () => {
     const ref = createRef<HTMLInputElement>();
     render(<Radio ref={ref} label="택배" />);

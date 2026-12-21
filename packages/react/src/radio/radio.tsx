@@ -14,7 +14,8 @@ export const Radio = ({ label, className, ...props }: RadioProps) => {
     />
   );
 
-  if (!label) return input;
+  if (label === undefined || label === null || label === false || label === '')
+    return input;
 
   return (
     <label className={radioLabel}>
