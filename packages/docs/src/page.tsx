@@ -28,7 +28,12 @@ export const Page = ({ name, Example, source, meta }: PageProps) => (
       </h2>
       <details className="docs-source">
         <summary>소스 코드 보기</summary>
-        <pre className="docs-code">
+        <pre
+          className="docs-code"
+          tabIndex={0}
+          role="region"
+          aria-label={`${name} 소스 코드`}
+        >
           <code>{source}</code>
         </pre>
       </details>

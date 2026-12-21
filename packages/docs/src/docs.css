@@ -156,6 +156,11 @@ body {
   font-size: var(--seh-ui-font-size-sm);
 }
 
+.docs-code:focus-visible {
+  outline: 2px solid var(--seh-ui-color-accent);
+  outline-offset: 2px;
+}
+
 .docs-list {
   display: grid;
   gap: var(--seh-ui-spacing-sm);
