@@ -1,4 +1,5 @@
 export { Accordion } from './accordion/accordion';
+export { Breadcrumb } from './breadcrumb/breadcrumb';
 export { Button, buttonClassName } from './button/button';
 export type { ButtonSize, ButtonVariant } from './button/button';
 export { ColorModeToggle } from './color-mode-toggle/color-mode-toggle';
@@ -27,6 +28,7 @@ export { Spinner } from './spinner/spinner';
 export type { SpinnerSize } from './spinner/spinner';
 export { nested } from './styles/nested';
 export { vars } from './styles/theme.css';
+export { Table } from './table/table';
 export { Tabs } from './tabs/tabs';
 export type { TabsVariant } from './tabs/tabs';
 export { Textarea } from './textarea/textarea';
