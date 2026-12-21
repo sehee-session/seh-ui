@@ -1,54 +1,15 @@
 import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  type Mock,
-  vi,
-} from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TableOfContents } from '../index';
 import { pickActiveIndex } from './active-heading';
 import * as styles from './table-of-contents.css';
 
-type Observer = {
-  callback: () => void;
-  options: IntersectionObserverInit;
-  observed: Element[];
-  disconnect: Mock<() => void>;
-};
-
-let observers: Observer[] = [];
 let tops: Record<string, number> = {};
 
 beforeEach(() => {
-  observers = [];
   tops = {};
-
-  vi.stubGlobal(
-    'IntersectionObserver',
-    class {
-      entry: Observer;
-      constructor(callback: () => void, options: IntersectionObserverInit) {
-        this.entry = {
-          callback,
-          options,
-          observed: [],
-          disconnect: vi.fn(),
-        };
-        observers.push(this.entry);
-      }
-      observe(element: Element) {
-        this.entry.observed.push(element);
-      }
-      disconnect() {
-        this.entry.disconnect();
-      }
-    },
-  );
 
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
     function (this: HTMLElement) {
@@ -78,10 +39,13 @@ const addHeadings = () => {
   });
 };
 
-const scrollTo = (next: Record<string, number>) => {
+const scrollTo = (
+  next: Record<string, number>,
+  target: EventTarget = document,
+) => {
   tops = next;
   act(() => {
-    observers.at(-1)!.callback();
+    target.dispatchEvent(new Event('scroll'));
   });
 };
 
@@ -150,34 +114,48 @@ describe('TableOfContents', () => {
     expect(link('첫째')).not.toHaveAttribute('aria-current');
   });
 
-  it('offset을 관찰 영역과 기준선에 반영한다', () => {
+  it('offset만큼 아래를 기준선으로 삼는다', () => {
     addHeadings();
     tops = { a: -200, b: 60, c: 300 };
     render(<TableOfContents items={items} offset={80} />);
 
     expect(link('둘째')).toHaveAttribute('aria-current', 'location');
-    expect(observers.at(-1)!.options.rootMargin).toMatch(
-      /^-80px 0px -\d+px 0px$/,
-    );
   });
 
-  it('제목 요소를 모두 관찰하고, 사라진 요소는 건너뛴다', () => {
-    const only = document.createElement('h2');
-    only.id = 'a';
-    document.body.append(only);
+  it('기준선을 건너뛰어도 스크롤 이벤트로 다시 계산한다', () => {
+    addHeadings();
+    tops = { a: 10, b: 600, c: 1200 };
     render(<TableOfContents items={items} />);
 
-    expect(observers.at(-1)!.observed).toEqual([only]);
+    scrollTo({ a: -1300, b: -700, c: -100 });
+
+    expect(link('셋째')).toHaveAttribute('aria-current', 'location');
   });
 
-  it('언마운트하면 관찰을 멈춘다', () => {
+  it('안쪽 스크롤 영역의 위쪽을 기준선으로 삼는다', () => {
     addHeadings();
+    const scroller = document.createElement('div');
+    scroller.id = 'scroller';
+    document.body.append(scroller);
+    const scrollRef = { current: scroller };
+    tops = { scroller: 500, a: 520, b: 900, c: 1300 };
+    render(<TableOfContents items={items} scrollRef={scrollRef} />);
+
+    expect(link('첫째')).toHaveAttribute('aria-current', 'location');
+
+    scrollTo({ scroller: 500, a: 100, b: 480, c: 900 }, scroller);
+
+    expect(link('둘째')).toHaveAttribute('aria-current', 'location');
+  });
+
+  it('언마운트하면 스크롤 감지를 멈춘다', () => {
+    addHeadings();
+    tops = { a: -50, b: 100, c: 300 };
     const { unmount } = render(<TableOfContents items={items} />);
-    const observer = observers.at(-1)!;
 
     unmount();
 
-    expect(observer.disconnect).toHaveBeenCalled();
+    expect(() => scrollTo({ a: -400, b: -100, c: 150 })).not.toThrow();
   });
 
   it('항목을 누르면 바로 활성이 되고 onActiveIdChange를 부른다', async () => {

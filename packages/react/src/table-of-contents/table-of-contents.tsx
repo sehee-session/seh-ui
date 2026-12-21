@@ -1,4 +1,4 @@
-import { type ComponentProps, useId } from 'react';
+import { type ComponentProps, type RefObject, useId } from 'react';
 import { useActiveHeading } from './active-heading';
 import * as styles from './table-of-contents.css';
 
@@ -12,6 +12,7 @@ type TableOfContentsProps = Omit<ComponentProps<'nav'>, 'title'> & {
   items: TableOfContentsItem[];
   title?: string;
   offset?: number;
+  scrollRef?: RefObject<HTMLElement | null>;
   activeId?: string;
   onActiveIdChange?: (id: string) => void;
 };
@@ -23,6 +24,7 @@ export const TableOfContents = ({
   items,
   title = '목차',
   offset = 0,
+  scrollRef,
   activeId,
   onActiveIdChange,
   className,
@@ -32,6 +34,7 @@ export const TableOfContents = ({
   const [observedId, setObservedId] = useActiveHeading(
     items.map((item) => item.id),
     offset,
+    scrollRef,
   );
   const currentId = activeId ?? observedId;
 

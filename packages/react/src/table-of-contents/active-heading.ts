@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { type RefObject, useEffect, useState } from 'react';
 
 export const pickActiveIndex = (tops: number[], offset: number) => {
   let active = 0;
@@ -8,7 +8,11 @@ export const pickActiveIndex = (tops: number[], offset: number) => {
   return active;
 };
 
-export const useActiveHeading = (ids: string[], offset: number) => {
+export const useActiveHeading = (
+  ids: string[],
+  offset: number,
+  scrollRef?: RefObject<HTMLElement | null>,
+) => {
   const [activeId, setActiveId] = useState<string | undefined>(ids[0]);
   const key = ids.join('\n');
 
@@ -16,38 +20,28 @@ export const useActiveHeading = (ids: string[], offset: number) => {
     const headings = ids
       .map((id) => document.getElementById(id))
       .filter((element) => element !== null);
-    if (headings.length === 0 || typeof IntersectionObserver === 'undefined') {
-      return;
-    }
+    if (headings.length === 0) return;
 
     const update = () => {
+      const rootTop = scrollRef?.current?.getBoundingClientRect().top ?? 0;
       const index = pickActiveIndex(
-        headings.map((heading) => heading.getBoundingClientRect().top),
+        headings.map(
+          (heading) => heading.getBoundingClientRect().top - rootTop,
+        ),
         offset,
       );
       setActiveId(headings[index].id);
     };
 
-    let observer: IntersectionObserver;
-
-    const observe = () => {
-      observer?.disconnect();
-      const bottom = Math.max(window.innerHeight - offset - 1, 0);
-      observer = new IntersectionObserver(update, {
-        rootMargin: `-${offset}px 0px -${bottom}px 0px`,
-      });
-      headings.forEach((heading) => observer.observe(heading));
-    };
-
     update();
-    observe();
-    window.addEventListener('resize', observe);
+    document.addEventListener('scroll', update, true);
+    window.addEventListener('resize', update);
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', observe);
+      document.removeEventListener('scroll', update, true);
+      window.removeEventListener('resize', update);
     };
-  }, [key, offset]);
+  }, [key, offset, scrollRef]);
 
   return [activeId, setActiveId] as const;
 };
