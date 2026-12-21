@@ -1,3 +1,4 @@
+export { Appbar } from './appbar/appbar';
 export { Badge } from './badge/badge';
 export type { BadgeSize, BadgeVariant } from './badge/badge';
 export { Button, buttonClassName } from './button/button';
@@ -10,6 +11,7 @@ export { ConfirmProvider } from './confirm/confirm-provider';
 export { confirm } from './confirm/confirm-store';
 export type { ConfirmOptions } from './confirm/confirm-store';
 export { Feedback } from './feedback/feedback';
+export { Footer } from './footer/footer';
 export { Icon } from './icon/icon';
 export type { IconName, IconSize } from './icon/icon';
 export { Card } from './card/card';
