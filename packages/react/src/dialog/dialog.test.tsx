@@ -1,7 +1,15 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { type ComponentProps, createRef } from 'react';
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  expectTypeOf,
+  it,
+  vi,
+} from 'vitest';
 import { Dialog } from '../index';
 
 const showModal = vi.fn(function (this: HTMLDialogElement) {
@@ -142,6 +150,55 @@ describe('Dialog', () => {
     await userEvent.click(screen.getByRole('button', { name: '닫기' }));
 
     expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it('onCancel에서 preventDefault하면 닫기를 요청하지 않는다', () => {
+    const onOpenChange = vi.fn();
+    render(
+      <Dialog.Root open onOpenChange={onOpenChange}>
+        <Dialog.Content onCancel={(event) => event.preventDefault()}>
+          내용
+        </Dialog.Content>
+      </Dialog.Root>,
+    );
+
+    const notPrevented = fireEvent(
+      getDialog(),
+      new Event('cancel', { cancelable: true }),
+    );
+
+    expect(notPrevented).toBe(false);
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
+  it('Title에 id를 넘겨도 dialog 이름 연결이 유지된다', () => {
+    render(
+      <Dialog.Root open onOpenChange={() => {}}>
+        <Dialog.Content>
+          <Dialog.Title id="custom-title">제목</Dialog.Title>
+        </Dialog.Content>
+      </Dialog.Root>,
+    );
+
+    expect(getDialog()).toHaveAccessibleName('제목');
+  });
+
+  it('Description에 id를 넘겨도 dialog 설명 연결이 유지된다', () => {
+    render(
+      <Dialog.Root open onOpenChange={() => {}}>
+        <Dialog.Content>
+          <Dialog.Description id="custom-description">설명</Dialog.Description>
+        </Dialog.Content>
+      </Dialog.Root>,
+    );
+
+    expect(getDialog()).toHaveAccessibleDescription('설명');
+  });
+
+  it('Content는 네이티브 open prop을 받지 않는다', () => {
+    expectTypeOf<ComponentProps<typeof Dialog.Content>>().not.toHaveProperty(
+      'open',
+    );
   });
 
   it('close 이벤트로 이미 닫혔으면 닫기를 요청한다', () => {

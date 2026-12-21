@@ -62,7 +62,7 @@ const Root = ({ open, onOpenChange, children }: RootProps) => {
   );
 };
 
-type ContentProps = ComponentProps<'dialog'> & {
+type ContentProps = Omit<ComponentProps<'dialog'>, 'open'> & {
   closeOnBackdropClick?: boolean;
 };
 
@@ -106,8 +106,9 @@ const Content = ({
       className={join(styles.dialog, className)}
       onCancel={(event) => {
         props.onCancel?.(event);
+        const vetoed = event.defaultPrevented;
         event.preventDefault();
-        onOpenChange(false);
+        if (!vetoed) onOpenChange(false);
       }}
       onClose={(event) => {
         props.onClose?.(event);
@@ -138,7 +139,7 @@ const Title = ({ className, ...props }: ComponentProps<'h2'>) => {
   }, [setHasTitle]);
 
   return (
-    <h2 id={titleId} {...props} className={join(styles.title, className)} />
+    <h2 {...props} id={titleId} className={join(styles.title, className)} />
   );
 };
 
@@ -152,8 +153,8 @@ const Description = ({ className, ...props }: ComponentProps<'p'>) => {
 
   return (
     <p
-      id={descriptionId}
       {...props}
+      id={descriptionId}
       className={join(styles.description, className)}
     />
   );
