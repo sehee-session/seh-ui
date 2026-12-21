@@ -22,6 +22,9 @@ describe('Avatar', () => {
     ['  kim', 'K'],
     ['희'.normalize('NFD'), '희'],
     ['🐰토끼', '🐰'],
+    ['🇰🇷한국', '🇰🇷'],
+    ['👍🏽좋아요', '👍🏽'],
+    ['👨‍👩‍👧가족', '👨‍👩‍👧'],
   ])('src가 없으면 %s의 첫 글자를 보여준다', (name, initial) => {
     render(<Avatar name={name} />);
 

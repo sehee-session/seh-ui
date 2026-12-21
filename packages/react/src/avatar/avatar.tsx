@@ -9,8 +9,18 @@ type AvatarProps = Omit<ComponentProps<'span'>, 'children'> & {
   size?: AvatarSize;
 };
 
+const firstGrapheme = (text: string) => {
+  if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
+    const segments = new Intl.Segmenter(undefined, {
+      granularity: 'grapheme',
+    }).segment(text);
+    return segments[Symbol.iterator]().next().value?.segment;
+  }
+  return Array.from(text)[0];
+};
+
 const toInitial = (name: string) =>
-  Array.from(name.trim().normalize('NFC'))[0]?.toUpperCase();
+  firstGrapheme(name.trim().normalize('NFC'))?.toUpperCase();
 
 export const Avatar = ({
   name,
