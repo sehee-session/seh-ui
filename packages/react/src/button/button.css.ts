@@ -64,10 +64,10 @@ export const buttonSizes = styleVariants({
   },
 });
 
-const filled = (color: string) => ({
+const filled = (color: string, textColor: string = vars.color.onAccent) => ({
   backgroundColor: color,
   borderColor: color,
-  color: vars.color.onAccent,
+  color: textColor,
 
   selectors: {
     '&:hover:not(:disabled)': { opacity: 0.9 },
@@ -85,6 +85,8 @@ const ghost = style({
 
 export const buttonVariants = styleVariants({
   primary: [base, filled(vars.color.accent)],
+
+  neutral: [base, filled(vars.color.text, vars.color.bg)],
 
   secondary: [
     base,
