@@ -1,4 +1,5 @@
 export { Accordion } from './accordion/accordion';
+export { Breadcrumb } from './breadcrumb/breadcrumb';
 export { Button, buttonClassName } from './button/button';
 export type { ButtonSize, ButtonVariant } from './button/button';
 export { ColorModeToggle } from './color-mode-toggle/color-mode-toggle';
