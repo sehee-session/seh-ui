@@ -1,7 +1,13 @@
 import { Button, buttonClassName, vars } from '@seh-ui/react';
 import type { CSSProperties } from 'react';
 
-const variants = ['primary', 'secondary', 'ghost', 'danger'] as const;
+const variants = [
+  'primary',
+  'neutral',
+  'secondary',
+  'ghost',
+  'danger',
+] as const;
 
 const sizes = ['sm', 'md', 'lg'] as const;
 
