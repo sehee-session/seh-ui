@@ -6,13 +6,35 @@ import { Switch } from './switch';
 import * as styles from './switch.css';
 
 describe('Switch', () => {
-  it('role=switch인 checkbox를 그리고 className을 함께 붙인다', () => {
+  it('role=switch인 checkbox를 그리고 className을 바깥 래퍼에 붙인다', () => {
     render(<Switch aria-label="알림" className="extra" />);
 
     const input = screen.getByRole('switch', { name: '알림' });
     expect(input).toHaveAttribute('type', 'checkbox');
-    expect(input).toHaveClass(styles.track, 'extra');
+    expect(input).toHaveClass(styles.input);
+    expect(input.parentElement).toHaveClass(styles.root, 'extra');
     expect(input).not.toBeChecked();
+  });
+
+  it('썸을 input의 가상 요소가 아닌 별도 요소로 그린다', () => {
+    render(<Switch aria-label="알림" />);
+
+    const input = screen.getByRole('switch');
+    const track = input.nextElementSibling;
+    expect(track).toHaveClass(styles.track);
+    expect(track).toHaveAttribute('aria-hidden', 'true');
+    expect(track?.firstElementChild).toHaveClass(styles.thumb);
+    expect(input.children).toHaveLength(0);
+  });
+
+  it('상태를 aria-checked 없이 네이티브 checked로 알린다', async () => {
+    render(<Switch aria-label="알림" />);
+    const input = screen.getByRole('switch');
+
+    await userEvent.click(input);
+
+    expect(input).toBeChecked();
+    expect(input).not.toHaveAttribute('aria-checked');
   });
 
   it('label을 누르면 켜지고 label이 이름이 된다', async () => {

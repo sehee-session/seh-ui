@@ -9,20 +9,25 @@ export type SwitchProps = Omit<
 };
 
 export const Switch = ({ label, className, ...props }: SwitchProps) => {
-  const input = (
-    <input
-      {...props}
-      type="checkbox"
-      role="switch"
-      className={[styles.track, className].filter(Boolean).join(' ')}
-    />
+  const control = (
+    <span className={[styles.root, className].filter(Boolean).join(' ')}>
+      <input
+        {...props}
+        type="checkbox"
+        role="switch"
+        className={styles.input}
+      />
+      <span className={styles.track} aria-hidden="true">
+        <span className={styles.thumb} />
+      </span>
+    </span>
   );
 
-  if (label == null) return input;
+  if (label == null) return control;
 
   return (
     <label className={styles.label}>
-      {input}
+      {control}
       {label}
     </label>
   );
