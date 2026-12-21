@@ -40,6 +40,8 @@ export { vars } from './styles/theme.css';
 export { Switch } from './switch/switch';
 export type { SwitchProps } from './switch/switch';
 export { Table } from './table/table';
+export { TableOfContents } from './table-of-contents/table-of-contents';
+export type { TableOfContentsItem } from './table-of-contents/table-of-contents';
 export { Tabs } from './tabs/tabs';
 export type { TabsVariant } from './tabs/tabs';
 export { Textarea } from './textarea/textarea';
