@@ -88,7 +88,7 @@ export const App = () => {
             meta={currentExample.meta}
           />
         ) : (
-          <Home />
+          <Home names={names} />
         )}
       </main>
     </div>

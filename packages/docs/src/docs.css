@@ -247,3 +247,35 @@ body {
   font-size: var(--seh-ui-font-size-lg);
   line-height: 1.7;
 }
+
+.docs-principle + .docs-principle {
+  margin-top: var(--seh-ui-spacing-lg);
+}
+
+.docs-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--seh-ui-spacing-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-link {
+  display: inline-block;
+  padding: var(--seh-ui-spacing-xs) var(--seh-ui-spacing-md);
+  border: 1px solid var(--seh-ui-color-border-strong);
+  border-radius: var(--seh-ui-radius-full);
+  color: var(--seh-ui-color-text);
+  font-size: var(--seh-ui-font-size-sm);
+  text-decoration: none;
+}
+
+.docs-link:hover {
+  background: var(--seh-ui-color-surface);
+}
+
+.docs-link:focus-visible {
+  outline: 2px solid var(--seh-ui-color-accent);
+  outline-offset: 2px;
+}
