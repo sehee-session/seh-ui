@@ -78,8 +78,8 @@ const Label = ({ className, ...props }: ComponentProps<'label'>) => {
 
   return (
     <label
-      htmlFor={controlId}
       {...props}
+      htmlFor={controlId}
       className={join(styles.label, className)}
     />
   );
@@ -135,8 +135,8 @@ const Description = ({ className, ...props }: ComponentProps<'p'>) => {
 
   return (
     <p
-      id={descriptionId}
       {...props}
+      id={descriptionId}
       className={join(styles.description, className)}
     />
   );
@@ -154,9 +154,9 @@ const ErrorMessage = ({ className, ...props }: ComponentProps<'p'>) => {
 
   return (
     <p
+      {...props}
       id={errorId}
       role="alert"
-      {...props}
       className={join(styles.error, className)}
     />
   );

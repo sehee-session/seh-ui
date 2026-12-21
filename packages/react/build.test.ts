@@ -129,3 +129,20 @@ test('Typography는 variant마다 font-size와 font-weight를 자동으로 적�
     );
   }
 });
+
+test('neutral 버튼은 text를 배경으로, bg를 글자로 쓴다', () => {
+  const variants = files.find(
+    ({ fileName }) => fileName === 'button/button.css.js',
+  );
+  const className = String(
+    variants?.type === 'chunk' ? variants.code : '',
+  ).match(/neutral:\s*"(\w+)/)?.[1];
+  const rule = readCss('styles.css').match(
+    new RegExp(`\\.${className}\\s*\\{([^}]*)\\}`),
+  )?.[1];
+
+  expect(className).toBeDefined();
+  expect(rule).toMatch(/background-color:\s*var\(--seh-ui-color-text\)/);
+  expect(rule).toMatch(/border-color:\s*var\(--seh-ui-color-text\)/);
+  expect(rule).toMatch(/(?<![-\w])color:\s*var\(--seh-ui-color-bg\)/);
+});

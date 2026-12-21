@@ -3,24 +3,52 @@ import { dividerOrientations } from './divider.css';
 
 export type DividerOrientation = keyof typeof dividerOrientations;
 
-type DividerProps = Omit<ComponentProps<'div'>, 'children' | 'role'> & {
-  orientation?: DividerOrientation;
+type DividerBaseProps = {
   decorative?: boolean;
 };
 
-export const Divider = ({
-  orientation = 'horizontal',
-  decorative = false,
-  className,
-  ...props
-}: DividerProps) => (
-  <div
-    {...props}
-    {...(decorative
-      ? { role: 'none' }
-      : { role: 'separator', 'aria-orientation': orientation })}
-    className={[dividerOrientations[orientation], className]
-      .filter(Boolean)
-      .join(' ')}
-  />
-);
+type HorizontalDividerProps = Omit<ComponentProps<'hr'>, 'children' | 'role'> &
+  DividerBaseProps & {
+    orientation?: 'horizontal';
+  };
+
+type VerticalDividerProps = Omit<ComponentProps<'div'>, 'children' | 'role'> &
+  DividerBaseProps & {
+    orientation: 'vertical';
+  };
+
+type DividerProps = HorizontalDividerProps | VerticalDividerProps;
+
+const joinClassName = (...names: (string | undefined)[]) =>
+  names.filter(Boolean).join(' ');
+
+export const Divider = (props: DividerProps) => {
+  if (props.orientation === 'vertical') {
+    const { orientation, decorative = false, className, ...rest } = props;
+
+    return (
+      <div
+        {...rest}
+        {...(decorative
+          ? { role: 'none' }
+          : { role: 'separator', 'aria-orientation': orientation })}
+        className={joinClassName(dividerOrientations[orientation], className)}
+      />
+    );
+  }
+
+  const {
+    orientation = 'horizontal',
+    decorative = false,
+    className,
+    ...rest
+  } = props;
+
+  return (
+    <hr
+      {...rest}
+      {...(decorative ? { role: 'none' } : {})}
+      className={joinClassName(dividerOrientations[orientation], className)}
+    />
+  );
+};

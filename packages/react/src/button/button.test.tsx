@@ -54,6 +54,17 @@ describe('Button', () => {
     expect(button).not.toHaveAttribute('size');
   });
 
+  it('neutral variant는 고유한 클래스를 붙인다', () => {
+    render(<Button variant="neutral">임시 저장</Button>);
+
+    const { neutral, primary, secondary } = styles.buttonVariants;
+    expect(neutral).toBeDefined();
+    expect([primary, secondary]).not.toContain(neutral);
+    expect(screen.getByRole('button', { name: '임시 저장' })).toHaveClass(
+      neutral,
+    );
+  });
+
   it('disabled면 눌러도 동작하지 않는다', async () => {
     const onClick = vi.fn();
     render(
