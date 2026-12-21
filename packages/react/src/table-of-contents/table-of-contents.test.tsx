@@ -13,7 +13,8 @@ beforeEach(() => {
 
   vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
     function (this: HTMLElement) {
-      return { top: tops[this.id] ?? 0 } as DOMRect;
+      const top = tops[this.id] ?? 0;
+      return { top, bottom: top + 50 } as DOMRect;
     },
   );
 });
@@ -146,6 +147,37 @@ describe('TableOfContents', () => {
     scrollTo({ scroller: 500, a: 100, b: 480, c: 900 }, scroller);
 
     expect(link('둘째')).toHaveAttribute('aria-current', 'location');
+  });
+
+  it('스크롤이 끝까지 내려가면 마지막 제목이 활성이다', () => {
+    addHeadings();
+    const scroller = document.createElement('div');
+    document.body.append(scroller);
+    Object.defineProperties(scroller, {
+      scrollHeight: { value: 900 },
+      clientHeight: { value: 300 },
+      scrollTop: { value: 600, writable: true },
+    });
+    const scrollRef = { current: scroller };
+    tops = { a: -400, b: -100, c: 120 };
+    render(<TableOfContents items={items} scrollRef={scrollRef} />);
+
+    expect(link('셋째')).toHaveAttribute('aria-current', 'location');
+  });
+
+  it('화면에 보이는 제목을 모두 data-visible로 표시한다', () => {
+    addHeadings();
+    tops = { a: -400, b: 100, c: 300 };
+    render(<TableOfContents items={items} />);
+
+    expect(link('첫째')).not.toHaveAttribute('data-visible');
+    expect(link('둘째')).toHaveAttribute('data-visible');
+    expect(link('셋째')).toHaveAttribute('data-visible');
+
+    scrollTo({ a: -900, b: -400, c: 100 });
+
+    expect(link('둘째')).not.toHaveAttribute('data-visible');
+    expect(link('셋째')).toHaveAttribute('data-visible');
   });
 
   it('언마운트하면 스크롤 감지를 멈춘다', () => {

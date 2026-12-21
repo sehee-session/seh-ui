@@ -16,26 +16,61 @@ export const title = style({
 });
 
 export const list = style({
+  position: 'relative',
   display: 'flex',
   flexDirection: 'column',
   margin: 0,
   padding: 0,
   listStyle: 'none',
-  borderInlineStart: `1px solid ${vars.color.border}`,
 });
 
 export const item = style({
   margin: 0,
 });
 
+const duration = '300ms';
+
+export const rail = style({
+  position: 'absolute',
+  insetBlockStart: 0,
+  insetInlineStart: 0,
+  width: '100%',
+  height: '100%',
+  overflow: 'visible',
+  pointerEvents: 'none',
+});
+
+export const railTrack = style({
+  fill: 'none',
+  stroke: vars.color.border,
+  strokeWidth: 1,
+});
+
+export const railActive = style({
+  fill: 'none',
+  stroke: vars.color.text,
+  strokeWidth: 1,
+
+  selectors: {
+    '&[data-animated]': {
+      transition: `stroke-dasharray ${duration} ease, stroke-dashoffset ${duration} ease`,
+    },
+  },
+
+  '@media': {
+    '(prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
+  },
+});
+
 export const link = style({
   display: 'block',
-  marginInlineStart: '-1px',
   padding: `${vars.spacing.xs} ${vars.spacing.sm}`,
-  borderInlineStart: '1px solid transparent',
   color: vars.color.textDim,
   lineHeight: 1.4,
   textDecoration: 'none',
+  transition: `color ${duration} ease`,
 
   ':hover': {
     color: vars.color.text,
@@ -47,16 +82,27 @@ export const link = style({
   },
 
   selectors: {
-    '&[aria-current="location"]': {
-      borderInlineStartColor: vars.color.text,
+    '&[aria-current="location"], &[data-visible]': {
       color: vars.color.text,
       fontWeight: vars.fontWeight.medium,
+    },
+  },
+
+  '@media': {
+    '(prefers-reduced-motion: reduce)': {
+      transition: 'none',
     },
   },
 });
 
 export const linkDepths = styleVariants({
-  1: { paddingInlineStart: vars.spacing.sm },
-  2: { paddingInlineStart: vars.spacing.md },
-  3: { paddingInlineStart: vars.spacing.lg },
+  1: {
+    paddingInlineStart: vars.spacing.md,
+  },
+  2: {
+    paddingInlineStart: `calc(${vars.spacing.md} * 2)`,
+  },
+  3: {
+    paddingInlineStart: `calc(${vars.spacing.md} * 3)`,
+  },
 });

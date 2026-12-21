@@ -14,6 +14,7 @@ export const useActiveHeading = (
   scrollRef?: RefObject<HTMLElement | null>,
 ) => {
   const [activeId, setActiveId] = useState<string | undefined>(ids[0]);
+  const [visibleIds, setVisibleIds] = useState<string[]>([]);
   const key = ids.join('\n');
 
   useEffect(() => {
@@ -30,7 +31,25 @@ export const useActiveHeading = (
         ),
         offset,
       );
-      setActiveId(headings[index].id);
+      const scroller = scrollRef?.current ?? document.scrollingElement;
+      const atEnd =
+        !!scroller &&
+        scroller.scrollHeight > scroller.clientHeight &&
+        scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+      setActiveId(headings[atEnd ? headings.length - 1 : index].id);
+
+      const root = scrollRef?.current?.getBoundingClientRect();
+      const viewTop = (root?.top ?? 0) + offset;
+      const viewBottom = root?.bottom ?? window.innerHeight;
+      const visible = headings
+        .filter((heading) => {
+          const rect = heading.getBoundingClientRect();
+          return rect.bottom > viewTop && rect.top < viewBottom;
+        })
+        .map((heading) => heading.id);
+      setVisibleIds((previous) =>
+        previous.join('\n') === visible.join('\n') ? previous : visible,
+      );
     };
 
     update();
@@ -43,5 +62,5 @@ export const useActiveHeading = (
     };
   }, [key, offset, scrollRef]);
 
-  return [activeId, setActiveId] as const;
+  return [activeId, setActiveId, visibleIds] as const;
 };

@@ -16,6 +16,7 @@ const sections = [
   { id: 'toc-examples', label: 'Examples', depth: 1 },
   { id: 'toc-basic', label: 'Basic', depth: 2 },
   { id: 'toc-controlled', label: 'Controlled', depth: 2 },
+  { id: 'toc-faq', label: 'FAQ', depth: 1 },
 ] as const;
 
 const TableOfContentsExample = () => {
