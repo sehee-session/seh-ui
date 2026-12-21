@@ -57,7 +57,20 @@ export default defineConfig([
         'error',
         { paths: [scaleTokens], patterns: [frameworkImports] },
       ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "CallExpression[callee.property.name='join'][callee.object.callee.property.name='filter'][callee.object.arguments.0.name='Boolean']",
+          message:
+            "클래스 이름은 filter(Boolean).join(' ') 대신 utils/join의 join을 쓴다.",
+        },
+      ],
     },
+  },
+  {
+    files: ['packages/react/src/utils/join.ts'],
+    rules: { 'no-restricted-syntax': 'off' },
   },
   {
     files: ['packages/tokens/src/**/*.ts'],
