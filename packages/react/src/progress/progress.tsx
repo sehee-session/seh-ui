@@ -9,16 +9,19 @@ type ProgressProps = Omit<ComponentProps<'div'>, 'children' | 'role'> & {
   size?: ProgressSize;
 };
 
+const DEFAULT_MAX = 100;
+
 export const Progress = ({
   value,
-  max = 100,
+  max: maxProp = DEFAULT_MAX,
   size = 'md',
   className,
   ...props
 }: ProgressProps) => {
+  const max = Number.isFinite(maxProp) && maxProp > 0 ? maxProp : DEFAULT_MAX;
   const indeterminate = value === undefined;
   const current = indeterminate ? 0 : Math.min(Math.max(value, 0), max);
-  const ratio = max > 0 ? (current / max) * 100 : 0;
+  const ratio = (current / max) * 100;
 
   return (
     <div
