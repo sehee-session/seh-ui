@@ -5,6 +5,7 @@ import {
   type FieldVariant,
 } from '../styles/field.css';
 import { inputSizes } from './input.css';
+import { join } from '../utils/join';
 
 export type InputVariant = FieldVariant;
 export type InputSize = FieldSize;
@@ -22,8 +23,6 @@ export const Input = ({
 }: InputProps) => (
   <input
     {...props}
-    className={[inputSizes[size], fieldVariants[variant], className]
-      .filter(Boolean)
-      .join(' ')}
+    className={join(inputSizes[size], fieldVariants[variant], className)}
   />
 );

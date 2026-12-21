@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { badgeSizes, badgeVariants } from './badge.css';
+import { join } from '../utils/join';
 
 export type BadgeVariant = keyof typeof badgeVariants;
 export type BadgeSize = keyof typeof badgeSizes;
@@ -17,8 +18,6 @@ export const Badge = ({
 }: BadgeProps) => (
   <span
     {...props}
-    className={[badgeVariants[variant], badgeSizes[size], className]
-      .filter(Boolean)
-      .join(' ')}
+    className={join(badgeVariants[variant], badgeSizes[size], className)}
   />
 );

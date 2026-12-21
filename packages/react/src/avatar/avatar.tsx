@@ -1,5 +1,6 @@
 import { type ComponentProps, useState } from 'react';
 import { avatarSizes, image } from './avatar.css';
+import { join } from '../utils/join';
 
 export type AvatarSize = keyof typeof avatarSizes;
 
@@ -36,7 +37,7 @@ export const Avatar = ({
       role="img"
       aria-label={name}
       {...props}
-      className={[avatarSizes[size], className].filter(Boolean).join(' ')}
+      className={join(avatarSizes[size], className)}
     >
       {src && src !== failedSrc ? (
         <img

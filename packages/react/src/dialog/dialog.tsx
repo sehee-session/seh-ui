@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { Button } from '../button/button';
 import * as styles from './dialog.css';
+import { join } from '../utils/join';
 
 type DialogContextValue = {
   open: boolean;
@@ -29,9 +30,6 @@ const useDialog = () => {
   if (!context) throw new Error('Dialog.Root 안에서 사용해야 합니다.');
   return context;
 };
-
-const join = (...classNames: (string | undefined)[]) =>
-  classNames.filter(Boolean).join(' ');
 
 type RootProps = {
   open: boolean;

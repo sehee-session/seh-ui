@@ -1,8 +1,6 @@
 import { useId, type ComponentProps } from 'react';
 import * as styles from './footer.css';
-
-const join = (...classNames: (string | undefined)[]) =>
-  classNames.filter(Boolean).join(' ');
+import { join } from '../utils/join';
 
 const Root = ({ className, ...props }: ComponentProps<'footer'>) => (
   <footer {...props} className={join(styles.root, className)} />

@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { useActiveHeading } from './active-heading';
 import * as styles from './table-of-contents.css';
+import { join } from '../utils/join';
 
 export type TableOfContentsItem = {
   id: string;
@@ -64,9 +65,6 @@ const buildRail = (
 
   return { d, total, segments };
 };
-
-const join = (...classNames: (string | undefined)[]) =>
-  classNames.filter(Boolean).join(' ');
 
 export const TableOfContents = ({
   items,

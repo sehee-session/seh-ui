@@ -1,8 +1,6 @@
 import { type ComponentProps } from 'react';
 import * as styles from './appbar.css';
-
-const join = (...classNames: (string | undefined)[]) =>
-  classNames.filter(Boolean).join(' ');
+import { join } from '../utils/join';
 
 const Root = ({ className, ...props }: ComponentProps<'header'>) => (
   <header {...props} className={join(styles.root, className)} />

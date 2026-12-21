@@ -3,6 +3,7 @@ import { Icon } from '../icon/icon';
 import { Select } from '../select/select';
 import { VisuallyHidden } from '../visually-hidden/visually-hidden';
 import * as styles from './color-mode-toggle.css';
+import { join } from '../utils/join';
 
 export type ColorMode = 'light' | 'dark' | 'system';
 
@@ -59,11 +60,9 @@ export const ColorModeToggle = ({
       <Select.Trigger
         aria-label="색상 모드"
         {...props}
-        aria-describedby={[ariaDescribedby, modeId].filter(Boolean).join(' ')}
+        aria-describedby={join(ariaDescribedby, modeId)}
         size={size}
-        className={[styles.triggerSizes[size], styles.trigger, className]
-          .filter(Boolean)
-          .join(' ')}
+        className={join(styles.triggerSizes[size], styles.trigger, className)}
       >
         {icons[mode]}
         <VisuallyHidden id={modeId}>{labels[mode]}</VisuallyHidden>

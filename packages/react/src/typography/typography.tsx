@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { typographyVariants } from './typography.css';
+import { join } from '../utils/join';
 
 export type TypographyVariant = keyof typeof typographyVariants;
 
@@ -14,10 +15,5 @@ export const Typography = ({
   className,
   ...props
 }: TypographyProps) => (
-  <Tag
-    {...props}
-    className={[typographyVariants[variant], className]
-      .filter(Boolean)
-      .join(' ')}
-  />
+  <Tag {...props} className={join(typographyVariants[variant], className)} />
 );

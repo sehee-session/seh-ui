@@ -1,6 +1,7 @@
 import type { ComponentProps, ComponentType } from 'react';
 import { glyphs } from './glyphs';
 import { iconSizes } from './icon.css';
+import { join } from '../utils/join';
 
 export type IconName = keyof typeof glyphs;
 export type IconSize = keyof typeof iconSizes;
@@ -23,7 +24,7 @@ export const Icon = ({
     role: label ? 'img' : undefined,
     'aria-label': label,
     ...props,
-    className: [iconSizes[size], className].filter(Boolean).join(' '),
+    className: join(iconSizes[size], className),
   };
 
   if (typeof icon !== 'string') {

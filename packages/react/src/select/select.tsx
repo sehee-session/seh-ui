@@ -30,6 +30,7 @@ import {
 } from './keyboard';
 import { place } from './place';
 import * as styles from './select.css';
+import { join } from '../utils/join';
 
 export type SelectVariant = FieldVariant;
 export type SelectSize = FieldSize;
@@ -68,9 +69,6 @@ const useSelect = () => {
   if (!context) throw new Error('Select.Root 안에서 사용해야 합니다.');
   return context;
 };
-
-const join = (...classNames: (string | undefined)[]) =>
-  classNames.filter(Boolean).join(' ');
 
 type ValueProps<T> =
   | {
