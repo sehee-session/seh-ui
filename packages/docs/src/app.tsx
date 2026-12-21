@@ -1,5 +1,7 @@
 import { type ComponentType, useEffect, useState } from 'react';
 
+import { Sidebar } from './sidebar';
+
 const modules = import.meta.glob<{ default: ComponentType }>(
   './examples/*.tsx',
   { eager: true },
@@ -10,29 +12,41 @@ const examples = Object.entries(modules).map(([path, module]) => ({
   Example: module.default,
 }));
 
+const names = examples.map(({ name }) => name);
+
 export const App = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [current, setCurrent] = useState(names[0] ?? '');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  const currentExample = examples.find(({ name }) => name === current);
+
   return (
-    <main>
-      <h1>seh-ui</h1>
-      <button
-        type="button"
-        onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-      >
-        {theme === 'light' ? '다크 모드' : '라이트 모드'}
-      </button>
-      {examples.length === 0 && <p>아직 예시가 없습니다.</p>}
-      {examples.map(({ name, Example }) => (
-        <section key={name}>
-          <h2>{name}</h2>
-          <Example />
-        </section>
-      ))}
-    </main>
+    <div className="docs-layout">
+      <header className="docs-header">
+        <span className="docs-logo">seh-ui</span>
+        <button
+          type="button"
+          className="docs-theme"
+          onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+        >
+          {theme === 'light' ? '다크 모드' : '라이트 모드'}
+        </button>
+      </header>
+      <Sidebar names={names} current={current} onSelect={setCurrent} />
+      <main className="docs-main">
+        {currentExample ? (
+          <article className="docs-article">
+            <h1 className="docs-page-title">{currentExample.name}</h1>
+            <currentExample.Example />
+          </article>
+        ) : (
+          <p>아직 예시가 없습니다.</p>
+        )}
+      </main>
+    </div>
   );
 };

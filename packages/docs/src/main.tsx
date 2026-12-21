@@ -1,5 +1,6 @@
 import '@seh-ui/react/styles.css';
 import '@seh-ui/react/global.css';
+import './docs.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
