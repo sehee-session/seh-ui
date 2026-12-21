@@ -21,6 +21,7 @@ import {
   type ToastItem,
 } from './toast-store';
 import * as styles from './toast.css';
+import { join } from '../utils/join';
 
 const SWIPE_THRESHOLD = 80;
 
@@ -95,7 +96,7 @@ export const ToastProvider = ({
     <div
       ref={viewportRef}
       aria-live="polite"
-      className={[styles.viewport, className].filter(Boolean).join(' ')}
+      className={join(styles.viewport, className)}
       onPointerEnter={() => {
         pauseReasons.current.hovered = true;
         syncPause();

@@ -9,7 +9,8 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@seh-ui/react": "workspace:*"
+    "@seh-ui/react": "workspace:*",
+    "@seh-ui/tokens": "workspace:*"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

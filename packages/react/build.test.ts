@@ -92,3 +92,57 @@ test('toast.warning 아이콘 규칙이 warning 색을 쓴다', () => {
   expect(classNames!.some(usesWarning)).toBe(true);
   expect(styles).toContain('--seh-ui-color-warning:');
 });
+
+test('Typography는 variant마다 font-size와 font-weight를 자동으로 적용한다', () => {
+  const expected = {
+    h1: ['4xl', 'bold'],
+    h2: ['3xl', 'bold'],
+    h3: ['2xl', 'semibold'],
+    h4: ['xl', 'semibold'],
+    h5: ['lg', 'medium'],
+    h6: ['md', 'medium'],
+    p: ['md', 'regular'],
+  };
+  const source = files.find(
+    (output) => output.fileName === 'typography/typography.css.js',
+  );
+  const classNames = Object.fromEntries(
+    [
+      ...String(source?.type === 'chunk' ? source.code : '').matchAll(
+        /(\w+): "([\w-]+)"/g,
+      ),
+    ].map(([, variant, className]) => [variant, className]),
+  );
+  const styles = readCss('styles.css');
+
+  expect(Object.keys(classNames).sort()).toEqual(Object.keys(expected).sort());
+  for (const [variant, [fontSize, fontWeight]] of Object.entries(expected)) {
+    const rule = styles.match(
+      new RegExp(`\\.${classNames[variant]} \\{([^}]*)\\}`),
+    );
+
+    expect(rule?.[1]).toContain(
+      `font-size: var(--seh-ui-font-size-${fontSize});`,
+    );
+    expect(rule?.[1]).toContain(
+      `font-weight: var(--seh-ui-font-weight-${fontWeight});`,
+    );
+  }
+});
+
+test('neutral 버튼은 text를 배경으로, bg를 글자로 쓴다', () => {
+  const variants = files.find(
+    ({ fileName }) => fileName === 'button/button.css.js',
+  );
+  const className = String(
+    variants?.type === 'chunk' ? variants.code : '',
+  ).match(/neutral:\s*"(\w+)/)?.[1];
+  const rule = readCss('styles.css').match(
+    new RegExp(`\\.${className}\\s*\\{([^}]*)\\}`),
+  )?.[1];
+
+  expect(className).toBeDefined();
+  expect(rule).toMatch(/background-color:\s*var\(--seh-ui-color-text\)/);
+  expect(rule).toMatch(/border-color:\s*var\(--seh-ui-color-text\)/);
+  expect(rule).toMatch(/(?<![-\w])color:\s*var\(--seh-ui-color-bg\)/);
+});

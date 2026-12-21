@@ -1,6 +1,21 @@
 {
   "name": "@seh-ui/tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "seh-ui design tokens",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sehee-session/seh-ui.git",
+    "directory": "packages/tokens"
+  },
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "ui"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "files": [
     "dist"
@@ -13,6 +28,7 @@
     }
   },
   "scripts": {
+    "prepublishOnly": "pnpm run build",
     "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "dev": "vite build --watch --emptyOutDir false",
     "typecheck": "tsc"

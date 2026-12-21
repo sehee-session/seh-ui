@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { buttonSizes, buttonVariants } from './button.css';
+import { join } from '../utils/join';
 
 export type ButtonVariant = keyof typeof buttonVariants;
 export type ButtonSize = keyof typeof buttonSizes;
@@ -15,9 +16,7 @@ export const buttonClassName = ({
   size = 'md',
   className,
 }: ButtonClassNameOptions = {}) =>
-  [buttonSizes[size], buttonVariants[variant], className]
-    .filter(Boolean)
-    .join(' ');
+  join(buttonSizes[size], buttonVariants[variant], className);
 
 type ButtonProps = ComponentProps<'button'> & {
   variant?: ButtonVariant;

@@ -41,6 +41,19 @@ import { parseDate } from './date';
 
 `button.tsx`, `button.css.ts`
 
+### 클래스 이름은 `utils/join`으로 합친다
+
+`[a, b].filter(Boolean).join(' ')`을 직접 쓰지 않고 `packages/react/src/utils/join.ts`의 `join`을 쓴다. 컴포넌트마다 따로 정의하지 않는다. ESLint가 직접 쓴 패턴을 막는다.
+
+```ts
+// O
+import { join } from '../utils/join';
+className={join(styles.root, className)}
+
+// X
+className={[styles.root, className].filter(Boolean).join(' ')}
+```
+
 ### 코드에 주석을 달지 않는다
 
 ## Git

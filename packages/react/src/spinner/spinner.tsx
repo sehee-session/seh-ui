@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import { VisuallyHidden } from '../visually-hidden/visually-hidden';
 import { arc, circle, spinnerSizes, track } from './spinner.css';
+import { join } from '../utils/join';
 
 export type SpinnerSize = keyof typeof spinnerSizes;
 
@@ -20,7 +21,7 @@ export const Spinner = ({
   <span
     {...props}
     role="status"
-    className={[spinnerSizes[size], className].filter(Boolean).join(' ')}
+    className={join(spinnerSizes[size], className)}
   >
     <svg className={circle} viewBox="0 0 36 36" aria-hidden>
       <circle className={track} cx="18" cy="18" r={RADIUS} />
