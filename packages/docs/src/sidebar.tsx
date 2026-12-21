@@ -4,10 +4,12 @@ import { toHref } from './route';
 type SidebarProps = {
   names: string[];
   current: string;
+  open: boolean;
+  id: string;
 };
 
-export const Sidebar = ({ names, current }: SidebarProps) => (
-  <nav className="docs-sidebar" aria-label="문서">
+export const Sidebar = ({ names, current, open, id }: SidebarProps) => (
+  <nav id={id} className="docs-sidebar" aria-label="문서" data-open={open}>
     {groupNames(names)
       .filter(({ names: items }) => items.length > 0)
       .map(({ title, names: items }) => (

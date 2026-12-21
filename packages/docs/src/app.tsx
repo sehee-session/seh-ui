@@ -28,16 +28,39 @@ const names = examples.map(({ name }) => name);
 export const App = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const current = useHashRoute(names);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [current]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   const currentExample = examples.find(({ name }) => name === current);
 
   return (
     <div className="docs-layout">
       <header className="docs-header">
+        <button
+          type="button"
+          className="docs-menu"
+          aria-expanded={menuOpen}
+          aria-controls="docs-sidebar"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? '메뉴 닫기' : '메뉴'}
+        </button>
         <a href="#/" className="docs-logo">
           seh-ui
         </a>
@@ -49,7 +72,12 @@ export const App = () => {
           {theme === 'light' ? '다크 모드' : '라이트 모드'}
         </button>
       </header>
-      <Sidebar names={names} current={current} />
+      <Sidebar
+        id="docs-sidebar"
+        names={names}
+        current={current}
+        open={menuOpen}
+      />
       <main className="docs-main">
         {currentExample ? (
           <Page

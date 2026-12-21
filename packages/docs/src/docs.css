@@ -191,3 +191,54 @@ body {
   font-size: var(--seh-ui-font-size-xs);
   white-space: nowrap;
 }
+
+.docs-menu {
+  display: none;
+  padding: var(--seh-ui-spacing-xs) var(--seh-ui-spacing-md);
+  border: 1px solid var(--seh-ui-color-border-strong);
+  border-radius: var(--seh-ui-radius-full);
+  background: transparent;
+  color: var(--seh-ui-color-text);
+  font: inherit;
+  font-size: var(--seh-ui-font-size-sm);
+  cursor: pointer;
+}
+
+.docs-menu:focus-visible {
+  outline: 2px solid var(--seh-ui-color-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .docs-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docs-menu {
+    display: inline-block;
+  }
+
+  .docs-sidebar {
+    position: fixed;
+    top: 3.5rem;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    align-self: auto;
+    z-index: 1;
+    max-height: none;
+    background: var(--seh-ui-color-bg);
+  }
+
+  .docs-sidebar[data-open='false'] {
+    display: none;
+  }
+
+  .docs-main {
+    padding: var(--seh-ui-spacing-lg);
+  }
+
+  .docs-page-title {
+    font-size: var(--seh-ui-font-size-3xl);
+  }
+}
