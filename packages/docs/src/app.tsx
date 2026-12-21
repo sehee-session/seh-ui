@@ -1,4 +1,4 @@
-import { type ComponentType, useEffect, useState } from 'react';
+import { type ComponentType, useEffect, useRef, useState } from 'react';
 
 import { Home } from './home';
 import { useHashRoute } from './route';
@@ -30,6 +30,20 @@ export const App = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const current = useHashRoute(names);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const mounted = useRef(false);
+
+  useEffect(() => {
+    document.title = current ? `${current} - seh-ui` : 'seh-ui';
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    window.scrollTo(0, 0);
+    const heading = document.querySelector<HTMLElement>('main h1');
+    heading?.setAttribute('tabindex', '-1');
+    heading?.focus();
+  }, [current]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -42,7 +56,9 @@ export const App = () => {
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -54,6 +70,7 @@ export const App = () => {
     <div className="docs-layout">
       <header className="docs-header">
         <button
+          ref={menuButton}
           type="button"
           className="docs-menu"
           aria-expanded={menuOpen}
@@ -79,7 +96,7 @@ export const App = () => {
         current={current}
         open={menuOpen}
       />
-      <main className="docs-main">
+      <main className="docs-main" inert={menuOpen}>
         {currentExample ? (
           <Page
             name={currentExample.name}

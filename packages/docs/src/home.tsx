@@ -9,7 +9,7 @@ import { Button, Input } from '@seh-ui/react';
 
 export const Example = () => (
   <>
-    <Input placeholder="이름" />
+    <Input aria-label="이름" placeholder="이름" />
     <Button variant="primary" size="md">
       저장
     </Button>
