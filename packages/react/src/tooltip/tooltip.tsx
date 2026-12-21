@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import * as styles from './tooltip.css';
+import { join } from '../utils/join';
 
 export type TooltipPlacement = keyof typeof styles.tooltipPlacements;
 
@@ -54,7 +55,7 @@ export const Tooltip = ({
   return (
     <span
       {...props}
-      className={[styles.root, className].filter(Boolean).join(' ')}
+      className={join(styles.root, className)}
       onMouseEnter={(event) => {
         onMouseEnter?.(event);
         hovered.current = true;
@@ -81,9 +82,7 @@ export const Tooltip = ({
       }}
     >
       {cloneElement(children, {
-        'aria-describedby': [children.props['aria-describedby'], id]
-          .filter(Boolean)
-          .join(' '),
+        'aria-describedby': join(children.props['aria-describedby'], id),
       })}
       <span
         id={id}

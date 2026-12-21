@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { Icon } from '../icon/icon';
 import * as styles from './accordion.css';
+import { join } from '../utils/join';
 
 type AccordionContextValue = {
   isOpen: (value: string) => boolean;
@@ -33,9 +34,6 @@ const useItem = () => {
   if (!context) throw new Error('Accordion.Item 안에서 사용해야 합니다.');
   return context;
 };
-
-const join = (...classNames: (string | undefined)[]) =>
-  classNames.filter(Boolean).join(' ');
 
 type RootProps = Omit<ComponentProps<'div'>, 'defaultValue'> & {
   type?: 'single' | 'multiple';

@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { typographyVariants } from '../typography/typography.css';
 import * as styles from './feedback.css';
+import { join } from '../utils/join';
 
 type FeedbackProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {
   thumbnail?: ReactNode;
@@ -23,18 +24,13 @@ export const Feedback = ({
   className,
   ...props
 }: FeedbackProps) => (
-  <div
-    {...props}
-    className={[styles.container, className].filter(Boolean).join(' ')}
-  >
+  <div {...props} className={join(styles.container, className)}>
     {hasNode(thumbnail) && <div className={styles.thumbnail}>{thumbnail}</div>}
 
     <div className={styles.content}>
-      <div className={[typographyVariants.h6, styles.title].join(' ')}>
-        {title}
-      </div>
+      <div className={join(typographyVariants.h6, styles.title)}>{title}</div>
       {hasNode(description) && (
-        <div className={[typographyVariants.p, styles.description].join(' ')}>
+        <div className={join(typographyVariants.p, styles.description)}>
           {description}
         </div>
       )}

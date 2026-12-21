@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { dividerOrientations } from './divider.css';
+import { join } from '../utils/join';
 
 export type DividerOrientation = keyof typeof dividerOrientations;
 
@@ -19,9 +20,6 @@ type VerticalDividerProps = Omit<ComponentProps<'div'>, 'children' | 'role'> &
 
 type DividerProps = HorizontalDividerProps | VerticalDividerProps;
 
-const joinClassName = (...names: (string | undefined)[]) =>
-  names.filter(Boolean).join(' ');
-
 export const Divider = (props: DividerProps) => {
   if (props.orientation === 'vertical') {
     const { orientation, decorative = false, className, ...rest } = props;
@@ -32,7 +30,7 @@ export const Divider = (props: DividerProps) => {
         {...(decorative
           ? { role: 'none' }
           : { role: 'separator', 'aria-orientation': orientation })}
-        className={joinClassName(dividerOrientations[orientation], className)}
+        className={join(dividerOrientations[orientation], className)}
       />
     );
   }
@@ -48,7 +46,7 @@ export const Divider = (props: DividerProps) => {
     <hr
       {...rest}
       {...(decorative ? { role: 'none' } : {})}
-      className={joinClassName(dividerOrientations[orientation], className)}
+      className={join(dividerOrientations[orientation], className)}
     />
   );
 };

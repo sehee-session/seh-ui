@@ -10,6 +10,7 @@ import {
   useState,
 } from 'react';
 import * as styles from './field.css';
+import { join } from '../utils/join';
 
 type FieldContextValue = {
   controlId: string;
@@ -30,9 +31,6 @@ const useField = () => {
   if (!context) throw new Error('Field.Root 안에서 사용해야 합니다.');
   return context;
 };
-
-const join = (...classNames: (string | undefined)[]) =>
-  classNames.filter(Boolean).join(' ');
 
 type RootProps = ComponentProps<'div'> & {
   invalid?: boolean;
@@ -109,13 +107,11 @@ const Control = ({ children }: ControlProps) => {
     throw new Error('Field.Control에는 요소 하나를 넣어야 합니다.');
   }
 
-  const describedby = [
+  const describedby = join(
     children.props['aria-describedby'],
     hasDescription && descriptionId,
     invalid && hasError && errorId,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  );
 
   return cloneElement(children, {
     id: controlId,

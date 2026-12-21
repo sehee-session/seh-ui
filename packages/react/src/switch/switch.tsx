@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import * as styles from './switch.css';
+import { join } from '../utils/join';
 
 export type SwitchProps = Omit<
   ComponentProps<'input'>,
@@ -10,7 +11,7 @@ export type SwitchProps = Omit<
 
 export const Switch = ({ label, className, ...props }: SwitchProps) => {
   const control = (
-    <span className={[styles.root, className].filter(Boolean).join(' ')}>
+    <span className={join(styles.root, className)}>
       <input
         {...props}
         type="checkbox"

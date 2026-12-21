@@ -5,6 +5,7 @@ import {
   type ComponentProps,
 } from 'react';
 import { box, root } from './checkbox.css';
+import { join } from '../utils/join';
 
 export type CheckboxProps = Omit<ComponentProps<'input'>, 'type' | 'size'> & {
   indeterminate?: boolean;
@@ -27,7 +28,7 @@ export const Checkbox = ({
   });
 
   return (
-    <label className={[root, className].filter(Boolean).join(' ')}>
+    <label className={join(root, className)}>
       <input
         {...props}
         ref={inputRef}

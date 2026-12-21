@@ -1,11 +1,9 @@
 import { type ComponentProps, type SyntheticEvent } from 'react';
 import { Typography } from '../typography/typography';
 import * as styles from './card.css';
+import { join } from '../utils/join';
 
 export type CardDirection = keyof typeof styles.rootDirections;
-
-const join = (...classNames: (string | undefined)[]) =>
-  classNames.filter(Boolean).join(' ');
 
 type RootProps = ComponentProps<'div'> & {
   direction?: CardDirection;

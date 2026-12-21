@@ -1,8 +1,6 @@
 import type { ComponentProps } from 'react';
 import * as styles from './table.css';
-
-const join = (...classNames: (string | undefined)[]) =>
-  classNames.filter(Boolean).join(' ');
+import { join } from '../utils/join';
 
 type RootProps = ComponentProps<'table'> & {
   wrapperClassName?: string;

@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import * as styles from './tabs.css';
+import { join } from '../utils/join';
 
 export type TabsVariant = keyof typeof styles.tabVariants;
 
@@ -27,9 +28,6 @@ const useTabs = () => {
   if (!context) throw new Error('Tabs.Root 안에서 사용해야 합니다.');
   return context;
 };
-
-const join = (...classNames: (string | undefined)[]) =>
-  classNames.filter(Boolean).join(' ');
 
 type RootProps = Omit<ComponentProps<'div'>, 'defaultValue'> & {
   variant?: TabsVariant;

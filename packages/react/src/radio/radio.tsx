@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { radio, radioLabel } from './radio.css';
+import { join } from '../utils/join';
 
 type RadioProps = Omit<ComponentProps<'input'>, 'type' | 'children'> & {
   label?: ReactNode;
@@ -7,11 +8,7 @@ type RadioProps = Omit<ComponentProps<'input'>, 'type' | 'children'> & {
 
 export const Radio = ({ label, className, ...props }: RadioProps) => {
   const input = (
-    <input
-      {...props}
-      type="radio"
-      className={[radio, className].filter(Boolean).join(' ')}
-    />
+    <input {...props} type="radio" className={join(radio, className)} />
   );
 
   if (label === undefined || label === null || label === false || label === '')

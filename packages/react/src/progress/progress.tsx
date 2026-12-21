@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { bar, indeterminateBar, progressSizes } from './progress.css';
+import { join } from '../utils/join';
 
 export type ProgressSize = keyof typeof progressSizes;
 
@@ -30,12 +31,10 @@ export const Progress = ({
       aria-valuemin={0}
       aria-valuemax={max}
       aria-valuenow={indeterminate ? undefined : current}
-      className={[progressSizes[size], className].filter(Boolean).join(' ')}
+      className={join(progressSizes[size], className)}
     >
       <div
-        className={[bar, indeterminate && indeterminateBar]
-          .filter(Boolean)
-          .join(' ')}
+        className={join(bar, indeterminate && indeterminateBar)}
         style={indeterminate ? undefined : { width: `${ratio}%` }}
       />
     </div>

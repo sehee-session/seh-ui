@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import type { FieldSize, FieldVariant } from '../styles/field.css';
 import { textareaSizes, textareaVariants } from './textarea.css';
+import { join } from '../utils/join';
 
 export type TextareaVariant = FieldVariant;
 export type TextareaSize = FieldSize;
@@ -18,8 +19,6 @@ export const Textarea = ({
 }: TextareaProps) => (
   <textarea
     {...props}
-    className={[textareaSizes[size], textareaVariants[variant], className]
-      .filter(Boolean)
-      .join(' ')}
+    className={join(textareaSizes[size], textareaVariants[variant], className)}
   />
 );
