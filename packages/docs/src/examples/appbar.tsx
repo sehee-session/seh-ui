@@ -82,12 +82,12 @@ export const meta: PageMeta = {
   a11y: {
     keyboard: [
       {
-        text: 'Appbar는 키보드 동작을 직접 처리하지 않습니다. 안의 링크와 버튼이 DOM 순서대로 Tab 순서에 들어갑니다. 위 미리보기에서 Tab을 눌러 홈 링크, 색 모드 버튼, 글쓰기, 로그아웃 순서로 가는 것을 개발 서버에서 확인했습니다.',
+        text: 'Appbar는 키보드 동작을 직접 처리하지 않습니다. 안의 링크와 버튼이 DOM 순서대로 Tab 순서에 들어갑니다. 개발 서버에서 미리보기 앱바 안의 홈 링크, 색상 모드 버튼, 글쓰기, 로그아웃이 DOM 순서대로 모두 tabIndex 0임을 확인했습니다. Tab 키를 눌러 하나씩 이동하는 것까지는 확인하지 않았습니다.',
         level: 'manual',
       },
       {
-        text: '포커스 표시는 각 자식(Button, 링크)이 그립니다. Leading의 일반 a는 브라우저 기본 윤곽선을 씁니다(appbar.css.ts에 포커스 스타일 없음).',
-        level: 'none',
+        text: '포커스 표시는 각 자식(Button, 링크)이 그립니다. Leading의 일반 a는 브라우저 기본 윤곽선을 씁니다(appbar.css.ts에 포커스 스타일 없음). 개발 서버 다크 모드에서 키보드로 포커스한 a의 윤곽선이 브라우저 기본값(auto 1px)임을 확인했습니다. 라이트 모드와 대비는 확인하지 않았습니다.',
+        level: 'manual',
       },
     ],
     screenReader: [
