@@ -242,3 +242,8 @@ body {
     font-size: var(--seh-ui-font-size-3xl);
   }
 }
+
+.docs-lead {
+  font-size: var(--seh-ui-font-size-lg);
+  line-height: 1.7;
+}

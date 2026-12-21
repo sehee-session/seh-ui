@@ -1,5 +1,6 @@
 import { type ComponentType, useEffect, useState } from 'react';
 
+import { Home } from './home';
 import { useHashRoute } from './route';
 import { Page } from './page';
 import type { PageMeta } from './page-meta';
@@ -87,10 +88,7 @@ export const App = () => {
             meta={currentExample.meta}
           />
         ) : (
-          <article className="docs-article">
-            <h1 className="docs-page-title">seh-ui</h1>
-            <p>왼쪽 목록에서 컴포넌트를 골라 보세요.</p>
-          </article>
+          <Home />
         )}
       </main>
     </div>
