@@ -35,6 +35,8 @@ export const Tooltip = ({
   const id = useId();
   const [open, setOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const hovered = useRef(false);
+  const focused = useRef(false);
 
   const hide = () => {
     clearTimeout(timer.current);
@@ -55,19 +57,23 @@ export const Tooltip = ({
       className={[styles.root, className].filter(Boolean).join(' ')}
       onMouseEnter={(event) => {
         onMouseEnter?.(event);
+        hovered.current = true;
         show();
       }}
       onMouseLeave={(event) => {
         onMouseLeave?.(event);
-        hide();
+        hovered.current = false;
+        if (!focused.current) hide();
       }}
       onFocus={(event) => {
         onFocus?.(event);
+        focused.current = true;
         show();
       }}
       onBlur={(event) => {
         onBlur?.(event);
-        hide();
+        focused.current = false;
+        if (!hovered.current) hide();
       }}
       onKeyDown={(event) => {
         onKeyDown?.(event);

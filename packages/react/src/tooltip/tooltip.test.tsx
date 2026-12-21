@@ -74,6 +74,37 @@ describe('Tooltip', () => {
     expect(screen.queryByRole('tooltip')).toBeNull();
   });
 
+  it('포커스가 남아 있으면 포인터가 벗어나도 보인다', async () => {
+    render(
+      <Tooltip content="저장">
+        <Button>저장</Button>
+      </Tooltip>,
+    );
+
+    await userEvent.tab();
+    await userEvent.hover(screen.getByRole('button'));
+    await userEvent.unhover(screen.getByRole('button'));
+
+    expect(screen.getByRole('tooltip')).toBeInTheDocument();
+  });
+
+  it('포인터가 올라와 있으면 포커스를 잃어도 보인다', async () => {
+    render(
+      <Tooltip content="저장">
+        <Button>저장</Button>
+      </Tooltip>,
+    );
+
+    await userEvent.tab();
+    await userEvent.hover(screen.getByRole('button'));
+    await userEvent.tab();
+
+    expect(screen.getByRole('tooltip')).toBeInTheDocument();
+
+    await userEvent.unhover(screen.getByRole('button'));
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  });
+
   it('Escape로 닫는다', async () => {
     render(
       <Tooltip content="저장">
