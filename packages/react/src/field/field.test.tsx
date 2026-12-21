@@ -107,6 +107,32 @@ describe('Field', () => {
     expect(screen.getByLabelText('소개')).toBe(screen.getByRole('textbox'));
   });
 
+  it('사용자가 넘긴 htmlFor·id·role로 Field의 연결이 깨지지 않는다', () => {
+    render(
+      <Field.Root invalid>
+        <Field.Label htmlFor="other">이메일</Field.Label>
+        <Field.Control>
+          <Input />
+        </Field.Control>
+        <Field.Description id="other-desc">
+          로그인에 쓰는 주소
+        </Field.Description>
+        <Field.Error id="other-error" role="status">
+          올바른 주소가 아닙니다
+        </Field.Error>
+      </Field.Root>,
+    );
+
+    const input = screen.getByRole('textbox');
+    expect(screen.getByLabelText('이메일')).toBe(input);
+    expect(input).toHaveAccessibleDescription(
+      '로그인에 쓰는 주소 올바른 주소가 아닙니다',
+    );
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      '올바른 주소가 아닙니다',
+    );
+  });
+
   it('Root 밖에서 쓰면 에러를 던진다', () => {
     const spy = console.error;
     console.error = () => {};
