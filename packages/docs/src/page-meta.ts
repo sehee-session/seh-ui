@@ -12,6 +12,17 @@ export type PropRow = {
   description: string;
 };
 
+export type PropTable = {
+  title: string;
+  rows: PropRow[];
+};
+
+export type KeyRow = {
+  keys: string;
+  action: string;
+  level: CheckLevel;
+};
+
 export const defineProps =
   <P>() =>
   (
@@ -25,6 +36,8 @@ export const unionType = (values: readonly string[]) =>
 export type PageMeta = {
   usage?: string[];
   props?: PropRow[];
+  propTables?: PropTable[];
+  keyTable?: KeyRow[];
   decisions?: string[];
   a11y?: {
     keyboard?: A11yItem[];

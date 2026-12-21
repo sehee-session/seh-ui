@@ -1,6 +1,11 @@
 import type { ComponentType } from 'react';
 
-import { a11yGroups, checkLevelLabel, type PageMeta } from './page-meta';
+import {
+  a11yGroups,
+  checkLevelLabel,
+  type PageMeta,
+  type PropRow,
+} from './page-meta';
 
 type PageProps = {
   name: string;
@@ -8,6 +13,43 @@ type PageProps = {
   source: string;
   meta?: PageMeta;
 };
+
+const PropsTable = ({
+  caption,
+  rows,
+}: {
+  caption: string;
+  rows: PropRow[];
+}) => (
+  <div className="docs-table-wrap">
+    <table className="docs-table">
+      <caption>{caption}</caption>
+      <thead>
+        <tr>
+          {['이름', '타입', '기본값', '설명'].map((head) => (
+            <th key={head} scope="col">
+              {head}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ name, type, defaultValue, description }) => (
+          <tr key={name}>
+            <th scope="row">
+              <code>{name}</code>
+            </th>
+            <td>
+              <code>{type}</code>
+            </td>
+            <td>{defaultValue ? <code>{defaultValue}</code> : '-'}</td>
+            <td>{description}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
 
 export const Page = ({ name, Example, source, meta }: PageProps) => (
   <article className="docs-article">
@@ -39,7 +81,10 @@ export const Page = ({ name, Example, source, meta }: PageProps) => (
       </details>
     </section>
 
-    {meta?.props?.length || meta?.usage?.length ? (
+    {meta?.props?.length ||
+    meta?.usage?.length ||
+    meta?.propTables?.length ||
+    meta?.keyTable?.length ? (
       <section className="docs-section" aria-labelledby="docs-props">
         <h2 id="docs-props" className="docs-section-title">
           사용법
@@ -50,12 +95,18 @@ export const Page = ({ name, Example, source, meta }: PageProps) => (
           </p>
         ))}
         {meta.props?.length ? (
+          <PropsTable caption="props" rows={meta.props} />
+        ) : null}
+        {meta.propTables?.map(({ title, rows }) => (
+          <PropsTable key={title} caption={`props: ${title}`} rows={rows} />
+        ))}
+        {meta.keyTable?.length ? (
           <div className="docs-table-wrap">
             <table className="docs-table">
-              <caption>props</caption>
+              <caption>키보드 동작</caption>
               <thead>
                 <tr>
-                  {['이름', '타입', '기본값', '설명'].map((head) => (
+                  {['키', '동작', '확인 수준'].map((head) => (
                     <th key={head} scope="col">
                       {head}
                     </th>
@@ -63,16 +114,17 @@ export const Page = ({ name, Example, source, meta }: PageProps) => (
                 </tr>
               </thead>
               <tbody>
-                {meta.props.map(({ name, type, defaultValue, description }) => (
-                  <tr key={name}>
+                {meta.keyTable.map(({ keys, action, level }) => (
+                  <tr key={keys}>
                     <th scope="row">
-                      <code>{name}</code>
+                      <code>{keys}</code>
                     </th>
+                    <td>{action}</td>
                     <td>
-                      <code>{type}</code>
+                      <span className="docs-level" data-level={level}>
+                        {checkLevelLabel[level]}
+                      </span>
                     </td>
-                    <td>{defaultValue ? <code>{defaultValue}</code> : '-'}</td>
-                    <td>{description}</td>
                   </tr>
                 ))}
               </tbody>
