@@ -1,4 +1,6 @@
 export { Appbar } from './appbar/appbar';
+export { Avatar } from './avatar/avatar';
+export type { AvatarSize } from './avatar/avatar';
 export { Badge } from './badge/badge';
 export type { BadgeSize, BadgeVariant } from './badge/badge';
 export { Button, buttonClassName } from './button/button';
