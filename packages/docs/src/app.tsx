@@ -1,16 +1,26 @@
 import { type ComponentType, useEffect, useState } from 'react';
 
 import { useHashRoute } from './route';
+import { Page } from './page';
+import type { PageMeta } from './page-meta';
 import { Sidebar } from './sidebar';
 
-const modules = import.meta.glob<{ default: ComponentType }>(
-  './examples/*.tsx',
-  { eager: true },
-);
+const modules = import.meta.glob<{
+  default: ComponentType;
+  meta?: PageMeta;
+}>('./examples/*.tsx', { eager: true });
+
+const sources = import.meta.glob<string>('./examples/*.tsx', {
+  eager: true,
+  import: 'default',
+  query: '?raw',
+});
 
 const examples = Object.entries(modules).map(([path, module]) => ({
   name: path.replace('./examples/', '').replace('.tsx', ''),
   Example: module.default,
+  meta: module.meta,
+  source: sources[path] ?? '',
 }));
 
 const names = examples.map(({ name }) => name);
@@ -42,10 +52,12 @@ export const App = () => {
       <Sidebar names={names} current={current} />
       <main className="docs-main">
         {currentExample ? (
-          <article className="docs-article">
-            <h1 className="docs-page-title">{currentExample.name}</h1>
-            <currentExample.Example />
-          </article>
+          <Page
+            name={currentExample.name}
+            Example={currentExample.Example}
+            source={currentExample.source}
+            meta={currentExample.meta}
+          />
         ) : (
           <article className="docs-article">
             <h1 className="docs-page-title">seh-ui</h1>
