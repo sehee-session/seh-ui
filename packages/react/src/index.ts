@@ -26,6 +26,8 @@ export { Spinner } from './spinner/spinner';
 export type { SpinnerSize } from './spinner/spinner';
 export { nested } from './styles/nested';
 export { vars } from './styles/theme.css';
+export { Switch } from './switch/switch';
+export type { SwitchProps } from './switch/switch';
 export { Tabs } from './tabs/tabs';
 export type { TabsVariant } from './tabs/tabs';
 export { Textarea } from './textarea/textarea';
