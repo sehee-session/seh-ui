@@ -135,6 +135,54 @@ describe('Accordion', () => {
     expect(trigger('셋째')).toHaveFocus();
   });
 
+  it('Item이 disabled이면 Trigger에 disabled={false}를 넘겨도 누를 수 없다', async () => {
+    render(
+      <Accordion.Root>
+        <Accordion.Item value="a" disabled>
+          <Accordion.Trigger disabled={false}>첫째</Accordion.Trigger>
+          <Accordion.Panel>첫째 내용</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion.Root>,
+    );
+
+    await userEvent.click(trigger('첫째'));
+
+    expect(trigger('첫째')).toBeDisabled();
+    expect(trigger('첫째')).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('중첩된 Accordion의 Trigger는 바깥 키보드 이동에 포함되지 않는다', async () => {
+    render(
+      <Accordion.Root defaultValue={['a']}>
+        <Accordion.Item value="a">
+          <Accordion.Trigger>바깥 첫째</Accordion.Trigger>
+          <Accordion.Panel>
+            <Accordion.Root>
+              <Accordion.Item value="x">
+                <Accordion.Trigger>안쪽</Accordion.Trigger>
+                <Accordion.Panel>안쪽 내용</Accordion.Panel>
+              </Accordion.Item>
+            </Accordion.Root>
+          </Accordion.Panel>
+        </Accordion.Item>
+        <Accordion.Item value="b">
+          <Accordion.Trigger>바깥 둘째</Accordion.Trigger>
+          <Accordion.Panel>바깥 둘째 내용</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion.Root>,
+    );
+
+    trigger('바깥 첫째').focus();
+    await userEvent.keyboard('{ArrowDown}');
+    expect(trigger('바깥 둘째')).toHaveFocus();
+
+    await userEvent.keyboard('{ArrowDown}');
+    expect(trigger('바깥 첫째')).toHaveFocus();
+
+    await userEvent.keyboard('{End}');
+    expect(trigger('바깥 둘째')).toHaveFocus();
+  });
+
   it('Trigger를 heading으로 감싸고 단계를 바꿀 수 있다', () => {
     render(
       <Accordion.Root>

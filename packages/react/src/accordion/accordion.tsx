@@ -128,7 +128,7 @@ const moveFocus = (event: KeyboardEvent<HTMLButtonElement>) => {
     ...(root?.querySelectorAll<HTMLButtonElement>(
       '[data-accordion-trigger]:not(:disabled)',
     ) ?? []),
-  ];
+  ].filter((trigger) => trigger.closest('[data-accordion-root]') === root);
   const index = triggers.indexOf(event.currentTarget);
   if (index === -1) return;
 
@@ -144,6 +144,7 @@ const Trigger = ({
   headingLevel = 3,
   className,
   children,
+  disabled: triggerDisabled,
   onKeyDown,
   onClick,
   ...props
@@ -155,8 +156,8 @@ const Trigger = ({
     <div role="heading" aria-level={headingLevel} className={styles.heading}>
       <button
         type="button"
-        disabled={disabled}
         {...props}
+        disabled={disabled || triggerDisabled}
         id={triggerId(value)}
         aria-expanded={isOpen(value)}
         aria-controls={panelId(value)}
