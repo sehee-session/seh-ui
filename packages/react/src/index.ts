@@ -3,6 +3,8 @@ export { Badge } from './badge/badge';
 export type { BadgeSize, BadgeVariant } from './badge/badge';
 export { Button, buttonClassName } from './button/button';
 export type { ButtonSize, ButtonVariant } from './button/button';
+export { Checkbox } from './checkbox/checkbox';
+export type { CheckboxProps } from './checkbox/checkbox';
 export { ColorModeToggle } from './color-mode-toggle/color-mode-toggle';
 export type { ColorMode } from './color-mode-toggle/color-mode-toggle';
 export { Confirm } from './confirm/confirm';
