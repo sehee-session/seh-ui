@@ -39,6 +39,49 @@ export const Page = ({ name, Example, source, meta }: PageProps) => (
       </details>
     </section>
 
+    {meta?.props?.length || meta?.usage?.length ? (
+      <section className="docs-section" aria-labelledby="docs-props">
+        <h2 id="docs-props" className="docs-section-title">
+          사용법
+        </h2>
+        {meta.usage?.map((text) => (
+          <p key={text} className="docs-usage">
+            {text}
+          </p>
+        ))}
+        {meta.props?.length ? (
+          <div className="docs-table-wrap">
+            <table className="docs-table">
+              <caption>props</caption>
+              <thead>
+                <tr>
+                  {['이름', '타입', '기본값', '설명'].map((head) => (
+                    <th key={head} scope="col">
+                      {head}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {meta.props.map(({ name, type, defaultValue, description }) => (
+                  <tr key={name}>
+                    <th scope="row">
+                      <code>{name}</code>
+                    </th>
+                    <td>
+                      <code>{type}</code>
+                    </td>
+                    <td>{defaultValue ? <code>{defaultValue}</code> : '-'}</td>
+                    <td>{description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
+      </section>
+    ) : null}
+
     <section className="docs-section" aria-labelledby="docs-decisions">
       <h2 id="docs-decisions" className="docs-section-title">
         설계 결정

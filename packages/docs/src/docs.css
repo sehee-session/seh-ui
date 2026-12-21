@@ -321,3 +321,7 @@ body {
   color: var(--seh-ui-color-text-dim);
   font-size: var(--seh-ui-font-size-sm);
 }
+
+.docs-usage {
+  margin: 0 0 var(--seh-ui-spacing-md);
+}

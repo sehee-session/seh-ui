@@ -5,7 +5,26 @@ export type A11yItem = {
   level: CheckLevel;
 };
 
+export type PropRow = {
+  name: string;
+  type: string;
+  defaultValue?: string;
+  description: string;
+};
+
+export const defineProps =
+  <P>() =>
+  (
+    rows: (Omit<PropRow, 'name'> & { name: Extract<keyof P, string> })[],
+  ): PropRow[] =>
+    rows;
+
+export const unionType = (values: readonly string[]) =>
+  values.map((value) => `'${value}'`).join(' | ');
+
 export type PageMeta = {
+  usage?: string[];
+  props?: PropRow[];
   decisions?: string[];
   a11y?: {
     keyboard?: A11yItem[];
