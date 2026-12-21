@@ -249,7 +249,7 @@ export const meta: PageMeta = {
         level: 'auto',
       },
       {
-        text: '이 페이지 미리보기에서 Trigger에 Tab으로 포커스를 두고 ArrowDown·ArrowUp·Home·End를 눌러 이동과 순환, 비활성 항목 건너뜀을 개발 서버에서 확인했습니다. Enter와 Space로 여닫는 것도 눌러 확인했습니다.',
+        text: '이 페이지 미리보기에서 Trigger에 포커스를 두고 ArrowDown·ArrowUp·Home·End를 실제 키 입력으로 눌러 이동과 순환, 비활성 항목 건너뜀을 개발 서버에서 확인했습니다. Enter와 Space로 여닫는 것도 눌러 확인했습니다. Tab 키 이동은 모든 Trigger의 tabIndex가 0이고 비활성만 제외됨을 확인했고 Tab 키를 눌러 지나가 보지는 않았습니다.',
         level: 'manual',
       },
       {
