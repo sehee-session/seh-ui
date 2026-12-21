@@ -60,10 +60,10 @@ const ButtonExample = () => (
       </div>
     ))}
     <div style={row}>
-      <a href="#button" className={buttonClassName()}>
+      <a href="#/button" className={buttonClassName()}>
         링크 버튼
       </a>
-      <a href="#button" className={buttonClassName({ variant: 'secondary' })}>
+      <a href="#/button" className={buttonClassName({ variant: 'secondary' })}>
         <Plus />
         아이콘과 글자
       </a>

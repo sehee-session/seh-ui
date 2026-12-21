@@ -1,5 +1,6 @@
 import { type ComponentType, useEffect, useState } from 'react';
 
+import { useHashRoute } from './route';
 import { Sidebar } from './sidebar';
 
 const modules = import.meta.glob<{ default: ComponentType }>(
@@ -16,7 +17,7 @@ const names = examples.map(({ name }) => name);
 
 export const App = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [current, setCurrent] = useState(names[0] ?? '');
+  const current = useHashRoute(names);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -27,7 +28,9 @@ export const App = () => {
   return (
     <div className="docs-layout">
       <header className="docs-header">
-        <span className="docs-logo">seh-ui</span>
+        <a href="#/" className="docs-logo">
+          seh-ui
+        </a>
         <button
           type="button"
           className="docs-theme"
@@ -36,7 +39,7 @@ export const App = () => {
           {theme === 'light' ? '다크 모드' : '라이트 모드'}
         </button>
       </header>
-      <Sidebar names={names} current={current} onSelect={setCurrent} />
+      <Sidebar names={names} current={current} />
       <main className="docs-main">
         {currentExample ? (
           <article className="docs-article">
@@ -44,7 +47,10 @@ export const App = () => {
             <currentExample.Example />
           </article>
         ) : (
-          <p>아직 예시가 없습니다.</p>
+          <article className="docs-article">
+            <h1 className="docs-page-title">seh-ui</h1>
+            <p>왼쪽 목록에서 컴포넌트를 골라 보세요.</p>
+          </article>
         )}
       </main>
     </div>

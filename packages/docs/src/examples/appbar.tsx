@@ -15,7 +15,7 @@ const AppbarExample = () => {
         <Appbar.Root key={title}>
           <Appbar.Leading>
             <a
-              href="#appbar"
+              href="#/appbar"
               aria-label="홈"
               style={{ textDecoration: 'none' }}
             >
