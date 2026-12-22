@@ -1,12 +1,12 @@
 import type { ComponentType } from 'react';
 
-import { tokenize } from './highlight';
 import {
   a11yGroups,
   checkLevelLabel,
   type PageMeta,
   type PropRow,
 } from './page-meta';
+import { SourceCode } from './source-code';
 
 type PageProps = {
   name: string;
@@ -71,24 +71,7 @@ export const Page = ({ name, Example, source, meta }: PageProps) => (
       </h2>
       <details className="docs-source">
         <summary>소스 코드 보기</summary>
-        <pre
-          className="docs-code"
-          tabIndex={0}
-          role="region"
-          aria-label={`${name} 소스 코드`}
-        >
-          <code>
-            {tokenize(source).map(({ kind, text }, index) =>
-              kind === 'plain' ? (
-                text
-              ) : (
-                <span key={index} className={`docs-token-${kind}`}>
-                  {text}
-                </span>
-              ),
-            )}
-          </code>
-        </pre>
+        <SourceCode source={source} label={`${name} 소스 코드`} />
       </details>
     </section>
 

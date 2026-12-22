@@ -10,7 +10,11 @@
   },
   "dependencies": {
     "@seh-ui/react": "workspace:*",
-    "@seh-ui/tokens": "workspace:*"
+    "@seh-ui/tokens": "workspace:*",
+    "@shikijs/core": "^4.6.1",
+    "@shikijs/engine-javascript": "^4.6.1",
+    "@shikijs/langs": "^4.6.1",
+    "@shikijs/themes": "^4.6.1"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

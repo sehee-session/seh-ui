@@ -156,21 +156,12 @@ body {
   font-size: var(--seh-ui-font-size-sm);
 }
 
-.docs-token-comment {
-  color: var(--seh-ui-color-text-dim);
-  font-style: italic;
+.docs-token {
+  color: var(--docs-token-light);
 }
 
-.docs-token-keyword {
-  color: var(--seh-ui-color-accent);
-}
-
-.docs-token-string {
-  color: var(--seh-ui-color-success);
-}
-
-.docs-token-number {
-  color: var(--seh-ui-color-danger);
+[data-theme='dark'] .docs-token {
+  color: var(--docs-token-dark);
 }
 
 .docs-code:focus-visible {
