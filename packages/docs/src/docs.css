@@ -156,6 +156,23 @@ body {
   font-size: var(--seh-ui-font-size-sm);
 }
 
+.docs-token-comment {
+  color: var(--seh-ui-color-text-dim);
+  font-style: italic;
+}
+
+.docs-token-keyword {
+  color: var(--seh-ui-color-accent);
+}
+
+.docs-token-string {
+  color: var(--seh-ui-color-success);
+}
+
+.docs-token-number {
+  color: var(--seh-ui-color-danger);
+}
+
 .docs-code:focus-visible {
   outline: 2px solid var(--seh-ui-color-accent);
   outline-offset: 2px;

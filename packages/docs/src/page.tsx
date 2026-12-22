@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 
+import { tokenize } from './highlight';
 import {
   a11yGroups,
   checkLevelLabel,
@@ -76,7 +77,17 @@ export const Page = ({ name, Example, source, meta }: PageProps) => (
           role="region"
           aria-label={`${name} 소스 코드`}
         >
-          <code>{source}</code>
+          <code>
+            {tokenize(source).map(({ kind, text }, index) =>
+              kind === 'plain' ? (
+                text
+              ) : (
+                <span key={index} className={`docs-token-${kind}`}>
+                  {text}
+                </span>
+              ),
+            )}
+          </code>
         </pre>
       </details>
     </section>
