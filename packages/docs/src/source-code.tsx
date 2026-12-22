@@ -1,6 +1,6 @@
 import { type CSSProperties, useEffect, useState } from 'react';
 
-import { highlight, type HighlightedLine } from './highlight';
+import type { HighlightedLine } from './highlight';
 
 type SourceCodeProps = {
   source: string;
@@ -20,7 +20,8 @@ export const SourceCode = ({ source, label }: SourceCodeProps) => {
 
   useEffect(() => {
     let active = true;
-    highlight(source)
+    import('./highlight')
+      .then(({ highlight }) => highlight(source))
       .then((lines) => {
         if (active) setDone({ source, lines });
       })
