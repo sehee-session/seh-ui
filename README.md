@@ -2,13 +2,15 @@
 
 개인 디자인 시스템입니다. 특정 프레임워크에 묶이지 않도록 만들었습니다.
 
+문서 사이트: https://sehee-session.github.io/seh-ui/
+
 ## 패키지
 
 | 패키지                              | 설명                                   |
 | ----------------------------------- | -------------------------------------- |
 | [`@seh-ui/react`](packages/react)   | React 컴포넌트                         |
 | [`@seh-ui/tokens`](packages/tokens) | 색, 크기, 그림자 같은 디자인 토큰      |
-| `@seh-ui/docs` (배포하지 않음)      | 컴포넌트를 눈으로 확인하는 문서 사이트 |
+| `@seh-ui/docs`                      | 컴포넌트를 눈으로 확인하는 문서 사이트 |
 
 `@seh-ui/react`는 `@seh-ui/tokens`를 의존합니다.
 

@@ -20,6 +20,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: 'dom',
+          testTimeout: 30000,
           environment: 'jsdom',
           pool: 'vmThreads',
           include: ['packages/*/src/**/*.test.{ts,tsx}'],

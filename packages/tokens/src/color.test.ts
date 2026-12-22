@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  contrast,
   darkColor,
   gray,
   green,
   lightColor,
+  luminance,
   orange,
   rose,
   yellow,
@@ -34,22 +36,6 @@ const hue = (hex: string) => {
 const hueGap = (a: string, b: string) => {
   const gap = Math.abs(hue(a) - hue(b));
   return Math.min(gap, 360 - gap);
-};
-
-const luminance = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((start) => {
-    const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
-    return channel <= 0.03928
-      ? channel / 12.92
-      : ((channel + 0.055) / 1.055) ** 2.4;
-  });
-
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-
-const contrast = (a: string, b: string) => {
-  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (light + 0.05) / (dark + 0.05);
 };
 
 const TEXT_MIN = 4.5;
