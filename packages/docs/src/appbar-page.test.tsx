@@ -22,7 +22,7 @@ test('props 표가 Root와 나머지 부분으로 나뉘어 있다', () => {
   openPage('appbar');
   expect(
     rowNames(screen.getByRole('table', { name: 'props: Appbar.Root' })),
-  ).toEqual(['className']);
+  ).toEqual(['hideOnScroll', 'className']);
   expect(
     rowNames(
       screen.getByRole('table', {
