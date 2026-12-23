@@ -391,36 +391,34 @@ body {
   white-space: nowrap;
 }
 
-@media (max-width: 768px) {
-  .docs-props-table,
-  .docs-props-table caption,
-  .docs-props-table tbody,
-  .docs-props-table tr,
-  .docs-props-table th,
-  .docs-props-table td {
-    display: block;
-  }
+.docs-props-table,
+.docs-props-table caption,
+.docs-props-table tbody,
+.docs-props-table tr,
+.docs-props-table th,
+.docs-props-table td {
+  display: block;
+}
 
-  .docs-props-table thead {
-    display: none;
-  }
+.docs-props-table thead {
+  display: none;
+}
 
-  .docs-props-table tr {
-    padding: var(--seh-ui-spacing-sm) 0;
-    border-bottom: 1px solid var(--seh-ui-color-border);
-  }
+.docs-props-table tr {
+  padding: var(--seh-ui-spacing-sm) 0;
+  border-bottom: 1px solid var(--seh-ui-color-border);
+}
 
-  .docs-props-table th,
-  .docs-props-table td {
-    padding: var(--seh-ui-spacing-xs) 0;
-    border: 0;
-    overflow-wrap: anywhere;
-  }
+.docs-props-table th,
+.docs-props-table td {
+  padding: var(--seh-ui-spacing-xs) 0;
+  border: 0;
+  overflow-wrap: anywhere;
+}
 
-  .docs-props-table td::before {
-    content: attr(data-label);
-    display: block;
-    color: var(--seh-ui-color-text-dim);
-    font-size: var(--seh-ui-font-size-xs);
-  }
+.docs-props-table td::before {
+  content: attr(data-label);
+  display: block;
+  color: var(--seh-ui-color-text-dim);
+  font-size: var(--seh-ui-font-size-xs);
 }
