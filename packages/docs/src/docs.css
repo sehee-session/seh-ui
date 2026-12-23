@@ -368,3 +368,16 @@ body {
 .docs-usage {
   margin: 0 0 var(--seh-ui-spacing-md);
 }
+
+.docs-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--seh-ui-spacing-sm) var(--seh-ui-spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-token-table th {
+  white-space: nowrap;
+}
