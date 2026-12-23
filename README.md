@@ -1,6 +1,6 @@
 # seh-ui
 
-개인 디자인 시스템입니다. 특정 프레임워크에 묶이지 않도록 만들었습니다.
+개인 디자인 시스템이에요. 특정 프레임워크에 묶이지 않도록 만들었어요.
 
 문서 사이트: https://sehee-session.github.io/seh-ui/
 
@@ -12,11 +12,11 @@
 | [`@seh-ui/tokens`](packages/tokens) | 색, 크기, 그림자 같은 디자인 토큰      |
 | `@seh-ui/docs`                      | 컴포넌트를 눈으로 확인하는 문서 사이트 |
 
-`@seh-ui/react`는 `@seh-ui/tokens`를 의존합니다.
+`@seh-ui/react`는 `@seh-ui/tokens`를 의존해요.
 
 ## 개발
 
-Node 24 이상과 pnpm이 필요합니다.
+Node 24 이상과 pnpm이 필요해요.
 
 ```bash
 pnpm install

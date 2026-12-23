@@ -4,6 +4,7 @@ import { beforeEach, expect, test } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/spinner';
+import { openTab } from './page-test-utils';
 
 const open = () => {
   window.location.hash = '#/spinner';
@@ -29,10 +30,7 @@ test('spinner 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'spinner' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
-  expect(
-    screen.getAllByText(/불러오는 중임을 알리는 도는 원/),
-  ).not.toHaveLength(0);
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
 });
 
 test('props 표가 Spinner의 props를 순서대로 적고 size는 값을 적는다', () => {
@@ -78,6 +76,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
       expect(['auto', 'manual', 'none']).toContain(level),
     );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('자동 검사').length).toBeGreaterThan(0);
 });

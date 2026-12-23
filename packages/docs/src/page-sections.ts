@@ -6,25 +6,25 @@ export type PageSection = {
   depth: 1 | 2;
 };
 
-export const hasUsage = (meta?: PageMeta): meta is PageMeta =>
-  Boolean(
-    meta?.props?.length ||
-    meta?.usage?.length ||
-    meta?.propTables?.length ||
-    meta?.keyTable?.length,
-  );
+export type PageTab = 'preview' | 'tokens' | 'a11y';
 
-export const getSections = (meta?: PageMeta): PageSection[] => [
-  { id: 'docs-preview', label: '미리보기', depth: 1 },
-  { id: 'docs-source', label: '소스 코드', depth: 1 },
-  ...(hasUsage(meta)
-    ? [{ id: 'docs-props', label: '사용법', depth: 1 } as const]
-    : []),
-  { id: 'docs-decisions', label: '설계 결정', depth: 1 },
-  { id: 'docs-a11y', label: '접근성', depth: 1 },
-  ...a11yGroups.map(({ key, title }) => ({
-    id: `docs-a11y-${key}`,
-    label: title,
-    depth: 2 as const,
-  })),
+export const getTabs = (hasTokens: boolean) => [
+  { value: 'preview', label: '미리보기' },
+  ...(hasTokens ? [{ value: 'tokens', label: '토큰' }] : []),
+  { value: 'a11y', label: '접근성' },
 ];
+
+export const hasProps = (meta?: PageMeta): meta is PageMeta =>
+  Boolean(meta?.props?.length || meta?.propTables?.length);
+
+export const getSections = (tab: PageTab): PageSection[] => {
+  if (tab === 'tokens') return [];
+  if (tab === 'a11y') {
+    return a11yGroups.map(({ key, title }) => ({
+      id: `docs-a11y-${key}`,
+      label: title,
+      depth: 1 as const,
+    }));
+  }
+  return [{ id: 'docs-source', label: '소스 코드', depth: 1 }];
+};

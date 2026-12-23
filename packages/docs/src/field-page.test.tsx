@@ -4,6 +4,7 @@ import { beforeEach, expect, test } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/field';
+import { openTab } from './page-test-utils';
 
 const open = () => {
   window.location.hash = '#/field';
@@ -31,8 +32,7 @@ test('field 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'field' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
-  expect(screen.getAllByText(/useId로 한 번 만들고/)).not.toHaveLength(0);
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
 });
 
 test('props 표가 Root·Label·Control·Description·Error 순서로 있고 이름이 컴포넌트 props와 같다', () => {
@@ -49,22 +49,22 @@ test('props 표가 Root·Label·Control·Description·Error 순서로 있고 이
 test('이메일 입력창은 처음에는 도움말만 가지고 @ 없는 글자를 치면 오류 문구와 aria-invalid가 생긴다', () => {
   open();
   expect(email()).toBeValid();
-  expect(email()).toHaveAccessibleDescription('로그인에 쓰는 주소입니다.');
+  expect(email()).toHaveAccessibleDescription('로그인에 쓰는 주소예요.');
   expect(within(preview()).queryByRole('alert')).toBeNull();
 
   fireEvent.change(email(), { target: { value: 'seh' } });
   expect(email()).toBeInvalid();
   expect(within(preview()).getByRole('alert')).toHaveTextContent(
-    '올바른 주소가 아닙니다.',
+    '올바른 주소가 아니에요.',
   );
   expect(email()).toHaveAccessibleDescription(
-    '로그인에 쓰는 주소입니다. 올바른 주소가 아닙니다.',
+    '로그인에 쓰는 주소예요. 올바른 주소가 아니에요.',
   );
 
   fireEvent.change(email(), { target: { value: 'seh@example.com' } });
   expect(email()).toBeValid();
   expect(within(preview()).queryByRole('alert')).toBeNull();
-  expect(email()).toHaveAccessibleDescription('로그인에 쓰는 주소입니다.');
+  expect(email()).toHaveAccessibleDescription('로그인에 쓰는 주소예요.');
 });
 
 test('라벨이 입력 요소의 이름이 되고 비활성 Field는 컨트롤을 비활성으로 만든다', () => {
@@ -87,6 +87,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
       expect(['auto', 'manual', 'none']).toContain(level),
     );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });

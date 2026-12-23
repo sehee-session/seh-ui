@@ -1,6 +1,6 @@
 # @seh-ui/tokens
 
-seh-ui의 디자인 토큰입니다. 값만 담은 일반 객체라서 React 없이도 쓸 수 있습니다.
+seh-ui의 디자인 토큰이에요. 값만 담은 일반 객체라서 React 없이도 쓸 수 있어요.
 
 ## 설치
 
@@ -32,7 +32,7 @@ const buttonStyle = {
 };
 ```
 
-React 컴포넌트와 함께 쓴다면 `@seh-ui/react`의 `vars`로 CSS 변수를 쓰는 편이 모드 전환에 맞습니다.
+React 컴포넌트와 함께 쓴다면 `@seh-ui/react`의 `vars`로 CSS 변수를 쓰는 편이 모드 전환에 맞아요.
 
 ## 라이선스
 

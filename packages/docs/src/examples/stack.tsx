@@ -1,0 +1,121 @@
+import { Button, HStack, VStack } from '@seh-ui/react';
+
+import { defineProps, type PageMeta, unionType } from '../page-meta';
+
+const gaps = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
+
+const aligns = ['start', 'center', 'end', 'stretch', 'baseline'] as const;
+const justifies = ['start', 'center', 'end', 'between'] as const;
+const elements = [
+  'div',
+  'section',
+  'header',
+  'footer',
+  'main',
+  'nav',
+  'form',
+] as const;
+
+const StackExample = () => (
+  <VStack gap="lg">
+    <VStack gap="sm">
+      <span>첫 번째</span>
+      <span>두 번째</span>
+      <span>세 번째</span>
+    </VStack>
+    <HStack>
+      <Button variant="primary">저장</Button>
+      <Button variant="secondary">취소</Button>
+    </HStack>
+    <VStack divider>
+      <span>프로필</span>
+      <span>알림</span>
+      <span>보안</span>
+    </VStack>
+    <HStack justify="between">
+      <span>합계</span>
+      <span>12,000원</span>
+    </HStack>
+    <HStack gap="sm" justify="end" wrap>
+      <Button variant="secondary">임시 저장</Button>
+      <Button variant="primary">발행</Button>
+    </HStack>
+    <HStack as="nav" aria-label="바닥글 메뉴" gap="sm" divider>
+      <span>이용약관</span>
+      <span>개인정보</span>
+      <span>고객센터</span>
+    </HStack>
+  </VStack>
+);
+
+export default StackExample;
+
+export const meta: PageMeta = {
+  props: defineProps<Parameters<typeof VStack>[0]>()([
+    {
+      name: 'gap',
+      type: unionType(gaps),
+      defaultValue: "'md'",
+      description: '항목 사이 간격이에요. spacing 토큰을 써요.',
+    },
+    {
+      name: 'align',
+      type: unionType(aligns),
+      defaultValue: "VStack 'stretch', HStack 'center'",
+      description: '교차축 정렬이에요(align-items).',
+    },
+    {
+      name: 'justify',
+      type: unionType(justifies),
+      defaultValue: "'start'",
+      description: '주축 정렬이에요(justify-content).',
+    },
+    {
+      name: 'wrap',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'true이면 자식이 다음 줄로 넘어갈 수 있어요.',
+    },
+    {
+      name: 'as',
+      type: unionType(elements),
+      defaultValue: "'div'",
+      description: '그릴 HTML 태그예요.',
+    },
+    {
+      name: 'divider',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'true이면 항목 사이에 장식용 구분선을 넣어요.',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      description: '컴포넌트 클래스 뒤에 합쳐져요.',
+    },
+  ]),
+  a11y: {
+    keyboard: [
+      {
+        text: 'VStack과 HStack은 포커스를 받지 않고 키보드 동작이 없어요. Tab 순서는 자식을 적은 순서 그대로예요.',
+        level: 'none',
+      },
+    ],
+    screenReader: [
+      {
+        text: '기본 div는 role이 없어 배치 자체는 읽히지 않아요. as로 nav, main 같은 태그를 고르면 그 태그의 의미대로 읽혀요. divider의 선은 role="none"이에요. stack.test.tsx와 stack-page.test.tsx가 검사해요.',
+        level: 'auto',
+      },
+      {
+        text: '이 페이지는 stack-page.test.tsx가 axe로 라이트·다크 모두 위반이 없는지 검사해요. 색 대비 규칙은 jsdom이 색을 계산하지 못해 꺼요.',
+        level: 'auto',
+      },
+    ],
+    contrast: [
+      {
+        text: '배치 컴포넌트라 자체 색이 없어요. divider의 선은 꾸밈용이라 대비 기준의 대상으로 보지 않았어요. Divider 페이지의 색 대비 항목을 참고해 주세요.',
+        level: 'none',
+      },
+    ],
+  },
+};

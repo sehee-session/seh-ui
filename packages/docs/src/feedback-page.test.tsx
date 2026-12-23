@@ -4,6 +4,7 @@ import { beforeEach, expect, test } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/feedback';
+import { openTab } from './page-test-utils';
 
 const open = () => {
   window.location.hash = '#/feedback';
@@ -24,8 +25,7 @@ test('feedback 페이지가 라우팅으로 열리고 빈 칸이 없다', () => 
   expect(
     screen.getByRole('heading', { level: 1, name: 'feedback' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
-  expect(screen.getAllByText(/없는 칸은 비어 있는 영역도/)).not.toHaveLength(0);
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
 });
 
 test('props 표가 Feedback의 props를 순서대로 적는다', () => {
@@ -45,7 +45,7 @@ test('미리보기는 error·empty·title만 있는 세 가지를 보여 준다'
     .getByRole('region', { name: '미리보기' })
     .querySelector<HTMLElement>('.docs-preview') as HTMLElement;
   expect(
-    within(preview).getByText('스토리를 불러오지 못했습니다.'),
+    within(preview).getByText('스토리를 불러오지 못했어요.'),
   ).toBeInTheDocument();
   expect(
     within(preview).getByRole('button', { name: '다시 시도' }),
@@ -54,7 +54,7 @@ test('미리보기는 error·empty·title만 있는 세 가지를 보여 준다'
     within(preview).getByRole('link', { name: '스토리 작성하기' }),
   ).toBeInTheDocument();
   expect(
-    within(preview).getByText('아직 시리즈가 없습니다.'),
+    within(preview).getByText('아직 시리즈가 없어요.'),
   ).toBeInTheDocument();
   expect(within(preview).queryByRole('heading')).toBeNull();
   expect(within(preview).queryByRole('status')).toBeNull();
@@ -71,6 +71,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
       expect(['auto', 'manual', 'none']).toContain(level),
     );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });

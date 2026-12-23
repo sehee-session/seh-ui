@@ -1,10 +1,22 @@
 import { fileURLToPath } from 'node:url';
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
-import { defaultClientConditions } from 'vite';
+import { defaultClientConditions, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
+const keepRawSource = (plugin: Plugin): Plugin => {
+  const { transform } = plugin;
+  if (typeof transform !== 'function') return plugin;
+  return {
+    ...plugin,
+    transform(code, id, options) {
+      if (id.endsWith('?raw')) return null;
+      return transform.call(this, code, id, options);
+    },
+  };
+};
+
 export default defineConfig({
-  plugins: [vanillaExtractPlugin()],
+  plugins: [[vanillaExtractPlugin()].flat().map(keepRawSource)],
   resolve: {
     conditions: ['@seh-ui/source', ...defaultClientConditions],
     alias: {

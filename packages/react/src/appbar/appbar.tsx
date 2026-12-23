@@ -1,10 +1,30 @@
-import { type ComponentProps } from 'react';
+import { type ComponentProps, useImperativeHandle, useRef } from 'react';
 import * as styles from './appbar.css';
+import { useHideOnScroll } from './use-hide-on-scroll';
 import { join } from '../utils/join';
 
-const Root = ({ className, ...props }: ComponentProps<'header'>) => (
-  <header {...props} className={join(styles.root, className)} />
-);
+type RootProps = ComponentProps<'header'> & {
+  hideOnScroll?: boolean;
+};
+
+const Root = ({
+  className,
+  hideOnScroll = false,
+  ref,
+  ...props
+}: RootProps) => {
+  const innerRef = useRef<HTMLElement>(null);
+  useImperativeHandle(ref, () => innerRef.current!, []);
+  useHideOnScroll(innerRef, hideOnScroll);
+
+  return (
+    <header
+      {...props}
+      ref={innerRef}
+      className={join(styles.root, className)}
+    />
+  );
+};
 
 const Leading = ({ className, ...props }: ComponentProps<'div'>) => (
   <div {...props} className={join(styles.leading, className)} />

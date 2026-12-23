@@ -11,6 +11,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/dialog';
+import { keyboardTable, openTab } from './page-test-utils';
 
 const showModal = vi.fn(function (this: HTMLDialogElement) {
   this.setAttribute('open', '');
@@ -60,7 +61,7 @@ test('dialog 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'dialog' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
   expect(screen.getAllByText(/Esc, 배경/)).not.toHaveLength(0);
 });
 
@@ -87,7 +88,7 @@ test('컴포넌트별 props 표와 키보드 동작 표가 있다', () => {
     'Dialog.Actions',
   ]);
   expect(rowNames(closeTable)).toEqual(['variant', 'onClick']);
-  expect(rowNames(screen.getByRole('table', { name: '키보드 동작' }))).toEqual([
+  expect(rowNames(keyboardTable())).toEqual([
     'Enter, Space (열기 버튼)',
     'Tab, Shift+Tab',
     'Escape',
@@ -107,7 +108,7 @@ test('열린 대화상자는 Title과 Description으로 이름과 설명이 이�
   open();
   const dialog = openDialog();
   expect(dialog).toHaveAccessibleName('프로필 수정');
-  expect(dialog).toHaveAccessibleDescription('이름과 소개를 바꿀 수 있습니다.');
+  expect(dialog).toHaveAccessibleDescription('이름과 소개를 바꿀 수 있어요.');
 });
 
 test('키보드 동작 표대로 Esc(cancel)로 닫기를 요청하면 닫힌다', () => {
@@ -148,6 +149,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
     ({ level }) => expect(['auto', 'manual', 'none']).toContain(level),
   );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });
