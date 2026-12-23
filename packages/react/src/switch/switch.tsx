@@ -1,12 +1,12 @@
-import type { ComponentProps, ReactNode } from 'react';
+import type * as React from 'react';
 import * as styles from './switch.css';
 import { join } from '../utils/join';
 
 export type SwitchProps = Omit<
-  ComponentProps<'input'>,
+  React.ComponentProps<'input'>,
   'type' | 'role' | 'size' | 'children'
 > & {
-  label?: ReactNode;
+  label?: React.ReactNode;
 };
 
 export const Switch = ({ label, className, ...props }: SwitchProps) => {

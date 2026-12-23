@@ -1,11 +1,4 @@
-import {
-  type ComponentProps,
-  createContext,
-  type KeyboardEvent,
-  use,
-  useId,
-  useState,
-} from 'react';
+import * as React from 'react';
 import { Icon } from '../icon/icon';
 import * as styles from './accordion.css';
 import { join } from '../utils/join';
@@ -17,25 +10,28 @@ type AccordionContextValue = {
   panelId: (value: string) => string;
 };
 
-const AccordionContext = createContext<AccordionContextValue | null>(null);
+const AccordionContext = React.createContext<AccordionContextValue | null>(
+  null,
+);
 
 const useAccordion = () => {
-  const context = use(AccordionContext);
+  const context = React.use(AccordionContext);
   if (!context) throw new Error('Accordion.Root 안에서 사용해야 합니다.');
   return context;
 };
 
-const ItemContext = createContext<{ value: string; disabled: boolean } | null>(
-  null,
-);
+const ItemContext = React.createContext<{
+  value: string;
+  disabled: boolean;
+} | null>(null);
 
 const useItem = () => {
-  const context = use(ItemContext);
+  const context = React.use(ItemContext);
   if (!context) throw new Error('Accordion.Item 안에서 사용해야 합니다.');
   return context;
 };
 
-type RootProps = Omit<ComponentProps<'div'>, 'defaultValue'> & {
+type RootProps = Omit<React.ComponentProps<'div'>, 'defaultValue'> & {
   type?: 'single' | 'multiple';
 } & (
     | {
@@ -58,8 +54,8 @@ const Root = ({
   className,
   ...props
 }: RootProps) => {
-  const id = useId();
-  const [uncontrolled, setUncontrolled] = useState(defaultValue);
+  const id = React.useId();
+  const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
   const opened = value ?? uncontrolled;
 
   const toggle = (item: string) => {
@@ -91,7 +87,7 @@ const Root = ({
   );
 };
 
-type ItemProps = ComponentProps<'div'> & {
+type ItemProps = React.ComponentProps<'div'> & {
   value: string;
   disabled?: boolean;
 };
@@ -117,7 +113,7 @@ const moves: Record<string, (index: number, length: number) => number> = {
   End: (_, length) => length - 1,
 };
 
-const moveFocus = (event: KeyboardEvent<HTMLButtonElement>) => {
+const moveFocus = (event: React.KeyboardEvent<HTMLButtonElement>) => {
   const move = moves[event.key];
   if (!move || event.altKey || event.ctrlKey || event.metaKey) return;
 
@@ -134,7 +130,7 @@ const moveFocus = (event: KeyboardEvent<HTMLButtonElement>) => {
   triggers[move(index, triggers.length)].focus();
 };
 
-type TriggerProps = ComponentProps<'button'> & {
+type TriggerProps = React.ComponentProps<'button'> & {
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 };
 
@@ -177,7 +173,7 @@ const Trigger = ({
   );
 };
 
-const Panel = ({ className, ...props }: ComponentProps<'div'>) => {
+const Panel = ({ className, ...props }: React.ComponentProps<'div'>) => {
   const { isOpen, triggerId, panelId } = useAccordion();
   const { value } = useItem();
 

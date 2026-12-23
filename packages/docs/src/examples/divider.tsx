@@ -1,5 +1,5 @@
 import { Divider, vars } from '@seh-ui/react';
-import type { CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
@@ -10,7 +10,7 @@ type HorizontalProps = Extract<
 
 const orientations = ['horizontal', 'vertical'] as const;
 
-const row: CSSProperties = {
+const row: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   gap: vars.spacing.md,

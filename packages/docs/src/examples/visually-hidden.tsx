@@ -1,9 +1,9 @@
 import { Button, Icon, VisuallyHidden, vars } from '@seh-ui/react';
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type HiddenProps = ComponentProps<typeof VisuallyHidden>;
+type HiddenProps = React.ComponentProps<typeof VisuallyHidden>;
 
 const VisuallyHiddenExample = () => (
   <>

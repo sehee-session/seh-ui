@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import * as React from 'react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Appbar } from './appbar';
@@ -138,7 +138,7 @@ describe('Appbar.Root hideOnScroll', () => {
   });
 
   it('켜져 있어도 ref를 넘긴다', () => {
-    const ref = createRef<HTMLElement>();
+    const ref = React.createRef<HTMLElement>();
     render(
       <Appbar.Root ref={ref} hideOnScroll>
         내용

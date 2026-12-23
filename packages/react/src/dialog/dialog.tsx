@@ -1,13 +1,4 @@
-import {
-  type ComponentProps,
-  type ReactNode,
-  createContext,
-  use,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react';
+import * as React from 'react';
 import { Button } from '../button/button';
 import * as styles from './dialog.css';
 import { join } from '../utils/join';
@@ -23,10 +14,10 @@ type DialogContextValue = {
   setHasDescription: (value: boolean) => void;
 };
 
-const DialogContext = createContext<DialogContextValue | null>(null);
+const DialogContext = React.createContext<DialogContextValue | null>(null);
 
 const useDialog = () => {
-  const context = use(DialogContext);
+  const context = React.use(DialogContext);
   if (!context) throw new Error('Dialog.Root 안에서 사용해야 합니다.');
   return context;
 };
@@ -34,13 +25,13 @@ const useDialog = () => {
 type RootProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  children?: ReactNode;
+  children?: React.ReactNode;
 };
 
 const Root = ({ open, onOpenChange, children }: RootProps) => {
-  const id = useId();
-  const [hasTitle, setHasTitle] = useState(false);
-  const [hasDescription, setHasDescription] = useState(false);
+  const id = React.useId();
+  const [hasTitle, setHasTitle] = React.useState(false);
+  const [hasDescription, setHasDescription] = React.useState(false);
 
   return (
     <DialogContext
@@ -60,7 +51,7 @@ const Root = ({ open, onOpenChange, children }: RootProps) => {
   );
 };
 
-type ContentProps = Omit<ComponentProps<'dialog'>, 'open'> & {
+type ContentProps = Omit<React.ComponentProps<'dialog'>, 'open'> & {
   closeOnBackdropClick?: boolean;
 };
 
@@ -79,9 +70,9 @@ const Content = ({
     hasTitle,
     hasDescription,
   } = useDialog();
-  const innerRef = useRef<HTMLDialogElement>(null);
+  const innerRef = React.useRef<HTMLDialogElement>(null);
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     if (!open) return;
     const dialog = innerRef.current!;
     dialog.showModal();
@@ -128,10 +119,10 @@ const Content = ({
   );
 };
 
-const Title = ({ className, ...props }: ComponentProps<'h2'>) => {
+const Title = ({ className, ...props }: React.ComponentProps<'h2'>) => {
   const { titleId, setHasTitle } = useDialog();
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     setHasTitle(true);
     return () => setHasTitle(false);
   }, [setHasTitle]);
@@ -141,10 +132,10 @@ const Title = ({ className, ...props }: ComponentProps<'h2'>) => {
   );
 };
 
-const Description = ({ className, ...props }: ComponentProps<'p'>) => {
+const Description = ({ className, ...props }: React.ComponentProps<'p'>) => {
   const { descriptionId, setHasDescription } = useDialog();
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     setHasDescription(true);
     return () => setHasDescription(false);
   }, [setHasDescription]);
@@ -158,7 +149,7 @@ const Description = ({ className, ...props }: ComponentProps<'p'>) => {
   );
 };
 
-const Actions = ({ className, ...props }: ComponentProps<'div'>) => (
+const Actions = ({ className, ...props }: React.ComponentProps<'div'>) => (
   <div {...props} className={join(styles.actions, className)} />
 );
 
@@ -166,7 +157,7 @@ const Close = ({
   variant = 'secondary',
   onClick,
   ...props
-}: ComponentProps<typeof Button>) => {
+}: React.ComponentProps<typeof Button>) => {
   const { onOpenChange } = useDialog();
 
   return (

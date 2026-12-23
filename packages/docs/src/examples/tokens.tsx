@@ -13,7 +13,7 @@ import {
   spacing,
   yellow,
 } from '@seh-ui/tokens';
-import type { CSSProperties, ReactNode } from 'react';
+import type * as React from 'react';
 
 import { checkLevelLabel, type PageMeta } from '../page-meta';
 import { rowsFor, themes } from '../contrast-rows';
@@ -40,7 +40,7 @@ const Table = ({
 }: {
   caption: string;
   head: string[];
-  children: ReactNode;
+  children: React.ReactNode;
 }) => (
   <div className="docs-table-wrap">
     <table className="docs-table">
@@ -173,34 +173,46 @@ const SizeTables = () => (
   </>
 );
 
-const row: CSSProperties = {
+const row: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'flex-end',
   gap: vars.spacing.md,
 };
 
-const label: CSSProperties = {
+const label: React.CSSProperties = {
   display: 'block',
   color: vars.color.textDim,
   fontSize: vars.fontSize.xs,
 };
 
-const Group = ({ title, children }: { title: string; children: ReactNode }) => (
+const Group = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) => (
   <div style={{ marginBottom: vars.spacing.xl }}>
     <h3 style={{ fontSize: vars.fontSize.lg }}>{title}</h3>
     <div style={row}>{children}</div>
   </div>
 );
 
-const Item = ({ name, children }: { name: string; children: ReactNode }) => (
+const Item = ({
+  name,
+  children,
+}: {
+  name: string;
+  children: React.ReactNode;
+}) => (
   <div>
     {children}
     <span style={label}>{name}</span>
   </div>
 );
 
-const box: CSSProperties = {
+const box: React.CSSProperties = {
   width: '4rem',
   height: '4rem',
   backgroundColor: vars.color.surface,
@@ -209,7 +221,7 @@ const box: CSSProperties = {
 
 const rounded = nested({ radius: 'lg', padding: 'xs', border: '1px' });
 
-const frame: CSSProperties = {
+const frame: React.CSSProperties = {
   ...rounded.outer,
   width: '10rem',
   borderStyle: 'solid',
@@ -217,7 +229,7 @@ const frame: CSSProperties = {
   backgroundColor: vars.color.surface,
 };
 
-const inner: CSSProperties = {
+const inner: React.CSSProperties = {
   height: '4rem',
   backgroundColor: vars.color.accent,
 };

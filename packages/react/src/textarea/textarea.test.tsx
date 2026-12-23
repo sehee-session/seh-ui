@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Textarea } from './textarea';
 import { textareaSizes, textareaVariants } from './textarea.css';
@@ -57,7 +57,7 @@ describe('Textarea', () => {
   });
 
   it('ref로 textarea 요소를 받는다', () => {
-    const ref = createRef<HTMLTextAreaElement>();
+    const ref = React.createRef<HTMLTextAreaElement>();
     render(<Textarea ref={ref} aria-label="본문" />);
 
     expect(ref.current).toBe(screen.getByRole('textbox', { name: '본문' }));

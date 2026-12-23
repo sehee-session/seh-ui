@@ -1,4 +1,4 @@
-import { type RefObject, useEffect } from 'react';
+import * as React from 'react';
 
 const findScroller = (node: HTMLElement) => {
   let parent = node.parentElement;
@@ -22,10 +22,10 @@ const prefersReducedMotion = () =>
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
 export const useHideOnScroll = (
-  ref: RefObject<HTMLElement | null>,
+  ref: React.RefObject<HTMLElement | null>,
   enabled: boolean,
 ) => {
-  useEffect(() => {
+  React.useEffect(() => {
     const node = ref.current;
     if (!enabled || !node) {
       return;

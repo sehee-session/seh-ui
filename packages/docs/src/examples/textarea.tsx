@@ -4,11 +4,11 @@ import {
   type TextareaSize,
   type TextareaVariant,
 } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type TextareaProps = ComponentProps<typeof Textarea>;
+type TextareaProps = React.ComponentProps<typeof Textarea>;
 
 const variantNotes = {
   border:
@@ -27,7 +27,7 @@ const variants = Object.keys(variantNotes) as TextareaVariant[];
 
 const sizes = Object.keys(sizeNotes) as TextareaSize[];
 
-const column: CSSProperties = {
+const column: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   gap: vars.spacing.md,

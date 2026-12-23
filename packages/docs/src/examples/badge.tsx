@@ -1,15 +1,15 @@
 import { Badge, vars } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type BadgeProps = ComponentProps<typeof Badge>;
+type BadgeProps = React.ComponentProps<typeof Badge>;
 
 const variants = ['neutral', 'accent', 'success', 'warning', 'danger'] as const;
 
 const sizes = ['sm', 'md'] as const;
 
-const row: CSSProperties = {
+const row: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',

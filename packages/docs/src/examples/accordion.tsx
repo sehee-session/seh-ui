@@ -1,15 +1,15 @@
 import { Accordion, vars } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type RootProps = ComponentProps<typeof Accordion.Root>;
-type ItemProps = ComponentProps<typeof Accordion.Item>;
-type TriggerProps = ComponentProps<typeof Accordion.Trigger>;
+type RootProps = React.ComponentProps<typeof Accordion.Root>;
+type ItemProps = React.ComponentProps<typeof Accordion.Item>;
+type TriggerProps = React.ComponentProps<typeof Accordion.Trigger>;
 
 const types = { single: true, multiple: true };
 
-const column: CSSProperties = {
+const column: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   gap: vars.spacing.xl,

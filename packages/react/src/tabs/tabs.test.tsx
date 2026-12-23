@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { type ComponentProps, useState } from 'react';
+import * as React from 'react';
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { Tabs, type TabsVariant } from './tabs';
 import * as styles from './tabs.css';
@@ -8,7 +8,7 @@ import * as styles from './tabs.css';
 type Options = {
   variant?: TabsVariant;
   onValueChange?: (value: string) => void;
-  onKeyDown?: ComponentProps<'div'>['onKeyDown'];
+  onKeyDown?: React.ComponentProps<'div'>['onKeyDown'];
 };
 
 const renderTabs = ({ variant, onValueChange, onKeyDown }: Options = {}) =>
@@ -82,7 +82,7 @@ describe('Tabs', () => {
   it('value를 주면 바깥 값을 따른다', async () => {
     const onValueChange = vi.fn();
     const Controlled = () => {
-      const [value, setValue] = useState('a');
+      const [value, setValue] = React.useState('a');
       return (
         <>
           <button type="button" onClick={() => setValue('b')}>
@@ -108,7 +108,7 @@ describe('Tabs', () => {
   });
 
   it('value를 주면 onValueChange도 있어야 한다', () => {
-    type RootProps = ComponentProps<typeof Tabs.Root>;
+    type RootProps = React.ComponentProps<typeof Tabs.Root>;
 
     expectTypeOf<{ value: string }>().not.toExtend<RootProps>();
     expectTypeOf<{ defaultValue: string }>().toExtend<RootProps>();

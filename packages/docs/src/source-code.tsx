@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useState } from 'react';
+import * as React from 'react';
 
 import type { HighlightedLine } from './highlight';
 
@@ -7,18 +7,18 @@ type SourceCodeProps = {
   label: string;
 };
 
-type TokenStyle = CSSProperties & {
+type TokenStyle = React.CSSProperties & {
   '--docs-token-light'?: string;
   '--docs-token-dark'?: string;
 };
 
 export const SourceCode = ({ source, label }: SourceCodeProps) => {
-  const [done, setDone] = useState<{
+  const [done, setDone] = React.useState<{
     source: string;
     lines: HighlightedLine[];
   }>();
 
-  useEffect(() => {
+  React.useEffect(() => {
     let active = true;
     import('./highlight')
       .then(({ highlight }) => highlight(source))

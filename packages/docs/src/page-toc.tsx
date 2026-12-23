@@ -1,11 +1,11 @@
 import { TableOfContents } from '@seh-ui/react';
-import type { MouseEvent } from 'react';
+import type * as React from 'react';
 
 import type { PageSection } from './page-sections';
 
 const HEADER_OFFSET = 72;
 
-const scrollToSection = (event: MouseEvent<HTMLElement>) => {
+const scrollToSection = (event: React.MouseEvent<HTMLElement>) => {
   const link = (event.target as HTMLElement).closest('a');
   const target = link && document.getElementById(link.hash.slice(1));
   if (!link || !target) return;

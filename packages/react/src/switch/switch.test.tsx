@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Switch } from './switch';
 import * as styles from './switch.css';
@@ -95,7 +95,7 @@ describe('Switch', () => {
   });
 
   it('input 속성과 ref를 전달한다', () => {
-    const ref = createRef<HTMLInputElement>();
+    const ref = React.createRef<HTMLInputElement>();
     render(<Switch ref={ref} label="알림" name="notify" value="yes" />);
 
     const input = screen.getByRole('switch');

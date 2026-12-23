@@ -1,11 +1,11 @@
 import { Typography, vars } from '@seh-ui/react';
-import type { CSSProperties } from 'react';
+import type * as React from 'react';
 
 import type { PageMeta } from '../page-meta';
 
 const variants = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p'] as const;
 
-const column: CSSProperties = {
+const column: React.CSSProperties = {
   display: 'grid',
   gap: vars.spacing.md,
   marginBottom: vars.spacing.md,

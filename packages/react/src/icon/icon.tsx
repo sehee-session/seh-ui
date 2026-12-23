@@ -1,4 +1,4 @@
-import type { ComponentProps, ComponentType } from 'react';
+import type * as React from 'react';
 import { glyphs } from './glyphs';
 import { iconSizes } from './icon.css';
 import { join } from '../utils/join';
@@ -6,8 +6,11 @@ import { join } from '../utils/join';
 export type IconName = keyof typeof glyphs;
 export type IconSize = keyof typeof iconSizes;
 
-type IconProps = Omit<ComponentProps<'svg'>, 'children' | 'aria-label'> & {
-  icon: IconName | ComponentType<ComponentProps<'svg'>>;
+type IconProps = Omit<
+  React.ComponentProps<'svg'>,
+  'children' | 'aria-label'
+> & {
+  icon: IconName | React.ComponentType<React.ComponentProps<'svg'>>;
   size?: IconSize;
   label?: string;
 };
@@ -19,7 +22,7 @@ export const Icon = ({
   className,
   ...props
 }: IconProps) => {
-  const svgProps: ComponentProps<'svg'> = {
+  const svgProps: React.ComponentProps<'svg'> = {
     'aria-hidden': label ? undefined : true,
     role: label ? 'img' : undefined,
     'aria-label': label,

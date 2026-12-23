@@ -22,6 +22,12 @@ const scaleTokens = {
   message: '컴포넌트는 scale 대신 vars.color의 semantic 이름을 쓴다.',
 };
 
+const reactNamespaceImport = {
+  selector:
+    "ImportDeclaration[source.value='react'] > :matches(ImportSpecifier, ImportDefaultSpecifier)",
+  message: "react는 import * as React from 'react'로 가져와 React.으로 쓴다.",
+};
+
 export default defineConfig([
   globalIgnores(['**/dist/', '**/coverage/', '.claude/']),
   {
@@ -39,6 +45,7 @@ export default defineConfig([
       'func-style': ['error', 'expression'],
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       'no-empty': ['error', { allowEmptyCatch: true }],
+      'no-restricted-syntax': ['error', reactNamespaceImport],
       'no-duplicate-imports': ['error', { allowSeparateTypeImports: true }],
       '@typescript-eslint/no-unused-vars': [
         'error',
@@ -59,6 +66,7 @@ export default defineConfig([
       ],
       'no-restricted-syntax': [
         'error',
+        reactNamespaceImport,
         {
           selector:
             "CallExpression[callee.property.name='join'][callee.object.callee.property.name='filter'][callee.object.arguments.0.name='Boolean']",
@@ -70,7 +78,9 @@ export default defineConfig([
   },
   {
     files: ['packages/react/src/utils/join.ts'],
-    rules: { 'no-restricted-syntax': 'off' },
+    rules: {
+      'no-restricted-syntax': ['error', reactNamespaceImport],
+    },
   },
   {
     files: ['packages/tokens/src/**/*.ts'],

@@ -5,15 +5,15 @@ import {
   type SelectSize,
   type SelectVariant,
 } from '@seh-ui/react';
-import { type ComponentProps, type CSSProperties, useState } from 'react';
+import * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type RootProps = ComponentProps<typeof Select.Root>;
-type LabelProps = ComponentProps<typeof Select.Label>;
-type TriggerProps = ComponentProps<typeof Select.Trigger>;
-type PopupProps = ComponentProps<typeof Select.Popup>;
-type ItemProps = ComponentProps<typeof Select.Item>;
+type RootProps = React.ComponentProps<typeof Select.Root>;
+type LabelProps = React.ComponentProps<typeof Select.Label>;
+type TriggerProps = React.ComponentProps<typeof Select.Trigger>;
+type PopupProps = React.ComponentProps<typeof Select.Popup>;
+type ItemProps = React.ComponentProps<typeof Select.Item>;
 
 const variantNotes = {
   border: '사방에 borderStrong 테두리와 radius.md 모서리를 둬요. 기본값이에요.',
@@ -43,7 +43,7 @@ const variants = Object.keys(variantNotes) as SelectVariant[];
 
 const sizes = Object.keys(sizeNotes) as SelectSize[];
 
-const column: CSSProperties = {
+const column: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   gap: vars.spacing.md,
@@ -52,8 +52,8 @@ const column: CSSProperties = {
 };
 
 const SelectExample = () => {
-  const [fruit, setFruit] = useState<string | null>(null);
-  const [basket, setBasket] = useState<string[]>([]);
+  const [fruit, setFruit] = React.useState<string | null>(null);
+  const [basket, setBasket] = React.useState<string[]>([]);
 
   return (
     <>

@@ -1,12 +1,12 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Footer } from '../index';
 import * as styles from './footer.css';
 
 describe('Footer', () => {
   it('Root는 contentinfo 랜드마크이고 className과 속성, ref를 받는다', () => {
-    const ref = createRef<HTMLElement>();
+    const ref = React.createRef<HTMLElement>();
     render(
       <Footer.Root ref={ref} className="extra" id="site-footer">
         내용

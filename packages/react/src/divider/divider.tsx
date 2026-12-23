@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 import { dividerOrientations } from './divider.css';
 import { join } from '../utils/join';
 
@@ -8,12 +8,18 @@ type DividerBaseProps = {
   decorative?: boolean;
 };
 
-type HorizontalDividerProps = Omit<ComponentProps<'hr'>, 'children' | 'role'> &
+type HorizontalDividerProps = Omit<
+  React.ComponentProps<'hr'>,
+  'children' | 'role'
+> &
   DividerBaseProps & {
     orientation?: 'horizontal';
   };
 
-type VerticalDividerProps = Omit<ComponentProps<'div'>, 'children' | 'role'> &
+type VerticalDividerProps = Omit<
+  React.ComponentProps<'div'>,
+  'children' | 'role'
+> &
   DividerBaseProps & {
     orientation: 'vertical';
   };

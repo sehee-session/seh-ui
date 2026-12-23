@@ -1,11 +1,11 @@
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 import { badgeSizes, badgeVariants } from './badge.css';
 import { join } from '../utils/join';
 
 export type BadgeVariant = keyof typeof badgeVariants;
 export type BadgeSize = keyof typeof badgeSizes;
 
-type BadgeProps = ComponentProps<'span'> & {
+type BadgeProps = React.ComponentProps<'span'> & {
   variant?: BadgeVariant;
   size?: BadgeSize;
 };

@@ -1,13 +1,11 @@
-import {
-  useImperativeHandle,
-  useLayoutEffect,
-  useRef,
-  type ComponentProps,
-} from 'react';
+import * as React from 'react';
 import { box, root } from './checkbox.css';
 import { join } from '../utils/join';
 
-export type CheckboxProps = Omit<ComponentProps<'input'>, 'type' | 'size'> & {
+export type CheckboxProps = Omit<
+  React.ComponentProps<'input'>,
+  'type' | 'size'
+> & {
   indeterminate?: boolean;
 };
 
@@ -19,11 +17,11 @@ export const Checkbox = ({
   ref,
   ...props
 }: CheckboxProps) => {
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
 
-  useImperativeHandle(ref, () => inputRef.current!, []);
+  React.useImperativeHandle(ref, () => inputRef.current!, []);
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     inputRef.current!.indeterminate = indeterminate;
   });
 

@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Progress } from '../index';
 import * as styles from './progress.css';
@@ -82,7 +82,7 @@ describe('Progress', () => {
   });
 
   it('ref로 div 요소를 받는다', () => {
-    const ref = createRef<HTMLDivElement>();
+    const ref = React.createRef<HTMLDivElement>();
     render(<Progress ref={ref} value={1} />);
 
     expect(ref.current).toBe(screen.getByRole('progressbar'));

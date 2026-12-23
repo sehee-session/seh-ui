@@ -1,13 +1,4 @@
-import {
-  type CSSProperties,
-  type PointerEvent,
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from 'react';
+import * as React from 'react';
 import { Button } from '../button/button';
 import { defaultIcons, type ToastIcons } from './icons';
 import {
@@ -25,7 +16,7 @@ import { join } from '../utils/join';
 
 const SWIPE_THRESHOLD = 80;
 
-const hasContent = (node: ReactNode) =>
+const hasContent = (node: React.ReactNode) =>
   node != null && node !== false && node !== true && node !== '';
 
 type ToastProviderProps = {
@@ -39,17 +30,17 @@ export const ToastProvider = ({
   closeLabel = '토스트 닫기',
   className,
 }: ToastProviderProps) => {
-  const toasts = useSyncExternalStore(
+  const toasts = React.useSyncExternalStore(
     subscribe,
     getSnapshot,
     getServerSnapshot,
   );
-  const [heights, setHeights] = useState<Record<string, number>>({});
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const pauseReasons = useRef({ hovered: false, focused: false });
+  const [heights, setHeights] = React.useState<Record<string, number>>({});
+  const viewportRef = React.useRef<HTMLDivElement>(null);
+  const pauseReasons = React.useRef({ hovered: false, focused: false });
   const mergedIcons = { ...defaultIcons, ...icons };
 
-  const handleHeightChange = useCallback(
+  const handleHeightChange = React.useCallback(
     (id: string, height: number | null) => {
       setHeights((previous) => {
         if (height === null) {
@@ -65,7 +56,7 @@ export const ToastProvider = ({
     [],
   );
 
-  const syncPause = useCallback(() => {
+  const syncPause = React.useCallback(() => {
     const { hovered, focused } = pauseReasons.current;
 
     if (hovered || focused) {
@@ -75,7 +66,7 @@ export const ToastProvider = ({
     }
   }, []);
 
-  useEffect(() => {
+  React.useEffect(() => {
     const reasons = pauseReasons.current;
 
     if (toasts.length === 0) {
@@ -159,16 +150,16 @@ const Toast = ({
 }: ToastProps) => {
   const { id, type, message, description, visible } = toast;
   const hidden = index >= MAX_VISIBLE_TOASTS;
-  const ref = useRef<HTMLDivElement>(null);
-  const startX = useRef<number | null>(null);
-  const [drag, setDrag] = useState<number | null>(null);
-  const [swiped, setSwiped] = useState<'left' | 'right' | null>(null);
+  const ref = React.useRef<HTMLDivElement>(null);
+  const startX = React.useRef<number | null>(null);
+  const [drag, setDrag] = React.useState<number | null>(null);
+  const [swiped, setSwiped] = React.useState<'left' | 'right' | null>(null);
 
   if (visible && swiped) {
     setSwiped(null);
   }
 
-  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (hidden || !visible) return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     if ((event.target as Element).closest('a, button')) return;
@@ -178,13 +169,13 @@ const Toast = ({
     setDrag(0);
   };
 
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (startX.current === null) return;
 
     setDrag(event.clientX - startX.current);
   };
 
-  const handlePointerEnd = (event: PointerEvent<HTMLDivElement>) => {
+  const handlePointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
     if (startX.current === null) return;
 
     const distance = event.clientX - startX.current;
@@ -204,7 +195,7 @@ const Toast = ({
       : '120%'
     : `${drag ?? 0}px`;
 
-  useEffect(() => {
+  React.useEffect(() => {
     const element = ref.current;
 
     if (!element || typeof ResizeObserver === 'undefined') return;
@@ -231,7 +222,7 @@ const Toast = ({
           '--toast-index': Math.min(index, MAX_VISIBLE_TOASTS),
           '--toast-offset': offset,
           '--toast-swipe-x': swipeX,
-        } as CSSProperties
+        } as React.CSSProperties
       }
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}

@@ -1,9 +1,9 @@
 import { Appbar, Button, type ColorMode, ColorModeToggle } from '@seh-ui/react';
-import { type ComponentProps, useState } from 'react';
+import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type RootProps = ComponentProps<typeof Appbar.Root>;
+type RootProps = React.ComponentProps<typeof Appbar.Root>;
 
 const bars = [
   { label: '항상 보이는 앱바', title: 'stories', hideOnScroll: false },
@@ -20,7 +20,7 @@ const paragraphs = Array.from(
 );
 
 const AppbarExample = () => {
-  const [mode, setMode] = useState<ColorMode>('system');
+  const [mode, setMode] = React.useState<ColorMode>('system');
 
   return (
     <>

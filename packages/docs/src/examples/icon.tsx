@@ -5,12 +5,12 @@ import {
   type IconSize,
   vars,
 } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { glyphs } from '../../../react/src/icon/glyphs';
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type IconProps = ComponentProps<typeof Icon>;
+type IconProps = React.ComponentProps<typeof Icon>;
 
 const names = Object.keys(glyphs) as IconName[];
 
@@ -21,13 +21,13 @@ const sizeMap = { sm: true, md: true, lg: true } satisfies Record<
 
 const sizes = Object.keys(sizeMap) as IconSize[];
 
-const Heart = (props: ComponentProps<'svg'>) => (
+const Heart = (props: React.ComponentProps<'svg'>) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
     <path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.5C21 14.5 12 20 12 20z" />
   </svg>
 );
 
-const row: CSSProperties = {
+const row: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
@@ -35,7 +35,7 @@ const row: CSSProperties = {
   marginBottom: vars.spacing.md,
 };
 
-const cell: CSSProperties = {
+const cell: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',

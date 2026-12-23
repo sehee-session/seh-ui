@@ -77,10 +77,10 @@ const remove = async () => {
 
 ```tsx
 import { ColorModeToggle, type ColorMode } from '@seh-ui/react';
-import { useState } from 'react';
+import * as React from 'react';
 
 export const Toggle = () => {
-  const [mode, setMode] = useState<ColorMode>('system');
+  const [mode, setMode] = React.useState<ColorMode>('system');
 
   const change = (next: ColorMode) => {
     setMode(next);

@@ -1,4 +1,4 @@
-import { type ComponentProps, type ReactNode, useId } from 'react';
+import * as React from 'react';
 import { Icon } from '../icon/icon';
 import { Select } from '../select/select';
 import { VisuallyHidden } from '../visually-hidden/visually-hidden';
@@ -16,15 +16,15 @@ const labels: Record<ColorMode, string> = {
 };
 
 type ColorModeToggleProps = Omit<
-  ComponentProps<typeof Select.Trigger>,
+  React.ComponentProps<typeof Select.Trigger>,
   'children' | 'variant' | 'placeholder' | 'icon' | 'size'
 > & {
   mode: ColorMode;
   onModeChange: (mode: ColorMode) => void;
   size?: keyof typeof styles.triggerSizes;
-  lightIcon?: ReactNode;
-  darkIcon?: ReactNode;
-  systemIcon?: ReactNode;
+  lightIcon?: React.ReactNode;
+  darkIcon?: React.ReactNode;
+  systemIcon?: React.ReactNode;
 };
 
 export const ColorModeToggle = ({
@@ -39,8 +39,8 @@ export const ColorModeToggle = ({
   'aria-describedby': ariaDescribedby,
   ...props
 }: ColorModeToggleProps) => {
-  const modeId = useId();
-  const icons: Record<ColorMode, ReactNode> = {
+  const modeId = React.useId();
+  const icons: Record<ColorMode, React.ReactNode> = {
     light: lightIcon,
     dark: darkIcon,
     system: systemIcon,

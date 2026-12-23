@@ -1,13 +1,13 @@
 import { Button, Spinner, vars } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type SpinnerProps = ComponentProps<typeof Spinner>;
+type SpinnerProps = React.ComponentProps<typeof Spinner>;
 
 const sizes = ['sm', 'md', 'lg'] as const;
 
-const row: CSSProperties = {
+const row: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',

@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 import { buttonSizes, buttonVariants } from './button.css';
 import { join } from '../utils/join';
 
@@ -18,7 +18,7 @@ export const buttonClassName = ({
 }: ButtonClassNameOptions = {}) =>
   join(buttonSizes[size], buttonVariants[variant], className);
 
-type ButtonProps = ComponentProps<'button'> & {
+type ButtonProps = React.ComponentProps<'button'> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
 };

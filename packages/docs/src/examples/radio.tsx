@@ -1,11 +1,11 @@
 import { Radio, vars } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type RadioProps = ComponentProps<typeof Radio>;
+type RadioProps = React.ComponentProps<typeof Radio>;
 
-const group: CSSProperties = {
+const group: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'flex-start',

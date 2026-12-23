@@ -1,10 +1,10 @@
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 import { typographyVariants } from './typography.css';
 import { join } from '../utils/join';
 
 export type TypographyVariant = keyof typeof typographyVariants;
 
-type TypographyProps = ComponentProps<'p'> & {
+type TypographyProps = React.ComponentProps<'p'> & {
   variant?: TypographyVariant;
   as?: TypographyVariant;
 };
