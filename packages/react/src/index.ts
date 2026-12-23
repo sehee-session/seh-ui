@@ -36,7 +36,12 @@ export type { SelectOption, SelectSize, SelectVariant } from './select/select';
 export { Spinner } from './spinner/spinner';
 export type { SpinnerSize } from './spinner/spinner';
 export { HStack, VStack } from './stack/stack';
-export type { StackGap } from './stack/stack';
+export type {
+  StackAlign,
+  StackElement,
+  StackGap,
+  StackJustify,
+} from './stack/stack';
 export { nested } from './styles/nested';
 export { vars } from './styles/theme.css';
 export { Switch } from './switch/switch';

@@ -120,4 +120,53 @@ describe('Stack', () => {
     expect(ref.current).toHaveClass('extra', styles.directions.horizontal);
     expect(ref.current).toHaveAttribute('aria-label', '도구');
   });
+
+  it('align 기본값은 VStack이 stretch, HStack이 center고 justify는 start다', () => {
+    render(
+      <>
+        <VStack data-testid="v" />
+        <HStack data-testid="h" />
+      </>,
+    );
+
+    expect(screen.getByTestId('v')).toHaveClass(
+      styles.aligns.stretch,
+      styles.justifies.start,
+    );
+    expect(screen.getByTestId('h')).toHaveClass(
+      styles.aligns.center,
+      styles.justifies.start,
+    );
+    expect(screen.getByTestId('v')).not.toHaveClass(styles.wrapped);
+  });
+
+  it('align, justify, wrap을 주면 기본값 대신 그 클래스가 붙는다', () => {
+    render(<HStack data-testid="h" align="end" justify="between" wrap />);
+
+    expect(screen.getByTestId('h')).toHaveClass(
+      styles.aligns.end,
+      styles.justifies.between,
+      styles.wrapped,
+    );
+    expect(screen.getByTestId('h')).not.toHaveClass(styles.aligns.center);
+    expect(screen.getByTestId('h')).not.toHaveClass(styles.justifies.start);
+  });
+
+  it('as로 태그를 바꾸고 그 태그의 속성을 전달한다', () => {
+    render(
+      <>
+        <HStack as="nav" aria-label="메뉴" />
+        <VStack as="form" aria-label="가입" action="/join" noValidate />
+      </>,
+    );
+
+    expect(screen.getByRole('navigation', { name: '메뉴' }).tagName).toBe(
+      'NAV',
+    );
+
+    const form = screen.getByRole('form', { name: '가입' });
+    expect(form).toHaveAttribute('action', '/join');
+    expect(form).toHaveAttribute('novalidate');
+    expect(form).not.toHaveAttribute('as');
+  });
 });
