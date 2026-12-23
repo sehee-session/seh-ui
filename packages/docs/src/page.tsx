@@ -120,21 +120,6 @@ export const Page = ({ name, Example, source, meta }: PageProps) => {
                 <SourceCode source={source} label={`${name} 소스 코드`} />
               </details>
             </section>
-
-            <section className="docs-section" aria-labelledby="docs-decisions">
-              <h2 id="docs-decisions" className="docs-section-title">
-                설계 결정
-              </h2>
-              {meta?.decisions?.length ? (
-                <ul className="docs-list">
-                  {meta.decisions.map((text) => (
-                    <li key={text}>{text}</li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="docs-empty">아직 작성하지 않았어요.</p>
-              )}
-            </section>
           </Tabs.Panel>
 
           {tokens.length ? (

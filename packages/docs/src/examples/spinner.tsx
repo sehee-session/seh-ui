@@ -69,14 +69,6 @@ export const meta: PageMeta = {
       description: '크기 클래스 뒤에 합쳐져요.',
     },
   ]),
-  decisions: [
-    '바깥 span에 role="status"를 항상 붙이고 안에 숨김 글자(label)를 둬요. 그림(svg)은 aria-hidden이에요. 도는 그림만으로는 스크린 리더에 아무것도 전해지지 않아서 글자로 상태를 알리는 구조예요.',
-    'role="status"는 암묵적으로 aria-live="polite"예요. role은 {...props} 뒤에 두기 때문에 props로 role을 넘겨도 "status"가 이겨요(spinner.tsx).',
-    'children을 받지 않고 label만 받아요. 이름을 글자로만 주도록 하려는 것으로 보이며 이유는 코드에 없어 추론이에요.',
-    '그림은 36x36 viewBox의 원 두 개예요. 배경 원(track)은 opacity 0.2, 도는 호(arc)는 둥근 끝의 stroke이며 둘 다 currentColor예요. 그래서 색 토큰을 따로 정하지 않고 쓰는 곳의 글자 색을 따라요.',
-    '움직임은 2초에 한 바퀴 도는 원과 1.5초 주기로 길이가 늘었다 줄어드는 호예요. prefers-reduced-motion: reduce이면 도는 것과 늘었다 줄어드는 것을 모두 끄고 길이가 고정된 호가 2초 주기로 깜빡이듯 흐려졌다 돌아와요(spinner.css.ts).',
-    'inline-flex에 vertical-align: middle, flex-shrink: 0이라 글자 줄이나 버튼 안에 놓아도 찌그러지지 않아요.',
-  ],
   a11y: {
     keyboard: [
       {

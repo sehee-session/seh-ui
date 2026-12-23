@@ -104,14 +104,6 @@ export const meta: PageMeta = {
         '값이 있고 "false"가 아니면 오류 스타일이 적용돼요. Textarea가 스스로 켜지는 않아요.',
     },
   ]),
-  decisions: [
-    'Textarea는 Input과 같은 fieldVariants·fieldSizes(styles/field.css.ts)를 써요. 테두리, 포커스, 오류, 비활성 규칙이 두 컴포넌트에서 같아요. Textarea만 줄 수에 따라 높이가 정해지도록 위아래 여백(paddingBlock)과 display: block을 더해요.',
-    '크기 조절은 border에서만 세로로 허용하고(resize: vertical) underline은 막아요(resize: none). 가로 조절은 어느 변형에서도 막혀 있어 레이아웃 너비를 깨지 않아요. 왜 변형마다 다르게 했는지는 코드에 없어 추론이에요. 아래 선만 있는 모양에는 손잡이가 어울리지 않아서로 보여요.',
-    '오류는 별도 prop이 아니라 aria-invalid로 표현해요. 스타일이 접근성 속성에서 나오므로 화면 표시와 보조 기술에 전달되는 상태가 어긋날 수 없어요.',
-    '터치 기기(pointer: coarse)에서 sm과 md의 글자는 fontSize.md로 커져요. 코드에는 이유가 적혀 있지 않아 추론이에요. 작은 글자의 입력창에 포커스하면 모바일 브라우저가 화면을 확대하는 것을 피하려는 것으로 보여요.',
-    '색과 간격은 hex나 px 대신 semantic 토큰(borderStrong, accent, danger, text, textDim, spacing, radius 등)을 써요.',
-    'Textarea는 라벨을 스스로 만들지 않아요. 이름은 Field.Label이나 aria-label로 사용하는 쪽에서 줘요.',
-  ],
   a11y: {
     keyboard: [
       {

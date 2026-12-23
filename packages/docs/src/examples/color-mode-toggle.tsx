@@ -143,15 +143,6 @@ export const meta: PageMeta = {
       level: 'auto',
     },
   ],
-  decisions: [
-    'Select 위에 얹은 얇은 컴포넌트예요. 버튼은 Select.Trigger이고 목록은 Select.Popup이에요(color-mode-toggle.tsx). 열고 닫기, 키보드, 포커스 처리는 Select의 것을 그대로 써요.',
-    '버튼 안에는 글자 없이 지금 모드의 아이콘 하나만 보여요. 이름은 aria-label="색상 모드"이고, 지금 모드는 화면에서 안 보이는 VisuallyHidden 글자를 aria-describedby로 이어 설명으로 알려요. 아이콘은 aria-hidden이라 이름에 섞이지 않아요(color-mode-toggle.test.tsx).',
-    '목록 항목에는 아이콘과 글자(라이트, 다크, 기기 설정)가 같이 있어 항목의 이름은 글자예요.',
-    'aria-label은 ...props보다 먼저 놓여 있어 넘기면 이름을 바꿀 수 있어요. 그 경우에도 aria-describedby의 모드 설명은 유지돼요.',
-    '크기는 칸(box)과 아이콘(glyph) 두 값을 한 쌍으로 바꾸는 CSS 변수로 줘요. 버튼은 테두리 없이 투명하고 hover 때 surface 배경이 150ms 동안 깔려요.',
-    '값 목록과 한국어 이름(라이트, 다크, 기기 설정)은 컴포넌트 안에 고정돼 있어요. 이름을 바꾸는 props는 없어요.',
-    'mode를 light, dark, system 셋으로 둔 것은 코드에서 확인되지만 system을 따로 두는 이유는 코드에 없어 추론이에요. 기기 설정을 따르는 선택지를 주려는 것으로 보여요.',
-  ],
   a11y: {
     keyboard: [
       {

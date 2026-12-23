@@ -133,14 +133,6 @@ export const meta: PageMeta = {
         '값이 있고 "false"가 아니면 오류 스타일이 적용돼요. Input이 스스로 켜지는 않아요.',
     },
   ]),
-  decisions: [
-    'border와 underline 두 변형은 같은 기본 스타일(styles/field.css.ts의 base)을 공유하고 테두리와 모서리만 다르게 덮어써요. Textarea, Select도 같은 fieldVariants를 써요. 왜 두 가지가 필요했는지는 코드에서 알 수 없어 추론이에요. 폼 안에서는 border, 가볍게 쓸 곳에서는 underline을 의도했을 것으로 보여요.',
-    '오류는 별도 prop이 아니라 aria-invalid로 표현해요. 스타일이 접근성 속성에서 나오므로 화면 표시와 보조 기술에 전달되는 상태가 어긋날 수 없어요. Field.Root의 invalid가 켜지면 Field.Control이 aria-invalid를 대신 넣어 줘요.',
-    '크기 3단계는 높이를 size 토큰으로, 안쪽 여백을 spacing 토큰으로 정하고 Button의 같은 size와 높이가 맞아요. 그래서 예제처럼 한 줄에 나란히 놓아도 높이가 같아요.',
-    '터치 기기(pointer: coarse)에서 sm과 md의 글자는 fontSize.md로 커져요(styles/field.css.ts). 코드에는 이유가 적혀 있지 않아 추론이에요. 작은 글자의 입력창에 포커스하면 모바일 브라우저가 화면을 확대하는 것을 피하려는 것으로 보여요.',
-    '색과 간격은 hex나 px 대신 semantic 토큰(borderStrong, accent, danger, text, textDim, spacing, size, radius 등)을 써요. 테마가 바뀌면 값이 따라 바뀌어요.',
-    'Input은 라벨을 스스로 만들지 않아요. 이름은 Field.Label이나 aria-label로 사용하는 쪽에서 줘요.',
-  ],
   a11y: {
     keyboard: [
       {

@@ -29,11 +29,6 @@ const TypographyExample = () => (
 export default TypographyExample;
 
 export const meta: PageMeta = {
-  decisions: [
-    'variant는 모양과 기본 태그를 함께 정해요. variant="h4"는 h4 태그를 그려요.',
-    'as로 태그만 바꿀 수 있어서, 문서 구조상 h2가 필요하지만 모양은 h4인 경우를 처리해요.',
-    '글자 크기와 굵기는 fontSize·fontWeight 토큰을 써요.',
-  ],
   a11y: {
     keyboard: [
       {

@@ -40,7 +40,6 @@ test('select 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
     screen.getByRole('heading', { level: 1, name: 'select' }),
   ).toBeInTheDocument();
   expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
-  expect(screen.getAllByText(/role="combobox"인 button/)).not.toHaveLength(0);
 });
 
 test('props 표가 Root·Label·Trigger·Popup·Item 순서로 있고 Trigger는 variant·size 값을 적는다', () => {

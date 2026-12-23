@@ -110,14 +110,6 @@ export const meta: PageMeta = {
       level: 'none',
     },
   ],
-  decisions: [
-    'Checkbox처럼 네이티브 input에 appearance: none을 주어 직접 스타일을 입혀요. 그래서 그룹, 방향키 이동, 폼 제출을 브라우저가 처리하고 키보드 코드가 없어요.',
-    '선택된 표시는 accent 배경 위에 bg 색 안쪽 그림자(inset box-shadow)를 겹쳐 바깥 accent 고리와 가운데 점으로 그려요(radio.css.ts). 코드로는 그렇게 읽히며 실제 화면에서 점으로 보이는지는 확인하지 않았어요.',
-    'forced-colors(윈도우 고대비 모드)에서는 appearance를 auto로 되돌려 시스템 라디오를 써요. 개발 서버에서 고대비 모드를 켜 보지는 않았어요.',
-    'label은 선택 prop이고 없으면 input만 그려요. Switch도 같은 방식이지만 Switch는 label이 null인지만 보고(빈 문자열이어도 label을 만들어요), Radio는 undefined, null, false, 빈 문자열을 모두 없는 것으로 봐요. 그리고 className이 붙는 곳도 달라요. 두 구현이 다른 이유는 코드에 없어 추론이에요.',
-    '오류의 테두리 색이 선택의 테두리 색보다 선택자 우선순위가 높아서 오류 상태에서 선택하면 danger 테두리에 accent 배경이 돼요(개발 서버에서 라이트로 확인).',
-    '색은 semantic 토큰만 써요. 기본 테두리는 borderStrong, 선택은 accent, 오류는 danger, 비활성 라벨 글자는 textDim이에요.',
-  ],
   a11y: {
     keyboard: [
       {

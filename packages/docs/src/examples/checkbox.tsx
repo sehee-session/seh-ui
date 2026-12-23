@@ -127,13 +127,6 @@ export const meta: PageMeta = {
       level: 'manual',
     },
   ],
-  decisions: [
-    '숨긴 input에 따로 그리지 않고 네이티브 input에 appearance: none을 주어 직접 스타일을 입혀요. 그래서 포커스, 키보드, 폼 제출, 보조 기술의 인식이 네이티브 그대로예요. 체크 표시는 ::after 가상 요소의 테두리로 그려요.',
-    'indeterminate는 HTML 속성이 아니라 DOM 프로퍼티라서 useLayoutEffect로 input에 직접 넣고, onChange에서도 prop 값으로 되돌려요. 부모-자식 전체 선택에서 사용자가 눌러도 상태 계산은 사용하는 쪽이 맡게 하려는 것으로 보이며 이유는 코드에 없어 추론이에요.',
-    '라벨은 input을 감싸는 label 요소라서 htmlFor나 id 없이 연결돼요. 자식이 없어도 label이 그려지므로 아이콘만 있는 체크박스는 aria-label이 필요해요.',
-    '오류 표현은 Input과 같이 aria-invalid예요. 선택자 우선순위상 오류의 테두리 색이 선택(accent)의 테두리 색보다 이겨요. 그래서 오류 상태에서 선택하면 danger 테두리에 accent 배경이 돼요(개발 서버에서 라이트로 확인).',
-    '색은 semantic 토큰만 써요. 기본 테두리는 borderStrong, 선택은 accent 배경과 onAccent 체크 표시, 포커스는 accent 윤곽선이에요.',
-  ],
   a11y: {
     keyboard: [
       {

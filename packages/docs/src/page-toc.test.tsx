@@ -20,10 +20,7 @@ const getToc = () => screen.getByRole('navigation', { name: '이 페이지 목�
 test('섹션 제목이 순서대로 목차가 되고 탭마다 그 탭의 제목만 보인다', () => {
   openPage('button');
   const links = within(getToc()).getAllByRole('link');
-  expect(links.map((link) => link.textContent)).toEqual([
-    '소스 코드',
-    '설계 결정',
-  ]);
+  expect(links.map((link) => link.textContent)).toEqual(['소스 코드']);
   openTab('접근성');
   const a11yLinks = within(getToc()).getAllByRole('link');
   expect(a11yLinks.map((link) => link.textContent)).toEqual([
@@ -57,8 +54,8 @@ test('목차 링크를 누르면 해시 라우팅을 바꾸지 않고 그 제목
 test('누른 항목이 aria-current="location"이고 하나뿐이다', () => {
   openPage('button');
   const toc = getToc();
-  fireEvent.click(within(toc).getByRole('link', { name: '설계 결정' }));
-  expect(within(toc).getByRole('link', { name: '설계 결정' })).toHaveAttribute(
+  fireEvent.click(within(toc).getByRole('link', { name: '소스 코드' }));
+  expect(within(toc).getByRole('link', { name: '소스 코드' })).toHaveAttribute(
     'aria-current',
     'location',
   );

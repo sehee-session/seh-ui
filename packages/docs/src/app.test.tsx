@@ -63,7 +63,7 @@ test('없는 경로는 홈으로 보낸다', () => {
 test('페이지 틀에 네 칸이 있다', () => {
   window.location.hash = '#/button';
   render(<App />);
-  for (const name of ['미리보기', '소스 코드', '설계 결정']) {
+  for (const name of ['미리보기', '소스 코드']) {
     expect(screen.getByRole('heading', { name })).toBeInTheDocument();
   }
   openTab('접근성');

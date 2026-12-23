@@ -23,9 +23,6 @@ test('switch 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
     screen.getByRole('heading', { level: 1, name: 'switch' }),
   ).toBeInTheDocument();
   expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
-  expect(screen.getAllByText(/role="switch"를 단 checkbox/)).not.toHaveLength(
-    0,
-  );
 });
 
 test('props 표의 이름이 컴포넌트 props와 같고 키보드 표에 Space와 Enter가 있다', () => {

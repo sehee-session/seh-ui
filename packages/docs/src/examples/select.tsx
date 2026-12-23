@@ -377,15 +377,6 @@ export const meta: PageMeta = {
       level: 'none',
     },
   ],
-  decisions: [
-    'Trigger는 role="combobox"인 button이고 aria-haspopup="listbox", aria-expanded를 가져요. 열렸을 때만 aria-controls와 aria-activedescendant가 붙어요. 네이티브 select가 아니라 직접 만든 목록이라 항목에 스타일을 입히고 다중 선택과 초성 검색을 둘 수 있어요. 네이티브 select를 쓰지 않은 이유는 코드에 없어 추론이에요.',
-    '포커스는 항상 Trigger에 있고 항목은 포커스를 받지 않아요. 강조한 항목은 aria-activedescendant로 가리켜요. 목록을 마우스로 눌러도 Trigger가 포커스를 잃지 않도록 Popup이 mousedown을 막아요.',
-    '목록은 Popover API가 있으면 popover="manual"로 top layer에 띄우고 position: fixed로 Trigger 옆에 놓아요(select.tsx의 PopupList, place.ts). 부모의 overflow나 z-index에 잘리지 않게 하려는 것으로 보이며 이유는 코드에 없어 추론이에요. 창 크기·스크롤이 바뀌면 위치를 다시 잡고 바깥을 누르면 닫아요.',
-    '값 관리는 Tabs와 같은 방식으로 defaultValue만 주면 스스로, value와 onValueChange를 함께 주면 제어해요. 타입이 둘을 섞지 못하게 해요.',
-    '고른 값의 라벨은 Root의 items에서 찾아 Trigger에 보여 줘요. 그래서 Popup이 닫혀 Item이 그려지지 않아도 값의 이름이 보여요.',
-    'Input·Textarea와 같은 fieldVariants·fieldSizes를 써요. 테두리, 포커스, 오류 규칙이 같고 Trigger만 높이를 size 토큰으로 정하고 inline-flex로 값과 아이콘을 양끝에 놓아요. 열리면 테두리가 accent가 돼요.',
-    '색은 semantic 토큰만 써요. Popup 테두리는 border, 배경은 bg, 강조한 항목은 surface, 고른 항목의 글자는 accent예요.',
-  ],
   a11y: {
     keyboard: [
       {

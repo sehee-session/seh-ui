@@ -27,7 +27,6 @@ test('tabs 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
     screen.getByRole('heading', { level: 1, name: 'tabs' }),
   ).toBeInTheDocument();
   expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
-  expect(screen.getAllByText(/자동 활성화 방식/)).not.toHaveLength(0);
 });
 
 test('props 표가 Root·List·Tab·Panel 순서로 있고 Root는 variant 값과 제어 props를 적는다', () => {

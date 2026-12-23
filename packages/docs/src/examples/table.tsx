@@ -84,14 +84,6 @@ export const meta: PageMeta = {
       ],
     },
   ],
-  decisions: [
-    'Head는 scope를 "col"로 기본값을 주고 그 뒤에 받은 props를 펼쳐요(table.tsx). 열 머리글이 가장 흔해서 기본값으로 둔 것으로 보이며 이유는 코드에 없어 추론이에요.',
-    '표를 div로 감싸 overflow-x: auto를 둬요(table.css.ts). 좁은 화면에서 표가 페이지를 넘치는 대신 표만 가로로 스크롤돼요. 감싼 div에는 tabIndex나 role이 없어요.',
-    '구분선은 행(Row)마다 아래쪽 1px solid border예요. 헤더(thead)에는 surface 배경이 깔려요. 열 사이 세로선과 얼룩말 줄무늬는 없어요.',
-    'Head는 white-space: nowrap이라 머리글이 줄바꿈되지 않고, 칸 안쪽 여백은 위아래 sm, 좌우 md예요. 글자 정렬은 start(글 방향 시작)이에요.',
-    'Caption은 textDim 색, sm 글자 크기이며 표 위에 놓여요(캡션의 위치는 브라우저 기본값이에요).',
-    'Caption이 필수는 아니에요. 없어도 타입이 막지 않으므로 표의 이름을 주는 일은 사용하는 쪽의 책임이에요.',
-  ],
   a11y: {
     keyboard: [
       {

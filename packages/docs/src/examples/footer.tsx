@@ -72,14 +72,6 @@ export const meta: PageMeta = {
       ],
     },
   ],
-  decisions: [
-    'Root는 네이티브 footer, Links는 네이티브 nav예요. 별도 role을 주지 않고 요소의 의미에 맡겨요(footer.tsx).',
-    'Links의 title은 p 요소로 그려지고 useId로 만든 id를 nav의 aria-labelledby가 가리켜요. 같은 푸터에 nav가 여럿이어도 이름이 서로 달라 구분돼요. 제목 요소를 헤딩(h*)이 아니라 p로 둔 이유는 코드에 없어 추론이에요. 문서의 헤딩 구조를 건드리지 않으려는 의도로 보여요.',
-    '호출하는 쪽이 aria-labelledby를 넘기면 그 값이 title로 만든 값을 덮어써요(props를 뒤에 펼침). title과 함께 쓰면 title 제목이 이름이 되지 않을 수 있어요.',
-    'Root는 위쪽에 border 1px 선, 배경 surface, 글자 textDim이에요. Bottom도 위쪽에 border 1px 선을 둬 맨 아래 줄을 나눠요.',
-    '링크는 textDim에 밑줄이 없고, hover하면 accent와 밑줄이 돼요. 평소에 밑줄이 없어서 링크가 색만으로 구분되지 않을 수 있어요. 같은 줄의 일반 글자도 textDim이라 색 차이가 없고 위치와 묶음 제목으로 링크임을 알려요. 이 판단은 코드에서 읽은 것이고 WCAG 1.4.1(색에만 의존하지 않기) 충족 여부는 판단하지 않았어요.',
-    '아래쪽 안쪽 여백에 env(safe-area-inset-bottom)을 더해 홈 인디케이터가 있는 기기에서 가려지지 않게 해요.',
-  ],
   a11y: {
     keyboard: [
       {

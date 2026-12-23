@@ -135,17 +135,6 @@ export const meta: PageMeta = {
       ]),
     },
   ],
-  decisions: [
-    '토스트의 상태는 컴포넌트 밖의 저장소(toast-store.ts)에 있고 ToastProvider가 useSyncExternalStore로 구독해요. 그래서 toast(...)를 React 바깥(요청 처리 함수 등)에서도 부를 수 있어요. 서버 렌더링에서는 빈 자리만 그려요.',
-    'ToastProvider는 토스트가 없어도 aria-live="polite"인 자리를 먼저 그려 둬요. 나중에 들어오는 토스트를 스크린 리더가 알아채게 하려는 것으로 보이며 이유는 코드에 없어 추론이에요. 비어 있어도 그려진다는 것은 toast-provider.test.tsx가 검사해요.',
-    'error만 role="alert"를 가져요. info, success, warning, loading, default는 role 없이 viewport의 aria-live="polite"에 맡겨요.',
-    '토스트는 포커스를 가져오지 않아요. 포커스는 사용자가 있던 곳에 그대로 있어요.',
-    '자동으로 닫는 시간은 모든 종류가 4000ms로 같고 error도 같아요(loading만 Infinity). 마우스를 올리거나 포커스가 들어오면 남은 시간을 기억한 채 멈추고 떠나면 남은 시간부터 다시 세요. 멈춘 채 토스트가 모두 없어지면 멈춤이 풀려요.',
-    '보이는 토스트는 3개까지예요(MAX_VISIBLE_TOASTS). 그보다 뒤의 토스트는 inert로 숨겨 키보드 포커스 순서에서 빠져요. loading 토스트가 결과로 바뀔 때 4번째 이후에 있으면 맨 앞으로 올려 결과가 가려지지 않게 해요.',
-    '닫는 동작은 300ms 동안 사라지는 애니메이션을 한 뒤 목록에서 지워요. prefers-reduced-motion: reduce이면 애니메이션과 transition을 끄고 닫히는 토스트는 바로 투명해져요(toast.css.ts). 도는 loading 아이콘도 멈춰요.',
-    '색은 semantic 토큰만 써요. 배경은 bg, 글자는 text, 설명은 textDim, 테두리는 border, 아이콘은 종류별로 text, success, danger, warning이에요. 그림자는 shadow.md예요.',
-    'viewport는 position: fixed로 화면 위 가운데에 두고 z-index 9999, pointer-events: none이며 토스트만 pointer-events: auto예요. 토스트 뒤의 화면을 누를 수 있게 하려는 것으로 보이며 이유는 코드에 없어 추론이에요.',
-  ],
   a11y: {
     keyboard: [
       {

@@ -99,3 +99,9 @@ test('사용법 문단 없이 props 표만 보여 준다', () => {
   expect(screen.queryByText(/^variant="primary":/)).toBeNull();
   expect(screen.getByRole('table', { name: 'props' })).toBeInTheDocument();
 });
+
+test('설계 결정 섹션은 없다', () => {
+  openPage('button');
+
+  expect(screen.queryByRole('heading', { name: '설계 결정' })).toBeNull();
+});

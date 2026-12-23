@@ -37,7 +37,6 @@ export type PageMeta = {
   props?: PropRow[];
   propTables?: PropTable[];
   keyTable?: KeyRow[];
-  decisions?: string[];
   a11y?: {
     keyboard?: A11yItem[];
     screenReader?: A11yItem[];

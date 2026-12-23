@@ -130,13 +130,6 @@ export const meta: PageMeta = {
       description: '네이티브 disabled 속성이에요.',
     },
   ]),
-  decisions: [
-    'variant는 용도에 따라 나눴어요. 가장 중요한 동작은 primary, 반전 강조는 neutral, 보조 동작은 secondary와 ghost, 되돌리기 어려운 동작은 danger, 아이콘만 있는 버튼은 icon이에요.',
-    'icon은 별도 variant이지만 ghost 스타일을 그대로 가져와 패딩과 테두리만 덮어써요(button.css.ts). 아이콘 버튼은 size에 따라 높이와 같은 폭을 가져요.',
-    'buttonClassName을 따로 내보내는 이유는 Button이 button 요소 전용이어서예요. <a> 같은 요소에도 같은 클래스를 입힐 수 있도록 클래스 계산을 분리했고, Button도 내부에서 이 함수를 써요.',
-    '색과 간격은 hex나 px 대신 semantic 토큰(accent, danger, onAccent, text, bg, borderStrong, spacing, size 등)을 써요. 테마가 바뀌면 값이 따라 바뀌어요.',
-    'type 기본값은 button이에요. 지정하지 않아도 form 안에서 제출을 일으키지 않아요.',
-  ],
   a11y: {
     keyboard: [
       {

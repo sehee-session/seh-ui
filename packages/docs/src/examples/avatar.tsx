@@ -69,15 +69,6 @@ export const meta: PageMeta = {
       description: '컴포넌트 클래스 뒤에 합쳐져요.',
     },
   ]),
-  decisions: [
-    '바깥 span에 role="img"와 aria-label={name}을 둬요. 이미지와 이니셜 어느 쪽이든 같은 이름 하나로 읽혀요(avatar.tsx). aria-label은 ...props를 펼치기 전에 놓여 있어 넘기면 바꿀 수 있어요(avatar.test.tsx).',
-    '안쪽 img는 alt=""이고 이니셜 span은 aria-hidden이에요. 안쪽 요소가 이름에 섞이지 않고 이름은 바깥의 name 하나로만 정해져요.',
-    '이니셜 계산은 Intl.Segmenter가 있으면 grapheme 단위로, 없으면 Array.from(text)[0]으로 첫 글자를 잡아요. 이유는 코드에 없지만 이모지나 결합 문자가 중간에 잘리지 않게 하려는 선택으로 보여요(추론).',
-    '이미지 로딩 실패는 실패한 src를 상태로 기억해 이니셜로 바꿔요. src가 다른 값이 되면 다시 이미지를 시도해요(avatar.test.tsx).',
-    'name이 빈 문자열이면 이니셜이 비고 접근성 이름도 비게 돼요. 이 경우를 막거나 안내하는 코드는 없고 브라우저에서도 확인하지 않았어요.',
-    '배경은 surface, 글자색은 text, 글자 굵기는 medium이고 모양은 radius full(원)이에요. 이미지는 object-fit: cover로 채워져요. 테두리와 그림자는 없어요.',
-    'user-select: none이라 이니셜을 드래그해 복사할 수 없어요.',
-  ],
   a11y: {
     keyboard: [
       {

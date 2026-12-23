@@ -26,8 +26,5 @@ export const getSections = (tab: PageTab): PageSection[] => {
       depth: 1 as const,
     }));
   }
-  return [
-    { id: 'docs-source', label: '소스 코드', depth: 1 },
-    { id: 'docs-decisions', label: '설계 결정', depth: 1 },
-  ];
+  return [{ id: 'docs-source', label: '소스 코드', depth: 1 }];
 };

@@ -57,14 +57,6 @@ export const meta: PageMeta = {
       description: '크기 클래스 뒤에 합쳐져요.',
     },
   ]),
-  decisions: [
-    'div에 role="progressbar", aria-valuemin={0}, aria-valuemax={max}를 항상 붙이고 aria-valuenow는 value가 있을 때만 붙여요. WAI-ARIA에서 불확정 상태는 aria-valuenow를 빼는 것으로 표현해요.',
-    '비율은 value를 0과 max 사이로 맞춘 뒤 max로 나눈 백분율로 계산해 안쪽 막대의 width에 써요(progress.test.tsx가 검사해요). aria-valuenow도 맞춘 값을 써요.',
-    '값이 바뀔 때 막대의 width는 0.2초 transition으로 움직여요. prefers-reduced-motion: reduce이면 transition을 꺼요(progress.css.ts).',
-    '불확정 막대는 트랙 너비의 40%인 막대가 1.4초 주기로 왼쪽에서 오른쪽으로 흘러가요. prefers-reduced-motion: reduce이면 이동을 끄고 너비 100%의 막대가 2초 주기로 흐려졌다 돌아오는 깜빡임으로 바꿔요(progress.css.ts).',
-    '트랙 배경은 border 토큰, 막대는 accent 토큰이에요. radius.full이고 overflow: hidden이라 막대 끝도 둥글게 잘려요.',
-    '값을 글자로 보여 주는 칸은 없어요. 퍼센트 숫자가 필요하면 쓰는 쪽에서 옆에 따로 그려요.',
-  ],
   a11y: {
     keyboard: [
       {

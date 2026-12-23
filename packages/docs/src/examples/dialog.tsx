@@ -156,16 +156,6 @@ export const meta: PageMeta = {
       level: 'manual',
     },
   ],
-  decisions: [
-    '네이티브 <dialog>를 쓰고 열릴 때 showModal()을, 정리할 때 close()를 불러요. 포커스 가두기와 배경 비활성(inert)은 코드가 아니라 브라우저가 해요. role은 따로 주지 않고 dialog 요소의 기본 역할을 써요.',
-    '열려 있을 때만 dialog 요소를 그려요(open이 false면 null). 닫혀 있는 동안은 DOM에 없어요.',
-    '열림 상태는 Root가 들고 있지 않고 open과 onOpenChange를 필수로 받아요. 열고 닫는 책임이 호출한 쪽에 있는 제어 컴포넌트예요.',
-    'Esc의 cancel 이벤트는 기본 동작(바로 닫기)을 막고 onOpenChange(false)로 바꿔요. 그래서 상태를 바꾸지 않으면 닫히지 않고, Content의 onCancel에서 preventDefault()하면 닫기를 거부할 수 있어요.',
-    '배경 클릭 닫기는 클릭 대상이 dialog 요소 자신일 때만 이에요. 내용은 안쪽 div(body)가 감싸 padding을 가지므로, 안쪽을 누르는 클릭은 대상이 달라 닫지 않아요. closeOnBackdropClick={false}로 끌 수 있어요.',
-    'Title과 Description이 마운트되면 Root의 상태에 기록해 Content가 aria-labelledby, aria-describedby를 붙여요. 없으면 붙이지 않아요.',
-    '열려 있는 동안 :root에 overflow: hidden을 줘 뒤쪽 페이지가 스크롤되지 않게 해요. 배경은 rgb(0 0 0 / 0.5)이고, 테두리는 border 토큰, 그림자는 shadow.lg예요.',
-    '닫을 때 포커스를 열기 버튼으로 돌려주는 코드는 없어요. 브라우저에서 확인한 결과 돌아가지 않았어요(접근성 칸 참고). 이 동작을 의도했는지는 코드에서 알 수 없어요.',
-  ],
   a11y: {
     keyboard: [
       {

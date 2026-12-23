@@ -101,14 +101,6 @@ export const meta: PageMeta = {
       description: '컴포넌트 클래스 뒤에 합쳐져요.',
     },
   ]),
-  decisions: [
-    'label이 있으면 role="img"와 aria-label을, 없으면 aria-hidden="true"를 붙여요(icon.tsx). 장식이 기본이고 의미를 전할 때만 이름을 주게 하는 구조예요.',
-    'aria-label 속성은 타입에서 뺐고 label로만 줘요(Omit). 두 가지가 함께 들어와 어긋나는 일을 막으려는 선택으로 보여요(추론).',
-    '접근성 속성을 먼저 놓고 받은 props를 그 뒤에 펼쳐요. 그래서 aria-hidden이나 role을 직접 넘기면 이쪽이 이겨요. 이 순서가 의도인지는 코드에 없어 추론이에요.',
-    '글리프는 glyphs.tsx의 객체에 있는 svg 조각이고 Icon이 viewBox, fill none, stroke currentColor, 둥근 끝과 이음새를 한 번에 입혀요. 모든 이름 아이콘이 같은 선 스타일이에요.',
-    '크기는 size 토큰(sm, md, lg)을 너비와 높이에 줘요. 한 줄 안에서 글자와 맞추기 위해 vertical-align: middle이고 flex 안에서 줄어들지 않아요(flex-shrink: 0).',
-    'children은 받지 않아요. 이름 있는 아이콘을 쓸 때 안쪽 글리프를 바꿀 수는 없어요.',
-  ],
   a11y: {
     keyboard: [
       {

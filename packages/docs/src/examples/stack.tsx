@@ -94,13 +94,6 @@ export const meta: PageMeta = {
       description: '컴포넌트 클래스 뒤에 합쳐져요.',
     },
   ]),
-  decisions: [
-    'direction prop을 가진 Stack 하나 대신 VStack과 HStack으로 나눴어요. 코드에서 이름만 보고 방향을 알 수 있어요.',
-    'gap은 spacing 토큰 이름만 받아요. 임의의 길이 값을 받으면 화면마다 간격이 달라지기 쉬워요.',
-    'divider가 넣는 선은 decorative예요. 배치를 위한 선이라 항목 수만큼 구분선이 읽히지 않게 했어요. 의미 있는 구분이 필요하면 Divider를 직접 넣어 주세요.',
-    'align과 justify는 자주 쓰는 값만 받아요. 그 밖의 정렬은 className으로 지정해 주세요.',
-    'as에 ul과 ol은 넣지 않았어요. 바로 아래에 li만 올 수 있어서 divider가 넣는 선과 맞지 않아요.',
-  ],
   a11y: {
     keyboard: [
       {

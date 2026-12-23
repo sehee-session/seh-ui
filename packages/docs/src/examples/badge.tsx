@@ -58,14 +58,6 @@ export const meta: PageMeta = {
       description: '컴포넌트 클래스 뒤에 합쳐져요.',
     },
   ]),
-  decisions: [
-    '의미 없는 span 하나로 만들어요. role도 aria-live도 없고 스스로 상태를 알리지 않아요. 화면에 있는 글자가 그대로 읽혀요.',
-    'neutral만 테두리(border)를 가지고 나머지 네 가지는 색을 채워요. 모든 variant가 1px 투명 테두리를 가지므로 variant를 바꿔도 크기가 같아요(의도는 코드에 없어 추론).',
-    '채운 variant는 배경만 accent, success, warning, danger로 바꾸고 글자는 모두 onAccent예요. 배경과 글자의 대비는 color.test.ts가 라이트·다크 모두 4.5:1 이상으로 보장해요.',
-    '모서리는 radius.full이고 줄을 바꾸지 않아요(white-space: nowrap). 긴 글자는 Badge를 넓혀요. line-height는 1이고 높이를 size 토큰으로 정해요.',
-    'size는 sm, md 둘뿐이에요. 높이는 둘 다 size 토큰에서 오고 sm은 size.md를 1.25배한 값이에요.',
-    '색은 semantic 토큰만 써요.',
-  ],
   a11y: {
     keyboard: [
       {

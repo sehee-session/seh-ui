@@ -21,7 +21,6 @@ test('input 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
     screen.getByRole('heading', { level: 1, name: 'input' }),
   ).toBeInTheDocument();
   expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
-  expect(screen.getAllByText(/border와 underline 두 변형/)).not.toHaveLength(0);
 });
 
 test('props 표의 이름은 Input이 받는 props와 같고 variant·size 값을 모두 적는다', () => {

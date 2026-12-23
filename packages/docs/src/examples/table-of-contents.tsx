@@ -118,15 +118,6 @@ export const meta: PageMeta = {
       ]),
     },
   ],
-  decisions: [
-    '현재 항목은 링크의 aria-current="location"으로 표시해요. 현재 페이지가 아니라 문서 안의 위치라서 "page" 대신 "location"을 써요(table-of-contents.tsx). 이 값을 고른 이유는 코드에 없어 추론이에요.',
-    '화면에 보이는 제목에 해당하는 링크는 data-visible이 붙어 text 색과 medium 굵기가 돼요. 현재 항목과 보이는 항목이 같은 스타일이라 색과 굵기만으로는 둘을 구분할 수 없고, 구분은 aria-current로만 전달돼요.',
-    '맨 끝까지 스크롤하면(scrollTop + clientHeight가 scrollHeight - 1 이상) 마지막 제목이 현재 항목이 돼요. 마지막 제목이 위쪽까지 올라오지 못해도 마지막 항목이 현재가 되게 하려는 처리로 보이며, 이유는 코드에 없어 추론이에요(active-heading.ts).',
-    '왼쪽 레일은 aria-hidden SVG예요. 링크 위치를 재서 경로를 그리고 보이는 구간을 text 색 선으로 칠하며, resize 때 다시 재요. 장식이라 스크린 리더는 읽지 않아요.',
-    '레일의 선 이동과 링크 색 전환은 300ms transition이에요. prefers-reduced-motion: reduce에서는 둘 다 transition이 꺼져요(table-of-contents.css.ts). 처음 그릴 때는 레일이 애니메이션 없이 자리를 잡고 이후 변화부터 움직여요.',
-    'title 문자열을 p 요소로 그리고 nav의 aria-labelledby가 가리켜요. 헤딩(h*)이 아니라 p라서 문서의 헤딩 구조에 끼어들지 않아요.',
-    '색은 semantic 토큰만 써요. 링크는 textDim, 현재·보이는 항목은 text, 레일 바탕선은 border예요.',
-  ],
   a11y: {
     keyboard: [
       {
@@ -162,7 +153,7 @@ export const meta: PageMeta = {
     ],
     contrast: [
       {
-        text: '링크(textDim)와 현재·보이는 항목(text)은 bg 위에서 4.5:1 이상이에요(color.test.ts). 현재 항목이 색이 아니라 굵기와 aria-current로 구분되는 점은 위 설계 결정에 적었어요.',
+        text: '링크(textDim)와 현재·보이는 항목(text)은 bg 위에서 4.5:1 이상이에요(color.test.ts). 현재 항목은 색 말고도 굵기와 aria-current로 구분돼요.',
         level: 'auto',
       },
       {

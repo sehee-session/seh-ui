@@ -83,14 +83,6 @@ export const meta: PageMeta = {
       level: 'auto',
     },
   ],
-  decisions: [
-    '툴팁은 role="tooltip"인 span이고 트리거의 aria-describedby가 그 id를 가리켜요. id는 useId로 만들어요. 닫혀 있을 때는 hidden 속성을 붙이고 열리면 떼요.',
-    '열고 닫는 조건을 마우스(hover)와 포커스 두 가지로 따로 기억해요. 한쪽이 남아 있으면 다른 쪽이 끝나도 닫지 않아요. 마우스를 벗어나도 포커스가 있으면, 포커스를 잃어도 마우스가 올라와 있으면 열려 있어요.',
-    'Escape는 트리거를 감싼 바깥 span의 keydown에서 처리해요. 그래서 트리거 안에서 키가 눌려야 동작해요. 마우스로만 연 툴팁은 포커스가 없어 Escape로 닫을 수 없어요. 이 한계는 코드에서 읽은 것이에요.',
-    '툴팁은 pointer-events: none이에요. 툴팁 위로 마우스를 옮길 수 없어 툴팁에 올라가 읽거나 복사하는 용도는 아니에요. 이유는 코드에 없어 추론이에요.',
-    '툴팁은 position: absolute로 트리거를 감싼 relative 바깥 span 기준으로 놓여요. 트리거와의 간격은 spacing.xs예요. 부모의 overflow가 잘라 내면 툴팁도 잘려요. Popover API나 top layer는 쓰지 않아요(Select와 달라요).',
-    '색은 semantic 토큰만 써요. 배경은 text, 글자는 bg라 라이트에서는 어두운 배경에 밝은 글자, 다크에서는 밝은 배경에 어두운 글자가 돼요. 모서리는 radius.md, 글자는 fontSize.sm이에요.',
-  ],
   a11y: {
     keyboard: [
       {

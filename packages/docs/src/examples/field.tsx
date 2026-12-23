@@ -139,15 +139,6 @@ export const meta: PageMeta = {
       ]),
     },
   ],
-  decisions: [
-    'id를 Root에서 useId로 한 번 만들고 context로 Label, Control, Description, Error에 나눠 줘요. 서버·클라이언트에서 같은 id가 나오고 사용하는 쪽이 id를 쓰지 않아도 돼요.',
-    'Description과 Error는 자기가 그려졌는지를 Root에 알려요(useLayoutEffect로 hasDescription, hasError를 켜요). 그래서 없는 요소의 id를 aria-describedby가 가리키지 않아요. field.test.tsx가 invalid가 아닐 때 error id를 가리키지 않음을 검사해요.',
-    'Error는 invalid일 때만 그리고 role="alert"를 줘요. 오류가 생기는 순간 보조 기술이 읽도록 한 것으로 보여요. 같은 이유로 invalid가 켜질 때마다 읽힐 수 있어 입력 중에 계속 바뀌는 검증에 쓰면 시끄러울 수 있다는 점은 추론이에요.',
-    '복제 방식(cloneElement)이라 Control 자식은 반드시 요소 하나여야 하고, 자식이 id나 aria-invalid를 받아 input에 전달해야 해요. Input, Textarea는 그렇게 만들어져 있어요.',
-    'Control이 aria-invalid를 invalid || undefined로 넣기 때문에 Field가 invalid가 아니면 자식이 직접 준 aria-invalid도 지워져요(개발 환경에서 렌더해 확인). 자식에 aria-invalid를 주고 싶다면 Field.Root의 invalid로 줘야 해요.',
-    'Label, Description, Error의 id와 htmlFor는 사용자가 넘겨도 Root가 만든 값이 이겨요(field.test.tsx가 검사). 연결이 사용하는 쪽 실수로 깨지지 않게 하려는 것이에요.',
-    '색은 semantic 토큰만 써요. Label은 text(비활성은 textDim)와 fontWeight.medium, Description은 textDim, Error는 danger이고 모두 fontSize.sm이에요.',
-  ],
   a11y: {
     keyboard: [
       {

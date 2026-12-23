@@ -25,8 +25,8 @@ export const Home = ({ names }: HomeProps) => (
     <h1 className="docs-page-title">seh-ui</h1>
     <p className="docs-lead">
       seh-ui는 React 컴포넌트와 디자인 토큰으로 이루어진 개인 디자인
-      시스템이에요. 이 사이트에서 컴포넌트를 미리 보고, 소스 코드와 설계 결정,
-      접근성 확인 결과를 함께 볼 수 있어요.
+      시스템이에요. 이 사이트에서 컴포넌트를 미리 보고, 소스 코드, 접근성 확인
+      결과를 함께 볼 수 있어요.
     </p>
 
     <section className="docs-section" aria-labelledby="home-start">

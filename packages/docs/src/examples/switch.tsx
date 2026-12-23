@@ -92,15 +92,6 @@ export const meta: PageMeta = {
       level: 'none',
     },
   ],
-  decisions: [
-    '스위치는 role="switch"를 단 checkbox input이에요. 켜짐 상태를 aria-checked가 아니라 네이티브 checked로 알려요(switch.test.tsx가 aria-checked가 없음을 검사). 키보드와 폼 제출을 브라우저가 처리해요.',
-    'input은 투명(opacity 0)한 채로 스위치 전체 크기로 겹쳐 있어 누르거나 포커스를 받는 대상은 실제 input이에요. 모양은 aria-hidden인 트랙과 썸이 맡고 pointer-events가 없어요.',
-    '썸을 input의 가상 요소가 아니라 별도 요소로 그려요(switch.test.tsx가 검사). input에는 ::before, ::after를 쓸 수 없는 브라우저가 있어서로 보이며 이유는 코드에 없어 추론이에요.',
-    '켜지면 트랙이 accent가 되고 썸이 오른쪽으로 translateX해요. 트랜지션은 prefers-reduced-motion: no-preference일 때만 써요.',
-    '포커스 윤곽선은 input이 아니라 트랙에 그려요(accent 2px, offset 3px). input이 투명하기 때문이에요.',
-    'Radio·Checkbox와 달리 오류 스타일이 없어요. 켜짐과 꺼짐은 항상 유효한 값이라 오류 상태를 만들지 않은 것으로 보이며 이유는 코드에 없어 추론이에요.',
-    '색은 semantic 토큰만 써요. 꺼진 트랙은 borderStrong, 켜진 트랙은 accent, 썸은 bg, 비활성 라벨 글자는 textDim이에요.',
-  ],
   a11y: {
     keyboard: [
       {

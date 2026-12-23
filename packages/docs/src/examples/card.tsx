@@ -158,15 +158,6 @@ export const meta: PageMeta = {
       ],
     },
   ],
-  decisions: [
-    'Root, Content, Footer, Actions는 의미 없는 div예요. Card 전체에 article 같은 role을 주지 않아요(card.tsx). 목록으로 쓸 때 ul/li로 감싸는 것은 사용하는 쪽에서 해요.',
-    'Title의 기본 요소는 h2예요. 카드 제목이 헤딩이라 헤딩 탐색으로 카드를 건너뛸 수 있지만, 놓이는 위치에 맞게 as를 바꿔야 해요. 기본값을 h2로 둔 이유는 코드에 없어 추론이에요.',
-    'Thumbnail의 alt 기본값은 빈 문자열이에요. 기본적으로 썸네일을 장식으로 다루고 이미지가 정보를 담을 때만 alt를 주게 하는 선택으로 보여요(이유는 코드에 없어 추론). 제목과 같은 뜻의 이미지는 빈 alt가 맞고, 이미지 자체가 정보인 경우 alt를 빠뜨려도 타입이 막지 않아요.',
-    'fallbackSrc로 바꾸는 일은 onError에서 event.currentTarget.src를 직접 바꿔 처리해요. fallbackSrc도 깨질 때 같은 주소를 다시 지정하는 일이 반복되는지는 확인하지 못했어요.',
-    '썸네일은 16 / 9 비율로 object-fit: cover예요. 원본 비율이 달라도 잘려서 맞춰져요.',
-    '말줄임은 -webkit-line-clamp(Title 1줄, Description 2줄)이에요. 색은 Title이 text, Description과 Footer가 textDim이에요.',
-    'Footer의 안쪽 여백은 위가 0이라 Content 바로 아래에 붙어요. Actions는 Footer 스타일에 오른쪽 정렬과 줄바꿈을 더한 것이에요.',
-  ],
   a11y: {
     keyboard: [
       {

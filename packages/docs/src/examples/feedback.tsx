@@ -77,13 +77,6 @@ export const meta: PageMeta = {
       description: '컴포넌트 클래스 뒤에 합쳐져요.',
     },
   ]),
-  decisions: [
-    '제목과 설명을 h6, p가 아니라 div에 typography 클래스를 입혀 그려요. 블록 요소를 넣어도 p 안에 중첩되지 않게 하려는 것으로 보이며 이유는 코드에 없어 추론이에요(feedback.test.tsx가 중첩이 없음을 검사해요).',
-    '내용이 있는지는 hasNode로 판단해요. 그래서 description={0}처럼 숫자 0은 그리고 빈 문자열과 null은 그리지 않아요.',
-    'role도 aria-live도 직접 정하지 않아요. 상태를 소리로 알리는 일은 쓰는 쪽이 맡고, 필요하면 role이나 aria-live를 props로 넘겨요.',
-    '색은 semantic 토큰만 써요. 제목은 text, 설명은 textDim, 썸네일 칸 배경은 bg예요. 칸 모양은 radius.full이에요.',
-    '이 컴포넌트는 가운데 정렬의 세로 배치 하나뿐이고 variant와 size가 없어요.',
-  ],
   a11y: {
     keyboard: [
       {

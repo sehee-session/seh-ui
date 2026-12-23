@@ -315,12 +315,6 @@ const Tokens = () => (
 export default Tokens;
 
 export const meta: PageMeta = {
-  decisions: [
-    '색은 scale(팔레트)과 semantic(용도 이름)으로 나눠요. 컴포넌트가 orange[700] 같은 색 사실 대신 accent 같은 용도 이름을 쓰면, 다크 모드나 브랜드색을 바꿀 때 토큰 한 곳만 고치면 되고 코드를 읽을 때 의도가 보여요.',
-    '색이 적고 다크 모드가 없다면 나누지 않아도 돼요. 이 시스템은 라이트와 다크를 모두 지원하므로 나눠요.',
-    'spacing은 padding·margin·gap에만 쓰고, 너비·높이 같은 치수는 size를 써요.',
-    '라이트와 다크의 semantic 값은 모두 scale 안의 값이에요(color.test.ts가 검사).',
-  ],
   a11y: {
     keyboard: [
       {

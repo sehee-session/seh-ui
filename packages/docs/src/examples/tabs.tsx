@@ -185,14 +185,6 @@ export const meta: PageMeta = {
       level: 'manual',
     },
   ],
-  decisions: [
-    '방향키로 포커스를 옮기면 곧바로 선택까지 되는 자동 활성화 방식이에요(tabs.tsx의 moveFocus가 focus() 뒤에 click()을 불러요). 수동 활성화(방향키는 포커스만, Enter·Space로 선택)를 택하지 않은 이유는 코드에 없어 추론이에요. 패널 전환이 가볍고 즉시 일어나므로 한 번에 전환되는 쪽을 택했을 것으로 보여요.',
-    '탭 목록은 roving tabindex예요. 선택된 탭만 tabIndex 0이고 나머지는 -1이라 Tab 키는 목록을 한 번에 지나가요. 선택된 탭이 비활성이거나 없으면 비활성이 아닌 첫 탭이 대신 tabIndex 0을 받아요(syncTabStop).',
-    'Tabs.Panel은 항상 tabIndex 0이라 패널 안에 포커스할 요소가 없어도 Tab으로 패널에 닿을 수 있어요. tabIndex를 prop으로 덮어쓸 수 있어요. 이유는 코드에 없어 추론이에요. 패널이 비어 있거나 글만 있을 때 키보드 사용자가 내용에 닿게 하려는 의도로 보여요.',
-    '선택 상태를 Root의 context 하나로 모으고 Tab과 Panel은 value 문자열로 짝을 지어요. id는 useId와 value로 만들어 서버·클라이언트에서 같고 value의 특수문자는 encodeURIComponent로 처리해요.',
-    '선택 표시용 막대(Indicator)는 aria-hidden인 span이 선택된 탭의 offsetLeft와 폭을 따라 움직여요. ResizeObserver로 크기 변화를 다시 재고, prefers-reduced-motion: no-preference일 때만 이동 애니메이션을 써요. 잴 수 없으면 탭 자체의 선택 스타일이 남아요.',
-    '색은 semantic 토큰만 써요. 선택은 accent, 나머지 탭 글자는 textDim, 구분선은 border, border 변형의 선택 글자는 onAccent예요.',
-  ],
   a11y: {
     keyboard: [
       {

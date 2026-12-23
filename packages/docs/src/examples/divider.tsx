@@ -61,14 +61,6 @@ export const meta: PageMeta = {
       description: '컴포넌트 클래스 뒤에 합쳐져요.',
     },
   ]),
-  decisions: [
-    '가로선은 hr 요소예요. hr은 role 없이도 separator로 노출되므로 의미 있는 가로선은 role을 따로 붙이지 않고, decorative일 때만 role="none"을 붙여요(divider.tsx).',
-    '세로선은 div라서 의미 있는 선일 때 role="separator"와 aria-orientation="vertical"을 붙이고 decorative일 때는 role="none"만 붙여요. 가로선에는 aria-orientation을 붙이지 않고 separator의 기본값(horizontal)에 맡겨요.',
-    'decorative의 기본값은 false예요. 선을 기본적으로 의미 있는 구분으로 다루고 꾸밈이라고 밝힌 경우에만 숨겨요. 기본값을 이쪽으로 둔 이유는 코드에 없어 추론이에요.',
-    '타입을 방향별로 나눠 horizontal은 hr 속성, vertical은 div 속성을 받게 했어요. orientation 값에 따라 ref와 이벤트 핸들러의 요소 타입이 달라져요.',
-    '선은 border가 아니라 background-color(border 토큰)로 그리고 border: 0을 줘요. 두께가 1px로 고정되어 기본 hr 스타일의 영향을 받지 않아요.',
-    '선 자체는 포커스를 받지 않고 상호작용이 없어요. 움직임·transition도 없어 prefers-reduced-motion과 관련이 없어요.',
-  ],
   a11y: {
     keyboard: [
       {

@@ -224,16 +224,6 @@ export const meta: PageMeta = {
       level: 'auto',
     },
   ],
-  decisions: [
-    '방향키는 포커스만 옮기고 열지 않아요(accordion.tsx의 moveFocus가 focus()만 불러요). Tabs가 방향키로 곧바로 선택하는 것과 달라요. 여닫는 일은 Enter·Space로 따로 해요. 이 차이의 이유는 코드에 없어 추론이에요. 항목을 열면 아래 내용이 밀려 내려가는 부담이 있어 훑어보는 이동과 여는 동작을 나눈 것으로 보여요.',
-    '모든 Trigger가 Tab으로 닿고 roving tabindex를 쓰지 않아요. 방향키 이동은 Tab에 더한 지름길이에요. 이유는 코드에 없어 추론이에요.',
-    '방향키 이동은 Root의 data-accordion-root를 기준으로 같은 Root에 속한 Trigger만 모아요. 아코디언 안에 아코디언을 넣어도 안쪽 Trigger가 바깥 목록에 섞이지 않아요. 중첩 사용은 이 문서에서 확인하지 않았어요.',
-    'Trigger는 div role="heading" aria-level 안의 button이에요. 헤딩 요소(h*) 대신 role을 쓴 이유는 코드에 없어 추론이에요. headingLevel로 문서의 헤딩 순서에 맞춰요.',
-    '펼침 상태는 button의 aria-expanded와 Item의 data-state("open"/"closed")로 나타내고 Trigger와 Panel은 aria-controls·aria-labelledby로 서로 이어져요. id는 useId와 value로 만들고 value의 특수문자는 encodeURIComponent로 처리해요.',
-    '닫힌 Panel은 hidden 속성으로 숨기고 자식은 그대로 렌더링해요. Tabs의 Panel이 자식을 렌더링하지 않는 것과 달라요. 그래서 닫힌 Panel 안의 상태가 접어도 유지돼요.',
-    '펼침 표시용 chevron(expand 아이콘)은 aria-expanded="true"일 때 180도 돌고 transition 0.2s예요. prefers-reduced-motion: reduce에서는 transition이 꺼져요(accordion.css.ts). 위 설명은 코드에서 읽은 것이에요.',
-    '구분선은 Root 위쪽과 각 Item 아래쪽의 border 1px이에요. 비활성 Trigger는 글자가 textDim으로 바뀌고 not-allowed 커서예요. opacity는 쓰지 않아요.',
-  ],
   a11y: {
     keyboard: [
       {

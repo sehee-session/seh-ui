@@ -37,13 +37,6 @@ export const meta: PageMeta = {
         '컴포넌트 클래스 뒤에 합쳐져요. span의 나머지 속성도 그대로 넘어가요.',
     },
   ]),
-  decisions: [
-    '숨김은 CSS로만 해요(visually-hidden.css.ts). position: absolute, 너비·높이 1px, padding 0, margin -1px, overflow: hidden, clip-path: inset(50%), white-space: nowrap, border 0이에요. 요소를 지우지 않고 1px로 줄여 접근성 트리에 남겨요.',
-    'white-space: nowrap은 1px 폭 안에서 글자가 줄바꿈되어 스크린 리더가 단어를 끊어 읽는 일을 막으려는 선택으로 보여요(이유는 코드에 없어 추론).',
-    '컴포넌트는 span 하나뿐이고 로직이 없어요. 접근성 이름을 어디에 어떻게 쓸지는 사용하는 쪽이 정해요.',
-    '이 컴포넌트는 포커스를 받지 않아요. 숨겨진 글자 안에 링크나 버튼을 넣으면 보이지 않는 채로 Tab 순서에 들어가므로 쓰지 않아요. 이를 막는 코드는 없어요.',
-    'position: absolute라 가장 가까운 위치 지정 조상 기준으로 놓여요. 그 조상 밖에서 1px 요소가 스크롤 영역을 만드는지는 확인하지 않았어요.',
-  ],
   a11y: {
     keyboard: [
       {
