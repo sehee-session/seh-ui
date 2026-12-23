@@ -5,6 +5,9 @@ const inset = (side: 'top' | 'right' | 'left', space: string) =>
   `calc(${space} + env(safe-area-inset-${side}, 0px))`;
 
 export const root = style({
+  position: 'sticky',
+  top: 0,
+  zIndex: 20,
   display: 'flex',
   alignItems: 'center',
   boxSizing: 'border-box',

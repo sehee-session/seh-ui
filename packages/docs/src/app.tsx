@@ -1,3 +1,4 @@
+import { Appbar } from '@seh-ui/react';
 import { type ComponentType, useEffect, useRef, useState } from 'react';
 
 import { Home } from './home';
@@ -32,6 +33,22 @@ export const App = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const mounted = useRef(false);
+  const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const node = header.current!;
+    const observer = new MutationObserver(() => {
+      const hidden = Math.abs(
+        parseFloat(node.style.translate.split(' ')[1] ?? '0'),
+      );
+      node.parentElement!.style.setProperty(
+        '--docs-header-hidden',
+        `${hidden}px`,
+      );
+    });
+    observer.observe(node, { attributeFilter: ['style'] });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     document.title = current ? `${current} - seh-ui` : 'seh-ui';
@@ -68,7 +85,11 @@ export const App = () => {
 
   return (
     <div className="docs-layout">
-      <header className="docs-header">
+      <Appbar.Root
+        ref={header}
+        className="docs-header"
+        hideOnScroll={!menuOpen}
+      >
         <button
           ref={menuButton}
           type="button"
@@ -89,7 +110,7 @@ export const App = () => {
         >
           {theme === 'light' ? '다크 모드' : '라이트 모드'}
         </button>
-      </header>
+      </Appbar.Root>
       <Sidebar
         id="docs-sidebar"
         names={names}
