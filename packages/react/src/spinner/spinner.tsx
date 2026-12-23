@@ -1,11 +1,11 @@
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 import { VisuallyHidden } from '../visually-hidden/visually-hidden';
 import { arc, circle, spinnerSizes, track } from './spinner.css';
 import { join } from '../utils/join';
 
 export type SpinnerSize = keyof typeof spinnerSizes;
 
-type SpinnerProps = Omit<ComponentProps<'span'>, 'children'> & {
+type SpinnerProps = Omit<React.ComponentProps<'span'>, 'children'> & {
   size?: SpinnerSize;
   label?: string;
 };

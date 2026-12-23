@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import * as React from 'react';
 import { Confirm } from './confirm';
 import {
   getServerSnapshot,
@@ -8,7 +8,7 @@ import {
 } from './confirm-store';
 
 export const ConfirmProvider = () => {
-  const request = useSyncExternalStore(
+  const request = React.useSyncExternalStore(
     subscribe,
     getSnapshot,
     getServerSnapshot,

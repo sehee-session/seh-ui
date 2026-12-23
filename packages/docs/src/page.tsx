@@ -1,5 +1,5 @@
 import { Tabs } from '@seh-ui/react';
-import { type ComponentType, useState } from 'react';
+import * as React from 'react';
 
 import {
   a11yGroups,
@@ -15,7 +15,7 @@ import { TokenUsageSection } from './token-usage-section';
 
 type PageProps = {
   name: string;
-  Example: ComponentType;
+  Example: React.ComponentType;
   source: string;
   meta?: PageMeta;
 };
@@ -63,7 +63,7 @@ const PropsTable = ({
 
 export const Page = ({ name, Example, source, meta }: PageProps) => {
   const tokens = getTokenUsage(name);
-  const [tab, setTab] = useState<PageTab>('preview');
+  const [tab, setTab] = React.useState<PageTab>('preview');
   const sections = getSections(tab);
 
   return (

@@ -1,12 +1,4 @@
-import {
-  type ComponentProps,
-  type RefObject,
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react';
+import * as React from 'react';
 import { useActiveHeading } from './active-heading';
 import * as styles from './table-of-contents.css';
 import { join } from '../utils/join';
@@ -17,11 +9,11 @@ export type TableOfContentsItem = {
   depth?: keyof typeof styles.linkDepths;
 };
 
-type TableOfContentsProps = Omit<ComponentProps<'nav'>, 'title'> & {
+type TableOfContentsProps = Omit<React.ComponentProps<'nav'>, 'title'> & {
   items: TableOfContentsItem[];
   title?: string;
   offset?: number;
-  scrollRef?: RefObject<HTMLElement | null>;
+  scrollRef?: React.RefObject<HTMLElement | null>;
   activeId?: string;
   onActiveIdChange?: (id: string) => void;
 };
@@ -76,19 +68,19 @@ export const TableOfContents = ({
   className,
   ...props
 }: TableOfContentsProps) => {
-  const titleId = useId();
+  const titleId = React.useId();
   const [observedId, setObservedId, visibleIds] = useActiveHeading(
     items.map((item) => item.id),
     offset,
     scrollRef,
   );
   const currentId = activeId ?? observedId;
-  const listRef = useRef<HTMLUListElement>(null);
-  const [railShape, setRailShape] = useState<Rail>();
-  const [animated, setAnimated] = useState(false);
+  const listRef = React.useRef<HTMLUListElement>(null);
+  const [railShape, setRailShape] = React.useState<Rail>();
+  const [animated, setAnimated] = React.useState(false);
   const key = items.map((item) => `${item.id}:${item.depth ?? 1}`).join('\n');
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     const measure = () => {
       const links = [
         ...(listRef.current?.querySelectorAll<HTMLElement>('a') ?? []),
@@ -109,11 +101,11 @@ export const TableOfContents = ({
     return () => window.removeEventListener('resize', measure);
   }, [key]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (railShape) setAnimated(true);
   }, [railShape]);
 
-  const lastWindow = useRef({ start: 0, length: 0 });
+  const lastWindow = React.useRef({ start: 0, length: 0 });
   const visibleIndexes = items
     .map((item, index) => (visibleIds.includes(item.id) ? index : -1))
     .filter((index) => index >= 0);

@@ -1,10 +1,10 @@
 import { Table } from '@seh-ui/react';
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type RootProps = ComponentProps<typeof Table.Root>;
-type HeadProps = ComponentProps<typeof Table.Head>;
+type RootProps = React.ComponentProps<typeof Table.Root>;
+type HeadProps = React.ComponentProps<typeof Table.Head>;
 
 const rows = [
   { name: 'Button', status: '완료' },

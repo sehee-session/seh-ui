@@ -7,7 +7,7 @@ import {
   waitFor,
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { type ComponentProps, StrictMode, useState } from 'react';
+import * as React from 'react';
 import {
   afterEach,
   beforeEach,
@@ -261,14 +261,14 @@ describe('Confirm', () => {
 
   it('StrictMode에서도 열린 채로 남는다', async () => {
     render(
-      <StrictMode>
+      <React.StrictMode>
         <Confirm
           trigger={<Button>삭제</Button>}
           title="삭제할까요?"
           description="되돌릴 수 없어요."
           onConfirm={vi.fn()}
         />
-      </StrictMode>,
+      </React.StrictMode>,
     );
 
     await userEvent.click(button('삭제'));
@@ -280,7 +280,7 @@ describe('Confirm', () => {
 
 describe('Confirm open 방식', () => {
   const Controlled = ({ onConfirm }: { onConfirm: () => void }) => {
-    const [isOpen, setOpen] = useState(true);
+    const [isOpen, setOpen] = React.useState(true);
     return (
       <Confirm
         open={isOpen}
@@ -340,7 +340,7 @@ describe('Confirm open 방식', () => {
   });
 
   it('open을 주면 onOpenChange도 있어야 한다', () => {
-    type Props = ComponentProps<typeof Confirm>;
+    type Props = React.ComponentProps<typeof Confirm>;
     type Base = Pick<Props, 'title' | 'description' | 'onConfirm'>;
 
     expectTypeOf<Base & { open: boolean }>().not.toExtend<Props>();

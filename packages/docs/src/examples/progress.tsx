@@ -1,13 +1,13 @@
 import { Progress, vars } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type ProgressProps = ComponentProps<typeof Progress>;
+type ProgressProps = React.ComponentProps<typeof Progress>;
 
 const sizes = ['sm', 'md', 'lg'] as const;
 
-const column: CSSProperties = {
+const column: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   gap: vars.spacing.md,

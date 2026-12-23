@@ -1,12 +1,12 @@
 import { Switch, vars } from '@seh-ui/react';
-import { useState, type ComponentProps } from 'react';
+import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type SwitchProps = ComponentProps<typeof Switch>;
+type SwitchProps = React.ComponentProps<typeof Switch>;
 
 const SwitchExample = () => {
-  const [isOn, setIsOn] = useState(false);
+  const [isOn, setIsOn] = React.useState(false);
 
   return (
     <div

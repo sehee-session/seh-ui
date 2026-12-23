@@ -6,11 +6,11 @@ import {
   type InputSize,
   type InputVariant,
 } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type InputProps = ComponentProps<typeof Input>;
+type InputProps = React.ComponentProps<typeof Input>;
 
 const variantNotes = {
   border: '사방에 borderStrong 테두리와 radius.md 모서리를 둬요. 기본값이에요.',
@@ -31,7 +31,7 @@ const variants = [
 
 const sizes = ['sm', 'md', 'lg'] as const satisfies readonly InputSize[];
 
-const column: CSSProperties = {
+const column: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   gap: vars.spacing.md,
@@ -39,7 +39,7 @@ const column: CSSProperties = {
   marginBottom: vars.spacing.xl,
 };
 
-const row: CSSProperties = {
+const row: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   gap: vars.spacing.sm,

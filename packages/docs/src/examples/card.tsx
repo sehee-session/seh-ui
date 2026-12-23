@@ -4,13 +4,13 @@ import {
   type TypographyVariant,
   vars,
 } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type RootProps = ComponentProps<typeof Card.Root>;
-type ThumbnailProps = ComponentProps<typeof Card.Thumbnail>;
-type TitleProps = ComponentProps<typeof Card.Title>;
+type RootProps = React.ComponentProps<typeof Card.Root>;
+type ThumbnailProps = React.ComponentProps<typeof Card.Thumbnail>;
+type TitleProps = React.ComponentProps<typeof Card.Title>;
 
 const directions = {
   vertical: true,
@@ -27,7 +27,7 @@ const tags = {
   p: true,
 } satisfies Record<TypographyVariant, true>;
 
-const column: CSSProperties = {
+const column: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   gap: vars.spacing.lg,
@@ -39,7 +39,7 @@ const thumbnail = (label: string) =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#9db8b1"/><text x="160" y="96" font-size="20" text-anchor="middle" fill="#fff">${label}</text></svg>`,
   )}`;
 
-const date: CSSProperties = { marginLeft: 'auto' };
+const date: React.CSSProperties = { marginLeft: 'auto' };
 
 const CardExample = () => (
   <div style={column}>

@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import * as React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Button, Tooltip } from '../index';
 import * as styles from './tooltip.css';
@@ -188,7 +188,7 @@ describe('Tooltip', () => {
   });
 
   it('ref와 className을 감싸는 span에 붙인다', () => {
-    const ref = createRef<HTMLSpanElement>();
+    const ref = React.createRef<HTMLSpanElement>();
     render(
       <Tooltip content="저장" ref={ref} className="extra">
         <Button>저장</Button>

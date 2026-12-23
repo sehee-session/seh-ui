@@ -5,11 +5,11 @@ import {
   type ButtonSize,
   type ButtonVariant,
 } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type ButtonProps = ComponentProps<typeof Button>;
+type ButtonProps = React.ComponentProps<typeof Button>;
 
 const variantNotes = {
   primary: 'accent 색으로 채우고 onAccent 글자를 써요. 기본값이에요.',
@@ -36,7 +36,7 @@ const variants = [
 
 const sizes = ['sm', 'md', 'lg'] as const satisfies readonly ButtonSize[];
 
-const row: CSSProperties = {
+const row: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',

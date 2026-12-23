@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Checkbox } from './checkbox';
 import { box, root } from './checkbox.css';
@@ -76,7 +76,7 @@ describe('Checkbox', () => {
   });
 
   it('ref로 input 요소를 받는다', () => {
-    const ref = createRef<HTMLInputElement>();
+    const ref = React.createRef<HTMLInputElement>();
     render(<Checkbox ref={ref} aria-label="동의" />);
 
     expect(ref.current).toBe(screen.getByRole('checkbox', { name: '동의' }));

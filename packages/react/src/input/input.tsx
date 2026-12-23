@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 import {
   fieldVariants,
   type FieldSize,
@@ -10,7 +10,7 @@ import { join } from '../utils/join';
 export type InputVariant = FieldVariant;
 export type InputSize = FieldSize;
 
-type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
+type InputProps = Omit<React.ComponentProps<'input'>, 'size'> & {
   variant?: InputVariant;
   size?: InputSize;
 };

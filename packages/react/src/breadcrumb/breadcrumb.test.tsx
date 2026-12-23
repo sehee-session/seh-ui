@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Breadcrumb } from '../index';
 import * as styles from './breadcrumb.css';
@@ -83,7 +83,7 @@ describe('Breadcrumb', () => {
   });
 
   it('ref로 nav 요소를 받는다', () => {
-    const ref = createRef<HTMLElement>();
+    const ref = React.createRef<HTMLElement>();
     render(<Breadcrumb.Root ref={ref} />);
 
     expect(ref.current).toBe(screen.getByRole('navigation'));

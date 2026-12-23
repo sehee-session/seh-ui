@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Select } from './select';
 
@@ -436,7 +436,7 @@ describe('Select', () => {
 
   it('아이콘을 바꿀 수 있고 ref는 버튼을 가리킨다', async () => {
     const user = userEvent.setup();
-    const ref = createRef<HTMLButtonElement>();
+    const ref = React.createRef<HTMLButtonElement>();
     render(
       <Select.Root items={items} defaultValue="pear">
         <Select.Trigger ref={ref} aria-label="과일" icon={<i>열기</i>} />

@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Typography } from '../index';
 import * as styles from './typography.css';
@@ -60,7 +60,7 @@ describe('Typography', () => {
   });
 
   it('ref로 렌더링된 요소를 받는다', () => {
-    const ref = createRef<HTMLParagraphElement>();
+    const ref = React.createRef<HTMLParagraphElement>();
     render(<Typography ref={ref}>본문</Typography>);
 
     expect(ref.current).toBe(screen.getByText('본문'));

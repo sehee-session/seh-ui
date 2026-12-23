@@ -1,10 +1,4 @@
-import {
-  Children,
-  type ComponentProps,
-  type ElementType,
-  Fragment,
-  isValidElement,
-} from 'react';
+import * as React from 'react';
 import { Divider } from '../divider/divider';
 import * as styles from './stack.css';
 import { join } from '../utils/join';
@@ -27,9 +21,11 @@ type StackOwnProps = {
 };
 
 type ElementProps =
-  | (ComponentProps<'div'> & { as?: 'div' })
+  | (React.ComponentProps<'div'> & { as?: 'div' })
   | {
-      [Element in Exclude<StackElement, 'div'>]: ComponentProps<Element> & {
+      [
+        Element in Exclude<StackElement, 'div'>
+      ]: React.ComponentProps<Element> & {
         as: Element;
       };
     }[Exclude<StackElement, 'div'>];
@@ -52,7 +48,7 @@ const Stack = ({
   children,
   ...props
 }: StackRootProps) => {
-  const Element = as as ElementType;
+  const Element = as as React.ElementType;
 
   return (
     <Element
@@ -67,8 +63,10 @@ const Stack = ({
       )}
     >
       {divider
-        ? Children.toArray(children).map((child, index) => (
-            <Fragment key={isValidElement(child) ? child.key : index}>
+        ? React.Children.toArray(children).map((child, index) => (
+            <React.Fragment
+              key={React.isValidElement(child) ? child.key : index}
+            >
               {index > 0 &&
                 (direction === 'vertical' ? (
                   <Divider decorative />
@@ -76,7 +74,7 @@ const Stack = ({
                   <Divider orientation="vertical" decorative />
                 ))}
               {child}
-            </Fragment>
+            </React.Fragment>
           ))
         : children}
     </Element>

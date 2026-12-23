@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import * as React from 'react';
 
 export const parseHash = (hash: string, names: string[]) => {
   const name = hash.replace(/^#\/?/, '');
@@ -8,11 +8,11 @@ export const parseHash = (hash: string, names: string[]) => {
 export const toHref = (name: string) => `#/${name}`;
 
 export const useHashRoute = (names: string[]) => {
-  const [route, setRoute] = useState(() =>
+  const [route, setRoute] = React.useState(() =>
     parseHash(window.location.hash, names),
   );
 
-  useEffect(() => {
+  React.useEffect(() => {
     const sync = () => {
       const next = parseHash(window.location.hash, names);
       setRoute(next);

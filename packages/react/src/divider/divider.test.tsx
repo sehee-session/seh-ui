@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Divider } from '../index';
 import * as styles from './divider.css';
@@ -38,7 +38,7 @@ describe('Divider', () => {
   });
 
   it('className을 함께 붙이고 ref를 받는다', () => {
-    const ref = createRef<HTMLHRElement>();
+    const ref = React.createRef<HTMLHRElement>();
     render(<Divider ref={ref} className="extra" />);
 
     expect(ref.current).toBe(screen.getByRole('separator'));

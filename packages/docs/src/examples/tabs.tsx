@@ -1,11 +1,11 @@
 import { Tabs, vars, type TabsVariant } from '@seh-ui/react';
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type RootProps = ComponentProps<typeof Tabs.Root>;
-type TabProps = ComponentProps<typeof Tabs.Tab>;
-type PanelProps = ComponentProps<typeof Tabs.Panel>;
+type RootProps = React.ComponentProps<typeof Tabs.Root>;
+type TabProps = React.ComponentProps<typeof Tabs.Tab>;
+type PanelProps = React.ComponentProps<typeof Tabs.Panel>;
 
 const variantNotes = {
   underline:

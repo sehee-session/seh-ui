@@ -1,15 +1,15 @@
 import { Field, Input, Textarea, vars } from '@seh-ui/react';
-import { type ComponentProps, type CSSProperties, useState } from 'react';
+import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type RootProps = ComponentProps<typeof Field.Root>;
-type LabelProps = ComponentProps<typeof Field.Label>;
-type ControlProps = ComponentProps<typeof Field.Control>;
-type DescriptionProps = ComponentProps<typeof Field.Description>;
-type ErrorProps = ComponentProps<typeof Field.Error>;
+type RootProps = React.ComponentProps<typeof Field.Root>;
+type LabelProps = React.ComponentProps<typeof Field.Label>;
+type ControlProps = React.ComponentProps<typeof Field.Control>;
+type DescriptionProps = React.ComponentProps<typeof Field.Description>;
+type ErrorProps = React.ComponentProps<typeof Field.Error>;
 
-const column: CSSProperties = {
+const column: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   gap: vars.spacing.lg,
@@ -17,7 +17,7 @@ const column: CSSProperties = {
 };
 
 const FieldExample = () => {
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = React.useState('');
   const invalid = email !== '' && !email.includes('@');
 
   return (

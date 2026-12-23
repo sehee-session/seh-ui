@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Card } from './card';
 import * as styles from './card.css';
@@ -7,7 +7,7 @@ import { typographyVariants } from '../typography/typography.css';
 
 describe('Card', () => {
   it('Root는 기본이 vertical이고 className과 div 속성, ref를 받는다', () => {
-    const ref = createRef<HTMLDivElement>();
+    const ref = React.createRef<HTMLDivElement>();
     render(
       <Card.Root ref={ref} data-testid="card" className="extra" id="intro">
         내용

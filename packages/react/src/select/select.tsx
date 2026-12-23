@@ -1,18 +1,4 @@
-import {
-  type ComponentProps,
-  createContext,
-  Fragment,
-  type KeyboardEvent,
-  type ReactNode,
-  type RefObject,
-  use,
-  useEffect,
-  useId,
-  useImperativeHandle,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react';
+import * as React from 'react';
 import {
   fieldVariants,
   type FieldSize,
@@ -37,7 +23,7 @@ export type SelectSize = FieldSize;
 
 export type SelectOption = {
   value: string | null;
-  label: ReactNode;
+  label: React.ReactNode;
 };
 
 type SelectContextValue = {
@@ -53,19 +39,19 @@ type SelectContextValue = {
   setActiveId: (id: string | undefined) => void;
   highlight: (pick: Pick) => void;
   move: (pick: Pick) => void;
-  initialPick: RefObject<Pick>;
-  triggerRef: RefObject<HTMLButtonElement | null>;
-  popupRef: RefObject<HTMLDivElement | null>;
+  initialPick: React.RefObject<Pick>;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+  popupRef: React.RefObject<HTMLDivElement | null>;
   labelId: string;
   hasLabel: boolean;
   setHasLabel: (hasLabel: boolean) => void;
   listId: string;
 };
 
-const SelectContext = createContext<SelectContextValue | null>(null);
+const SelectContext = React.createContext<SelectContextValue | null>(null);
 
 const useSelect = () => {
-  const context = use(SelectContext);
+  const context = React.use(SelectContext);
   if (!context) throw new Error('Select.Root 안에서 사용해야 합니다.');
   return context;
 };
@@ -85,7 +71,7 @@ type ValueProps<T> =
 type RootProps = {
   items: SelectOption[];
   disabled?: boolean;
-  children: ReactNode;
+  children: React.ReactNode;
 } & (
   | ({ multiple?: false } & ValueProps<string | null>)
   | ({ multiple: true } & ValueProps<string[]>)
@@ -102,16 +88,16 @@ const Root = ({
   disabled = false,
   children,
 }: RootProps) => {
-  const id = useId();
-  const [uncontrolled, setUncontrolled] = useState<Value>(
+  const id = React.useId();
+  const [uncontrolled, setUncontrolled] = React.useState<Value>(
     defaultValue ?? (multiple ? [] : null),
   );
-  const [requestedOpen, setOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>();
-  const [hasLabel, setHasLabel] = useState(false);
-  const initialPick = useRef<Pick>(pickSelected);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const popupRef = useRef<HTMLDivElement>(null);
+  const [requestedOpen, setOpen] = React.useState(false);
+  const [activeId, setActiveId] = React.useState<string>();
+  const [hasLabel, setHasLabel] = React.useState(false);
+  const initialPick = React.useRef<Pick>(pickSelected);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const popupRef = React.useRef<HTMLDivElement>(null);
   const current = value === undefined ? uncontrolled : value;
   const selected = Array.isArray(current)
     ? current
@@ -201,10 +187,14 @@ const Root = ({
   );
 };
 
-const Label = ({ className, onClick, ...props }: ComponentProps<'span'>) => {
+const Label = ({
+  className,
+  onClick,
+  ...props
+}: React.ComponentProps<'span'>) => {
   const { labelId, setHasLabel, triggerRef } = useSelect();
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     setHasLabel(true);
     return () => setHasLabel(false);
   }, [setHasLabel]);
@@ -242,9 +232,9 @@ const searchTimeout = 500;
 
 const useTriggerKeys = () => {
   const { multiple, open, close, move, popupRef, activeId } = useSelect();
-  const search = useRef({ query: '', time: 0 });
+  const search = React.useRef({ query: '', time: 0 });
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (!open) search.current.time = 0;
   }, [open]);
 
@@ -254,7 +244,7 @@ const useTriggerKeys = () => {
     else close();
   };
 
-  return (event: KeyboardEvent<HTMLButtonElement>) => {
+  return (event: React.KeyboardEvent<HTMLButtonElement>) => {
     const { key } = event;
 
     if (key === 'Tab') return close();
@@ -301,11 +291,11 @@ const useTriggerKeys = () => {
   };
 };
 
-type TriggerProps = Omit<ComponentProps<'button'>, 'value'> & {
+type TriggerProps = Omit<React.ComponentProps<'button'>, 'value'> & {
   variant?: SelectVariant;
   size?: SelectSize;
-  placeholder?: ReactNode;
-  icon?: ReactNode;
+  placeholder?: React.ReactNode;
+  icon?: React.ReactNode;
 };
 
 const Trigger = ({
@@ -339,13 +329,13 @@ const Trigger = ({
         ? null
         : labelOf(null)
       : selected.map((value, index) => (
-          <Fragment key={value}>
+          <React.Fragment key={value}>
             {index > 0 && ', '}
             {labelOf(value)}
-          </Fragment>
+          </React.Fragment>
         ));
 
-  useImperativeHandle(ref, () => triggerRef.current!, [triggerRef]);
+  React.useImperativeHandle(ref, () => triggerRef.current!, [triggerRef]);
 
   return (
     <button
@@ -413,7 +403,7 @@ const PopupList = ({
   className,
   onMouseDown,
   ...props
-}: ComponentProps<'div'>) => {
+}: React.ComponentProps<'div'>) => {
   const {
     multiple,
     close,
@@ -425,11 +415,11 @@ const PopupList = ({
     hasLabel,
     listId,
   } = useSelect();
-  const closeRef = useRef(close);
+  const closeRef = React.useRef(close);
 
-  useImperativeHandle(ref, () => popupRef.current!, [popupRef]);
+  React.useImperativeHandle(ref, () => popupRef.current!, [popupRef]);
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     closeRef.current = close;
 
     const popup = popupRef.current!;
@@ -440,11 +430,11 @@ const PopupList = ({
     if (triggerRef.current) place(triggerRef.current, popup);
   });
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     highlight(initialPick.current);
   }, []);
 
-  useEffect(() => {
+  React.useEffect(() => {
     const popup = popupRef.current!;
 
     const reposition = (event: Event) => {
@@ -494,16 +484,16 @@ const PopupList = ({
   );
 };
 
-const Popup = (props: ComponentProps<'div'>) => {
+const Popup = (props: React.ComponentProps<'div'>) => {
   const { open } = useSelect();
 
   return open ? <PopupList {...props} /> : null;
 };
 
-type ItemProps = Omit<ComponentProps<'div'>, 'value'> & {
+type ItemProps = Omit<React.ComponentProps<'div'>, 'value'> & {
   value: string | null;
   disabled?: boolean;
-  icon?: ReactNode;
+  icon?: React.ReactNode;
 };
 
 const Item = ({
@@ -518,7 +508,7 @@ const Item = ({
 }: ItemProps) => {
   const context = useSelect();
   const { multiple, select, close, activeId, setActiveId } = context;
-  const id = useId();
+  const id = React.useId();
   const isSelected = context.isSelected(value);
 
   return (

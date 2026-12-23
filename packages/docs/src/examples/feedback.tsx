@@ -1,16 +1,16 @@
 import { Button, buttonClassName, Feedback, Icon, vars } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type FeedbackProps = ComponentProps<typeof Feedback>;
+type FeedbackProps = React.ComponentProps<typeof Feedback>;
 
-const label: CSSProperties = {
+const label: React.CSSProperties = {
   margin: `${vars.spacing.md} 0 0`,
   fontWeight: 600,
 };
 
-const large: CSSProperties = {
+const large: React.CSSProperties = {
   width: vars.size['3xl'],
   height: vars.size['3xl'],
 };

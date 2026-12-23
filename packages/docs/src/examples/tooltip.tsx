@@ -1,11 +1,11 @@
 import { Button, Icon, Tooltip, vars } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type TooltipProps = ComponentProps<typeof Tooltip>;
+type TooltipProps = React.ComponentProps<typeof Tooltip>;
 
-const row: CSSProperties = {
+const row: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   gap: vars.spacing.lg,

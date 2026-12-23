@@ -1,13 +1,4 @@
-import {
-  cloneElement,
-  type MouseEvent,
-  type ReactElement,
-  type RefObject,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react';
+import * as React from 'react';
 import { Button, type ButtonVariant } from '../button/button';
 import * as styles from './confirm.css';
 
@@ -17,13 +8,13 @@ export type ConfirmVariant = Extract<
 >;
 
 type TriggerProps = {
-  onClick?: (event: MouseEvent<HTMLElement>) => void;
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void;
   'aria-haspopup'?: 'dialog';
 };
 
 type ConfirmProps = (
   | {
-      trigger: ReactElement<TriggerProps>;
+      trigger: React.ReactElement<TriggerProps>;
       open?: never;
       onOpenChange?: never;
     }
@@ -42,7 +33,7 @@ type ConfirmProps = (
 };
 
 type DialogProps = {
-  dialogRef: RefObject<HTMLDialogElement | null>;
+  dialogRef: React.RefObject<HTMLDialogElement | null>;
   title: string;
   description: string;
   confirmText: string;
@@ -64,10 +55,10 @@ const Dialog = ({
   onCancel,
   onConfirm,
 }: DialogProps) => {
-  const id = useId();
-  const cancelRef = useRef<HTMLButtonElement>(null);
+  const id = React.useId();
+  const cancelRef = React.useRef<HTMLButtonElement>(null);
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     const dialog = dialogRef.current!;
     dialog.showModal();
     cancelRef.current!.focus();
@@ -138,9 +129,9 @@ export const Confirm = ({
   confirmVariant = 'primary',
   onConfirm,
 }: ConfirmProps) => {
-  const [innerOpen, setInnerOpen] = useState(false);
-  const [isPending, setIsPending] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [innerOpen, setInnerOpen] = React.useState(false);
+  const [isPending, setIsPending] = React.useState(false);
+  const dialogRef = React.useRef<HTMLDialogElement>(null);
   const setOpen = onOpenChange ?? setInnerOpen;
 
   const cancel = () => {
@@ -165,9 +156,9 @@ export const Confirm = ({
   return (
     <>
       {trigger &&
-        cloneElement(trigger, {
+        React.cloneElement(trigger, {
           'aria-haspopup': 'dialog',
-          onClick: (event: MouseEvent<HTMLElement>) => {
+          onClick: (event: React.MouseEvent<HTMLElement>) => {
             trigger.props.onClick?.(event);
             if (event.defaultPrevented) return;
             event.currentTarget.focus();

@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { HStack, VStack } from '../index';
 import * as dividerStyles from '../divider/divider.css';
@@ -113,7 +113,7 @@ describe('Stack', () => {
   });
 
   it('className, 나머지 속성, ref를 div에 전달한다', () => {
-    const ref = createRef<HTMLDivElement>();
+    const ref = React.createRef<HTMLDivElement>();
     render(<HStack ref={ref} className="extra" aria-label="도구" />);
 
     expect(ref.current?.tagName).toBe('DIV');

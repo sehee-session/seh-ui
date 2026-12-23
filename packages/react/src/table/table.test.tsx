@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Table } from '../index';
 import * as styles from './table.css';
@@ -76,7 +76,7 @@ describe('Table', () => {
   });
 
   it('ref로 table 요소를 받는다', () => {
-    const ref = createRef<HTMLTableElement>();
+    const ref = React.createRef<HTMLTableElement>();
     render(
       <Table.Root ref={ref}>
         <Table.Body>

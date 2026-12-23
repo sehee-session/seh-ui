@@ -1,16 +1,16 @@
-import type { ComponentProps, ReactNode } from 'react';
+import type * as React from 'react';
 import { typographyVariants } from '../typography/typography.css';
 import * as styles from './feedback.css';
 import { join } from '../utils/join';
 
-type FeedbackProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {
-  thumbnail?: ReactNode;
-  title: ReactNode;
-  description?: ReactNode;
-  action?: ReactNode;
+type FeedbackProps = Omit<React.ComponentProps<'div'>, 'title' | 'children'> & {
+  thumbnail?: React.ReactNode;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  action?: React.ReactNode;
 };
 
-const hasNode = (node: ReactNode) =>
+const hasNode = (node: React.ReactNode) =>
   node !== null &&
   node !== undefined &&
   typeof node !== 'boolean' &&

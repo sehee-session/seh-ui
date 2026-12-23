@@ -1,12 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef, type ReactNode, type SubmitEvent } from 'react';
+import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Button, buttonClassName } from './button';
 import * as styles from './button.css';
 
-const renderInForm = (button: ReactNode) => {
-  const onSubmit = vi.fn((event: SubmitEvent) => event.preventDefault());
+const renderInForm = (button: React.ReactNode) => {
+  const onSubmit = vi.fn((event: React.SubmitEvent) => event.preventDefault());
   render(<form onSubmit={onSubmit}>{button}</form>);
   return onSubmit;
 };
@@ -79,7 +79,7 @@ describe('Button', () => {
   });
 
   it('ref로 button 요소를 받는다', () => {
-    const ref = createRef<HTMLButtonElement>();
+    const ref = React.createRef<HTMLButtonElement>();
     render(<Button ref={ref}>저장</Button>);
 
     expect(ref.current).toBe(screen.getByRole('button', { name: '저장' }));

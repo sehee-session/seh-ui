@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import type * as React from 'react';
 import type { ToastType } from './toast-store';
 
 export type ToastIcons = Partial<
-  Record<Exclude<ToastType, 'default'> | 'close', ReactNode>
+  Record<Exclude<ToastType, 'default'> | 'close', React.ReactNode>
 >;
 
-const Svg = ({ children }: { children: ReactNode }) => (
+const Svg = ({ children }: { children: React.ReactNode }) => (
   <svg
     viewBox="0 0 16 16"
     fill="none"

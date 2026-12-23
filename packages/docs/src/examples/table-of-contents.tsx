@@ -1,23 +1,18 @@
 import { TableOfContents, vars } from '@seh-ui/react';
-import {
-  type ComponentProps,
-  type CSSProperties,
-  type MouseEvent,
-  useRef,
-} from 'react';
+import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type TocProps = ComponentProps<typeof TableOfContents>;
+type TocProps = React.ComponentProps<typeof TableOfContents>;
 
-const layout: CSSProperties = {
+const layout: React.CSSProperties = {
   display: 'grid',
   gridTemplateColumns: '1fr 12rem',
   gap: vars.spacing.xl,
   height: '16rem',
 };
 
-const scroller: CSSProperties = { overflowY: 'auto' };
+const scroller: React.CSSProperties = { overflowY: 'auto' };
 
 const sections = [
   { id: 'toc-install', label: 'Installation', depth: 1 },
@@ -29,9 +24,9 @@ const sections = [
 ] as const;
 
 const TableOfContentsExample = () => {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollRef = React.useRef<HTMLDivElement>(null);
 
-  const scrollToSection = (event: MouseEvent<HTMLElement>) => {
+  const scrollToSection = (event: React.MouseEvent<HTMLElement>) => {
     const link = (event.target as HTMLElement).closest('a');
     const scroller = scrollRef.current;
     const target = link && document.getElementById(link.hash.slice(1));

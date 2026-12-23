@@ -1,21 +1,21 @@
-import { useId, type ComponentProps } from 'react';
+import * as React from 'react';
 import * as styles from './footer.css';
 import { join } from '../utils/join';
 
-const Root = ({ className, ...props }: ComponentProps<'footer'>) => (
+const Root = ({ className, ...props }: React.ComponentProps<'footer'>) => (
   <footer {...props} className={join(styles.root, className)} />
 );
 
-const Brand = ({ className, ...props }: ComponentProps<'div'>) => (
+const Brand = ({ className, ...props }: React.ComponentProps<'div'>) => (
   <div {...props} className={join(styles.brand, className)} />
 );
 
-type LinksProps = Omit<ComponentProps<'nav'>, 'title'> & {
+type LinksProps = Omit<React.ComponentProps<'nav'>, 'title'> & {
   title?: string;
 };
 
 const Links = ({ title, className, children, ...props }: LinksProps) => {
-  const titleId = useId();
+  const titleId = React.useId();
 
   return (
     <nav
@@ -33,11 +33,11 @@ const Links = ({ title, className, children, ...props }: LinksProps) => {
   );
 };
 
-const Link = ({ className, ...props }: ComponentProps<'a'>) => (
+const Link = ({ className, ...props }: React.ComponentProps<'a'>) => (
   <a {...props} className={join(styles.link, className)} />
 );
 
-const Bottom = ({ className, ...props }: ComponentProps<'div'>) => (
+const Bottom = ({ className, ...props }: React.ComponentProps<'div'>) => (
   <div {...props} className={join(styles.bottom, className)} />
 );
 

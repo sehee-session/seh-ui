@@ -5,11 +5,11 @@ import {
   type ToastOptions,
   vars,
 } from '@seh-ui/react';
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type ProviderProps = ComponentProps<typeof ToastProvider>;
+type ProviderProps = React.ComponentProps<typeof ToastProvider>;
 
 const types = ['info', 'success', 'error', 'warning'] as const;
 

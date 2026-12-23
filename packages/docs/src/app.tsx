@@ -1,11 +1,5 @@
 import { Appbar } from '@seh-ui/react';
-import {
-  type ComponentType,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from 'react';
+import * as React from 'react';
 
 import { Home } from './home';
 import { useHashRoute } from './route';
@@ -14,7 +8,7 @@ import type { PageMeta } from './page-meta';
 import { Sidebar } from './sidebar';
 
 const modules = import.meta.glob<{
-  default: ComponentType;
+  default: React.ComponentType;
   meta?: PageMeta;
 }>('./examples/*.tsx', { eager: true });
 
@@ -44,15 +38,15 @@ const subscribeMobile = (onChange: () => void) => {
 const getMobile = () => window.matchMedia?.(mobileQuery).matches ?? false;
 
 export const App = () => {
-  const mobile = useSyncExternalStore(subscribeMobile, getMobile);
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const mobile = React.useSyncExternalStore(subscribeMobile, getMobile);
+  const [theme, setTheme] = React.useState<'light' | 'dark'>('light');
   const current = useHashRoute(names);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const mounted = useRef(false);
-  const header = useRef<HTMLElement>(null);
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const menuButton = React.useRef<HTMLButtonElement>(null);
+  const mounted = React.useRef(false);
+  const header = React.useRef<HTMLElement>(null);
 
-  useEffect(() => {
+  React.useEffect(() => {
     const node = header.current!;
     const observer = new MutationObserver(() => {
       const hidden = Math.abs(
@@ -67,7 +61,7 @@ export const App = () => {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
+  React.useEffect(() => {
     document.title = current ? `${current} - seh-ui` : 'seh-ui';
     if (!mounted.current) {
       mounted.current = true;
@@ -79,15 +73,15 @@ export const App = () => {
     heading?.focus();
   }, [current]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     setMenuOpen(false);
   }, [current]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;

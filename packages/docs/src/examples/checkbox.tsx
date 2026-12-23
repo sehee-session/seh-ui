@@ -1,13 +1,13 @@
 import { Checkbox, vars } from '@seh-ui/react';
-import { useState, type ComponentProps, type CSSProperties } from 'react';
+import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type CheckboxProps = ComponentProps<typeof Checkbox>;
+type CheckboxProps = React.ComponentProps<typeof Checkbox>;
 
 const fruits = ['사과', '바나나', '포도'];
 
-const column: CSSProperties = {
+const column: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'flex-start',
@@ -15,12 +15,12 @@ const column: CSSProperties = {
   marginBottom: vars.spacing.xl,
 };
 
-const nested: CSSProperties = {
+const nested: React.CSSProperties = {
   marginLeft: vars.spacing.lg,
 };
 
 const CheckboxExample = () => {
-  const [picked, setPicked] = useState(['사과']);
+  const [picked, setPicked] = React.useState(['사과']);
   const all = picked.length === fruits.length;
 
   return (
