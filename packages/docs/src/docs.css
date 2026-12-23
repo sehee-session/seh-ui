@@ -15,17 +15,12 @@ body {
   min-height: 100vh;
 }
 
-.docs-header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
+.docs-layout > .docs-header {
   grid-column: 1 / -1;
-  align-items: center;
   justify-content: space-between;
+  min-height: 3.5rem;
   padding: 0 var(--seh-ui-spacing-xl);
   border-bottom: 1px solid var(--seh-ui-color-border);
-  background: var(--seh-ui-color-bg);
 }
 
 .docs-logo {
@@ -48,10 +43,10 @@ body {
 
 .docs-sidebar {
   position: sticky;
-  top: 3.5rem;
+  top: calc(3.5rem - var(--docs-header-hidden, 0px));
   align-self: start;
   box-sizing: border-box;
-  height: calc(100vh - 3.5rem);
+  height: calc(100vh - 3.5rem + var(--docs-header-hidden, 0px));
   overflow-y: auto;
   padding: var(--seh-ui-spacing-xl) var(--seh-ui-spacing-lg);
   border-right: 1px solid var(--seh-ui-color-border);
@@ -128,9 +123,14 @@ body {
 
 .docs-toc {
   position: sticky;
-  top: calc(3.5rem + var(--seh-ui-spacing-2xl));
+  top: calc(
+    3.5rem + var(--seh-ui-spacing-2xl) - var(--docs-header-hidden, 0px)
+  );
   align-self: start;
-  max-height: calc(100vh - 3.5rem - var(--seh-ui-spacing-2xl) * 2);
+  max-height: calc(
+    100vh - 3.5rem - var(--seh-ui-spacing-2xl) * 2 +
+      var(--docs-header-hidden, 0px)
+  );
   overflow-y: auto;
 }
 
