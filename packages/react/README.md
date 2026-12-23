@@ -110,7 +110,7 @@ export const Box = () => (
 
 ## 컴포넌트
 
-Accordion, Appbar, Avatar, Badge, Breadcrumb, Button, Card, Checkbox, ColorModeToggle, Confirm, Dialog, Divider, Feedback, Field, Footer, Icon, Input, Progress, Radio, Select, Spinner, Switch, Table, TableOfContents, Tabs, Textarea, Toast, Tooltip, Typography, VisuallyHidden
+Accordion, Appbar, Avatar, Badge, Breadcrumb, Button, Card, Checkbox, ColorModeToggle, Confirm, Dialog, Divider, Feedback, Field, Footer, HStack, Icon, Input, Progress, Radio, Select, Spinner, Switch, Table, TableOfContents, Tabs, Textarea, Toast, Tooltip, Typography, VisuallyHidden, VStack
 
 ## 라이선스
 
