@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 import type { FieldSize, FieldVariant } from '../styles/field.css';
 import { textareaSizes, textareaVariants } from './textarea.css';
 import { join } from '../utils/join';
@@ -6,7 +6,7 @@ import { join } from '../utils/join';
 export type TextareaVariant = FieldVariant;
 export type TextareaSize = FieldSize;
 
-type TextareaProps = ComponentProps<'textarea'> & {
+type TextareaProps = React.ComponentProps<'textarea'> & {
   variant?: TextareaVariant;
   size?: TextareaSize;
 };

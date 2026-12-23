@@ -1,8 +1,8 @@
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 import * as styles from './breadcrumb.css';
 import { join } from '../utils/join';
 
-type RootProps = ComponentProps<'nav'> & {
+type RootProps = React.ComponentProps<'nav'> & {
   listClassName?: string;
 };
 
@@ -18,15 +18,15 @@ const Root = ({
   </nav>
 );
 
-const Item = ({ className, ...props }: ComponentProps<'li'>) => (
+const Item = ({ className, ...props }: React.ComponentProps<'li'>) => (
   <li {...props} className={join(styles.item, className)} />
 );
 
-const Link = ({ className, ...props }: ComponentProps<'a'>) => (
+const Link = ({ className, ...props }: React.ComponentProps<'a'>) => (
   <a {...props} className={join(styles.link, className)} />
 );
 
-const Page = ({ className, ...props }: ComponentProps<'span'>) => (
+const Page = ({ className, ...props }: React.ComponentProps<'span'>) => (
   <span
     {...props}
     aria-current="page"

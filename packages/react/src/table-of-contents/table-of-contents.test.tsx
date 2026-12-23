@@ -1,6 +1,6 @@
 import { act, cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TableOfContents } from '../index';
 import { pickActiveIndex } from './active-heading';
@@ -216,7 +216,7 @@ describe('TableOfContents', () => {
   });
 
   it('ref와 className을 nav에 붙인다', () => {
-    const ref = createRef<HTMLElement>();
+    const ref = React.createRef<HTMLElement>();
     render(<TableOfContents ref={ref} items={items} className="extra" />);
 
     expect(ref.current).toBe(screen.getByRole('navigation'));

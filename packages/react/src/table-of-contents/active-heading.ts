@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useState } from 'react';
+import * as React from 'react';
 
 export const pickActiveIndex = (tops: number[], offset: number) => {
   let active = 0;
@@ -11,13 +11,13 @@ export const pickActiveIndex = (tops: number[], offset: number) => {
 export const useActiveHeading = (
   ids: string[],
   offset: number,
-  scrollRef?: RefObject<HTMLElement | null>,
+  scrollRef?: React.RefObject<HTMLElement | null>,
 ) => {
-  const [activeId, setActiveId] = useState<string | undefined>(ids[0]);
-  const [visibleIds, setVisibleIds] = useState<string[]>([]);
+  const [activeId, setActiveId] = React.useState<string | undefined>(ids[0]);
+  const [visibleIds, setVisibleIds] = React.useState<string[]>([]);
   const key = ids.join('\n');
 
-  useEffect(() => {
+  React.useEffect(() => {
     const headings = ids
       .map((id) => document.getElementById(id))
       .filter((element) => element !== null);

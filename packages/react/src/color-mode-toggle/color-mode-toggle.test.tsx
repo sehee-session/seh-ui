@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef, useState } from 'react';
+import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ColorModeToggle, type ColorMode } from './color-mode-toggle';
 import * as styles from './color-mode-toggle.css';
@@ -63,7 +63,7 @@ describe('ColorModeToggle', () => {
 
   it('바깥에서 받은 mode가 바뀌면 트리거 아이콘이 따라간다', async () => {
     const Controlled = () => {
-      const [mode, setMode] = useState<ColorMode>('light');
+      const [mode, setMode] = React.useState<ColorMode>('light');
       return <ColorModeToggle mode={mode} onModeChange={setMode} />;
     };
     render(<Controlled />);
@@ -152,7 +152,7 @@ describe('ColorModeToggle', () => {
   });
 
   it('size와 트리거 props를 전달한다', () => {
-    const ref = createRef<HTMLButtonElement>();
+    const ref = React.createRef<HTMLButtonElement>();
     render(
       <ColorModeToggle
         ref={ref}

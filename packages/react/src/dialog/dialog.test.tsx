@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { type ComponentProps, createRef } from 'react';
+import * as React from 'react';
 import {
   afterEach,
   beforeEach,
@@ -196,9 +196,9 @@ describe('Dialog', () => {
   });
 
   it('Content는 네이티브 open prop을 받지 않는다', () => {
-    expectTypeOf<ComponentProps<typeof Dialog.Content>>().not.toHaveProperty(
-      'open',
-    );
+    expectTypeOf<
+      React.ComponentProps<typeof Dialog.Content>
+    >().not.toHaveProperty('open');
   });
 
   it('close 이벤트로 이미 닫혔으면 닫기를 요청한다', () => {
@@ -229,7 +229,7 @@ describe('Dialog', () => {
   });
 
   it('ref로 dialog 요소를 받는다', () => {
-    const ref = createRef<HTMLDialogElement>();
+    const ref = React.createRef<HTMLDialogElement>();
     render(
       <Dialog.Root open onOpenChange={() => {}}>
         <Dialog.Content ref={ref}>내용</Dialog.Content>

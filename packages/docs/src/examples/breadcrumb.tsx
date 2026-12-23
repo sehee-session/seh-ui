@@ -1,9 +1,9 @@
 import { Breadcrumb } from '@seh-ui/react';
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type RootProps = ComponentProps<typeof Breadcrumb.Root>;
+type RootProps = React.ComponentProps<typeof Breadcrumb.Root>;
 
 const BreadcrumbExample = () => (
   <Breadcrumb.Root>

@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { type ComponentProps, createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Button, Icon, type IconName } from '../index';
 import * as styles from './icon.css';
@@ -50,7 +50,7 @@ const names = Object.keys(allNames) as IconName[];
 const renderIcon = (ui: Parameters<typeof render>[0]) =>
   render(ui).container.querySelector('svg')!;
 
-const Custom = (props: ComponentProps<'svg'>) => (
+const Custom = (props: React.ComponentProps<'svg'>) => (
   <svg data-custom {...props}>
     <path d="M0 0h1" />
   </svg>
@@ -122,7 +122,7 @@ describe('Icon', () => {
   });
 
   it('ref로 svg 요소를 받는다', () => {
-    const ref = createRef<SVGSVGElement>();
+    const ref = React.createRef<SVGSVGElement>();
     const svg = renderIcon(<Icon icon="close" ref={ref} />);
 
     expect(ref.current).toBe(svg);

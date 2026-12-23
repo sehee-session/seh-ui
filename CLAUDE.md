@@ -37,6 +37,21 @@ import { formatDate } from './date';
 import { parseDate } from './date';
 ```
 
+### React는 `React.`으로 쓴다
+
+`react`에서는 이름을 골라 가져오지 않고 `React` 네임스페이스로 가져온다. 타입만 쓰는 파일은 `import type`을 쓴다. ESLint가 다른 방식을 막는다.
+
+```ts
+// O
+import * as React from 'react';
+import type * as React from 'react';
+
+const [open, setOpen] = React.useState(false);
+
+// X
+import { useState } from 'react';
+```
+
 ### 파일명은 kebab-case를 쓴다
 
 `button.tsx`, `button.css.ts`

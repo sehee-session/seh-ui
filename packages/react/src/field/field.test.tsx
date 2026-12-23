@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Field, Input, Textarea } from '../index';
 
@@ -143,7 +143,7 @@ describe('Field', () => {
   });
 
   it('Root가 ref와 className을 받는다', () => {
-    const ref = createRef<HTMLDivElement>();
+    const ref = React.createRef<HTMLDivElement>();
     render(<Field.Root ref={ref} className="extra" data-testid="root" />);
 
     expect(ref.current).toBe(screen.getByTestId('root'));

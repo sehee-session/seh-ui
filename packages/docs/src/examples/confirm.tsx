@@ -6,19 +6,19 @@ import {
   ConfirmProvider,
   vars,
 } from '@seh-ui/react';
-import { type ComponentProps, useState } from 'react';
+import * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type ConfirmProps = ComponentProps<typeof Confirm>;
+type ConfirmProps = React.ComponentProps<typeof Confirm>;
 
 const variants = ['primary', 'secondary', 'danger'] as const;
 
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, 1000));
 
 const ConfirmExample = () => {
-  const [open, setOpen] = useState(false);
-  const [result, setResult] = useState('아직 확인한 것이 없어요.');
+  const [open, setOpen] = React.useState(false);
+  const [result, setResult] = React.useState('아직 확인한 것이 없어요.');
 
   const publish = async () => {
     const confirmed = await confirm.open({

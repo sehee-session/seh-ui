@@ -1,13 +1,4 @@
-import {
-  type ComponentProps,
-  createContext,
-  type KeyboardEvent,
-  use,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react';
+import * as React from 'react';
 import * as styles from './tabs.css';
 import { join } from '../utils/join';
 
@@ -21,15 +12,15 @@ type TabsContextValue = {
   panelId: (value: string) => string;
 };
 
-const TabsContext = createContext<TabsContextValue | null>(null);
+const TabsContext = React.createContext<TabsContextValue | null>(null);
 
 const useTabs = () => {
-  const context = use(TabsContext);
+  const context = React.use(TabsContext);
   if (!context) throw new Error('Tabs.Root 안에서 사용해야 합니다.');
   return context;
 };
 
-type RootProps = Omit<ComponentProps<'div'>, 'defaultValue'> & {
+type RootProps = Omit<React.ComponentProps<'div'>, 'defaultValue'> & {
   variant?: TabsVariant;
 } & (
     | {
@@ -51,8 +42,8 @@ const Root = ({
   onValueChange,
   ...props
 }: RootProps) => {
-  const id = useId();
-  const [uncontrolled, setUncontrolled] = useState(defaultValue ?? '');
+  const id = React.useId();
+  const [uncontrolled, setUncontrolled] = React.useState(defaultValue ?? '');
   const selected = value ?? uncontrolled;
 
   const select = (next: string) => {
@@ -78,7 +69,7 @@ const moves: Record<string, (index: number, length: number) => number> = {
   End: (_, length) => length - 1,
 };
 
-const moveFocus = (event: KeyboardEvent<HTMLDivElement>) => {
+const moveFocus = (event: React.KeyboardEvent<HTMLDivElement>) => {
   const move = moves[event.key];
   if (!move || event.altKey || event.ctrlKey || event.metaKey) return;
 
@@ -125,9 +116,9 @@ const syncTabStop = (list: HTMLElement) => {
 
 const Indicator = () => {
   const { variant } = useTabs();
-  const ref = useRef<HTMLSpanElement>(null);
+  const ref = React.useRef<HTMLSpanElement>(null);
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     const indicator = ref.current!;
     const list = indicator.parentElement!;
     const place = () => placeIndicator(list, indicator);
@@ -157,7 +148,7 @@ const List = ({
   onKeyDown,
   children,
   ...props
-}: ComponentProps<'div'>) => {
+}: React.ComponentProps<'div'>) => {
   const { variant } = useTabs();
 
   return (
@@ -176,7 +167,7 @@ const List = ({
   );
 };
 
-type TabProps = Omit<ComponentProps<'button'>, 'value'> & {
+type TabProps = Omit<React.ComponentProps<'button'>, 'value'> & {
   value: string;
 };
 
@@ -208,7 +199,7 @@ const Tab = ({
   );
 };
 
-type PanelProps = ComponentProps<'div'> & {
+type PanelProps = React.ComponentProps<'div'> & {
   value: string;
 };
 

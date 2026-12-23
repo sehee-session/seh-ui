@@ -1,10 +1,10 @@
-import { type ComponentProps, useState } from 'react';
+import * as React from 'react';
 import { avatarSizes, image } from './avatar.css';
 import { join } from '../utils/join';
 
 export type AvatarSize = keyof typeof avatarSizes;
 
-type AvatarProps = Omit<ComponentProps<'span'>, 'children'> & {
+type AvatarProps = Omit<React.ComponentProps<'span'>, 'children'> & {
   name: string;
   src?: string | null;
   size?: AvatarSize;
@@ -30,7 +30,7 @@ export const Avatar = ({
   className,
   ...props
 }: AvatarProps) => {
-  const [failedSrc, setFailedSrc] = useState<string>();
+  const [failedSrc, setFailedSrc] = React.useState<string>();
 
   return (
     <span

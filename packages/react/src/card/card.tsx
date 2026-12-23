@@ -1,11 +1,11 @@
-import { type ComponentProps, type SyntheticEvent } from 'react';
+import type * as React from 'react';
 import { Typography } from '../typography/typography';
 import * as styles from './card.css';
 import { join } from '../utils/join';
 
 export type CardDirection = keyof typeof styles.rootDirections;
 
-type RootProps = ComponentProps<'div'> & {
+type RootProps = React.ComponentProps<'div'> & {
   direction?: CardDirection;
 };
 
@@ -16,7 +16,7 @@ const Root = ({ direction = 'vertical', className, ...props }: RootProps) => (
   />
 );
 
-type ThumbnailProps = Omit<ComponentProps<'img'>, 'src'> & {
+type ThumbnailProps = Omit<React.ComponentProps<'img'>, 'src'> & {
   src?: string | null;
   fallbackSrc?: string;
 };
@@ -29,7 +29,9 @@ const Thumbnail = ({
   onError,
   ...props
 }: ThumbnailProps) => {
-  const handleError = (event: SyntheticEvent<HTMLImageElement, Event>) => {
+  const handleError = (
+    event: React.SyntheticEvent<HTMLImageElement, Event>,
+  ) => {
     onError?.(event);
     if (!fallbackSrc) return;
     event.currentTarget.src = fallbackSrc;
@@ -46,11 +48,11 @@ const Thumbnail = ({
   );
 };
 
-const Content = ({ className, ...props }: ComponentProps<'div'>) => (
+const Content = ({ className, ...props }: React.ComponentProps<'div'>) => (
   <div {...props} className={join(styles.content, className)} />
 );
 
-type TypographyProps = ComponentProps<typeof Typography>;
+type TypographyProps = React.ComponentProps<typeof Typography>;
 
 const Title = ({
   as = 'h2',
@@ -76,11 +78,11 @@ const Description = ({
   />
 );
 
-const Footer = ({ className, ...props }: ComponentProps<'div'>) => (
+const Footer = ({ className, ...props }: React.ComponentProps<'div'>) => (
   <div {...props} className={join(styles.footer, className)} />
 );
 
-const Actions = ({ className, ...props }: ComponentProps<'div'>) => (
+const Actions = ({ className, ...props }: React.ComponentProps<'div'>) => (
   <div {...props} className={join(styles.footer, styles.actions, className)} />
 );
 

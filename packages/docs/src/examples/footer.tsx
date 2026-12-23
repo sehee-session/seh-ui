@@ -1,9 +1,9 @@
 import { Footer, Typography } from '@seh-ui/react';
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type LinksProps = ComponentProps<typeof Footer.Links>;
+type LinksProps = React.ComponentProps<typeof Footer.Links>;
 
 const FooterExample = () => (
   <Footer.Root>

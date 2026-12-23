@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type * as React from 'react';
 import {
   addToast,
   DEFAULT_DURATION,
@@ -12,7 +12,7 @@ import {
 
 export type ToastOptions = {
   id?: string;
-  description?: ReactNode;
+  description?: React.ReactNode;
   duration?: number;
 };
 
@@ -22,7 +22,7 @@ const createId = () => `toast-${++sequence}`;
 
 const createToast = (
   type: ToastType,
-  message: ReactNode,
+  message: React.ReactNode,
   options: ToastOptions = {},
 ) => {
   const id = options.id ?? createId();
@@ -47,7 +47,7 @@ const createToast = (
 };
 
 const creator =
-  (type: ToastType) => (message: ReactNode, options?: ToastOptions) =>
+  (type: ToastType) => (message: React.ReactNode, options?: ToastOptions) =>
     createToast(type, message, options);
 
 export const toast = Object.assign(creator('default'), {

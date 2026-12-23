@@ -1,6 +1,6 @@
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 
-const Svg = (props: ComponentProps<'svg'>) => (
+const Svg = (props: React.ComponentProps<'svg'>) => (
   <svg
     viewBox="0 0 16 16"
     fill="none"

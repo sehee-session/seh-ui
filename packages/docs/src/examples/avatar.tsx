@@ -1,9 +1,9 @@
 import { Avatar, type AvatarSize, vars } from '@seh-ui/react';
-import type { ComponentProps, CSSProperties } from 'react';
+import type * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type AvatarProps = ComponentProps<typeof Avatar>;
+type AvatarProps = React.ComponentProps<typeof Avatar>;
 
 const sizeMap = { sm: true, md: true, lg: true } satisfies Record<
   AvatarSize,
@@ -12,7 +12,7 @@ const sizeMap = { sm: true, md: true, lg: true } satisfies Record<
 
 const sizes = Object.keys(sizeMap) as AvatarSize[];
 
-const row: CSSProperties = {
+const row: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',

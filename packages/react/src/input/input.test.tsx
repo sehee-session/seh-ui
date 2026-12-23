@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { fieldVariants } from '../styles/field.css';
 import { Input } from './input';
@@ -59,7 +59,7 @@ describe('Input', () => {
   });
 
   it('ref로 input 요소를 받는다', () => {
-    const ref = createRef<HTMLInputElement>();
+    const ref = React.createRef<HTMLInputElement>();
     render(<Input ref={ref} aria-label="제목" />);
 
     expect(ref.current).toBe(screen.getByRole('textbox', { name: '제목' }));

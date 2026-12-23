@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Radio } from '../index';
 import { radio, radioLabel } from './radio.css';
@@ -82,7 +82,7 @@ describe('Radio', () => {
   });
 
   it('ref로 input 요소를 받는다', () => {
-    const ref = createRef<HTMLInputElement>();
+    const ref = React.createRef<HTMLInputElement>();
     render(<Radio ref={ref} label="택배" />);
 
     expect(ref.current).toBe(screen.getByRole('radio', { name: '택배' }));

@@ -1,14 +1,4 @@
-import {
-  type ComponentProps,
-  cloneElement,
-  createContext,
-  isValidElement,
-  type ReactElement,
-  use,
-  useId,
-  useLayoutEffect,
-  useState,
-} from 'react';
+import * as React from 'react';
 import * as styles from './field.css';
 import { join } from '../utils/join';
 
@@ -24,15 +14,15 @@ type FieldContextValue = {
   setHasError: (value: boolean) => void;
 };
 
-const FieldContext = createContext<FieldContextValue | null>(null);
+const FieldContext = React.createContext<FieldContextValue | null>(null);
 
 const useField = () => {
-  const context = use(FieldContext);
+  const context = React.use(FieldContext);
   if (!context) throw new Error('Field.Root 안에서 사용해야 합니다.');
   return context;
 };
 
-type RootProps = ComponentProps<'div'> & {
+type RootProps = React.ComponentProps<'div'> & {
   invalid?: boolean;
   disabled?: boolean;
 };
@@ -43,9 +33,9 @@ const Root = ({
   className,
   ...props
 }: RootProps) => {
-  const id = useId();
-  const [hasDescription, setHasDescription] = useState(false);
-  const [hasError, setHasError] = useState(false);
+  const id = React.useId();
+  const [hasDescription, setHasDescription] = React.useState(false);
+  const [hasError, setHasError] = React.useState(false);
 
   return (
     <FieldContext
@@ -71,7 +61,7 @@ const Root = ({
   );
 };
 
-const Label = ({ className, ...props }: ComponentProps<'label'>) => {
+const Label = ({ className, ...props }: React.ComponentProps<'label'>) => {
   const { controlId } = useField();
 
   return (
@@ -84,7 +74,7 @@ const Label = ({ className, ...props }: ComponentProps<'label'>) => {
 };
 
 type ControlProps = {
-  children: ReactElement<{
+  children: React.ReactElement<{
     id?: string;
     disabled?: boolean;
     'aria-describedby'?: string;
@@ -103,7 +93,7 @@ const Control = ({ children }: ControlProps) => {
     hasError,
   } = useField();
 
-  if (!isValidElement(children)) {
+  if (!React.isValidElement(children)) {
     throw new Error('Field.Control에는 요소 하나를 넣어야 합니다.');
   }
 
@@ -113,7 +103,7 @@ const Control = ({ children }: ControlProps) => {
     invalid && hasError && errorId,
   );
 
-  return cloneElement(children, {
+  return React.cloneElement(children, {
     id: controlId,
     'aria-describedby': describedby || undefined,
     'aria-invalid': invalid || undefined,
@@ -121,10 +111,10 @@ const Control = ({ children }: ControlProps) => {
   });
 };
 
-const Description = ({ className, ...props }: ComponentProps<'p'>) => {
+const Description = ({ className, ...props }: React.ComponentProps<'p'>) => {
   const { descriptionId, setHasDescription } = useField();
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     setHasDescription(true);
     return () => setHasDescription(false);
   }, [setHasDescription]);
@@ -138,10 +128,10 @@ const Description = ({ className, ...props }: ComponentProps<'p'>) => {
   );
 };
 
-const ErrorMessage = ({ className, ...props }: ComponentProps<'p'>) => {
+const ErrorMessage = ({ className, ...props }: React.ComponentProps<'p'>) => {
   const { errorId, invalid, setHasError } = useField();
 
-  useLayoutEffect(() => {
+  React.useLayoutEffect(() => {
     setHasError(true);
     return () => setHasError(false);
   }, [setHasError]);

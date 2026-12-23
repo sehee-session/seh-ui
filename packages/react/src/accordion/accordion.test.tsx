@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Accordion } from '../index';
 
@@ -199,7 +199,7 @@ describe('Accordion', () => {
   });
 
   it('Root가 ref와 className을 받는다', () => {
-    const ref = createRef<HTMLDivElement>();
+    const ref = React.createRef<HTMLDivElement>();
     render(<Accordion.Root ref={ref} className="extra" data-testid="root" />);
 
     expect(ref.current).toBe(screen.getByTestId('root'));

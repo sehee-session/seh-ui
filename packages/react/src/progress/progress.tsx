@@ -1,10 +1,10 @@
-import type { ComponentProps } from 'react';
+import type * as React from 'react';
 import { bar, indeterminateBar, progressSizes } from './progress.css';
 import { join } from '../utils/join';
 
 export type ProgressSize = keyof typeof progressSizes;
 
-type ProgressProps = Omit<ComponentProps<'div'>, 'children' | 'role'> & {
+type ProgressProps = Omit<React.ComponentProps<'div'>, 'children' | 'role'> & {
   value?: number;
   max?: number;
   size?: ProgressSize;

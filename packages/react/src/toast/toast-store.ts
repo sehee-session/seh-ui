@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type * as React from 'react';
 
 export type ToastType =
   'default' | 'info' | 'success' | 'error' | 'warning' | 'loading';
@@ -6,8 +6,8 @@ export type ToastType =
 export type ToastItem = {
   id: string;
   type: ToastType;
-  message: ReactNode;
-  description?: ReactNode;
+  message: React.ReactNode;
+  description?: React.ReactNode;
   duration?: number;
   visible: boolean;
 };

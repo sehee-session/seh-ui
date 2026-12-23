@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Badge } from '../index';
 import * as styles from './badge.css';
@@ -38,7 +38,7 @@ describe('Badge', () => {
   });
 
   it('기본 속성과 ref를 그대로 넘긴다', () => {
-    const ref = createRef<HTMLSpanElement>();
+    const ref = React.createRef<HTMLSpanElement>();
     render(
       <Badge ref={ref} title="상태" aria-label="배포 상태">
         완료

@@ -1,21 +1,15 @@
-import {
-  type ComponentProps,
-  cloneElement,
-  type ReactElement,
-  type ReactNode,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react';
+import * as React from 'react';
 import * as styles from './tooltip.css';
 import { join } from '../utils/join';
 
 export type TooltipPlacement = keyof typeof styles.tooltipPlacements;
 
-type TooltipProps = Omit<ComponentProps<'span'>, 'content' | 'children'> & {
-  content: ReactNode;
-  children: ReactElement<{ 'aria-describedby'?: string }>;
+type TooltipProps = Omit<
+  React.ComponentProps<'span'>,
+  'content' | 'children'
+> & {
+  content: React.ReactNode;
+  children: React.ReactElement<{ 'aria-describedby'?: string }>;
   placement?: TooltipPlacement;
   delay?: number;
 };
@@ -33,11 +27,11 @@ export const Tooltip = ({
   onKeyDown,
   ...props
 }: TooltipProps) => {
-  const id = useId();
-  const [open, setOpen] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const hovered = useRef(false);
-  const focused = useRef(false);
+  const id = React.useId();
+  const [open, setOpen] = React.useState(false);
+  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+  const hovered = React.useRef(false);
+  const focused = React.useRef(false);
 
   const hide = () => {
     clearTimeout(timer.current);
@@ -50,7 +44,7 @@ export const Tooltip = ({
     else setOpen(true);
   };
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
     <span
@@ -81,7 +75,7 @@ export const Tooltip = ({
         if (event.key === 'Escape') hide();
       }}
     >
-      {cloneElement(children, {
+      {React.cloneElement(children, {
         'aria-describedby': join(children.props['aria-describedby'], id),
       })}
       <span

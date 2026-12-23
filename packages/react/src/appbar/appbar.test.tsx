@@ -1,12 +1,12 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Appbar } from './appbar';
 import * as styles from './appbar.css';
 
 describe('Appbar', () => {
   it('Root는 header이고 className과 속성, ref를 받는다', () => {
-    const ref = createRef<HTMLElement>();
+    const ref = React.createRef<HTMLElement>();
     render(
       <Appbar.Root ref={ref} className="extra" id="top">
         내용
@@ -27,7 +27,7 @@ describe('Appbar', () => {
   ] as const)(
     '%s는 클래스를 합치고 속성과 ref를 넘긴다',
     (_, Part, className, tagName) => {
-      const ref = createRef<HTMLDivElement>();
+      const ref = React.createRef<HTMLDivElement>();
       render(
         <Part ref={ref} className="extra" data-testid="part">
           내용

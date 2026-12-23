@@ -1,19 +1,19 @@
 import { type ColorMode, ColorModeToggle, vars } from '@seh-ui/react';
-import { type ComponentProps, useEffect, useState } from 'react';
+import * as React from 'react';
 
 import { defineProps, type PageMeta, unionType } from '../page-meta';
 
-type ToggleProps = ComponentProps<typeof ColorModeToggle>;
+type ToggleProps = React.ComponentProps<typeof ColorModeToggle>;
 
 const sizes = ['sm', 'md', 'lg'] as const satisfies readonly NonNullable<
   ToggleProps['size']
 >[];
 
 const ColorModeToggleExample = () => {
-  const [mode, setMode] = useState<ColorMode>('light');
-  const [isSystemDark, setIsSystemDark] = useState(false);
+  const [mode, setMode] = React.useState<ColorMode>('light');
+  const [isSystemDark, setIsSystemDark] = React.useState(false);
 
-  useEffect(() => {
+  React.useEffect(() => {
     const query = window.matchMedia('(prefers-color-scheme: dark)');
     const sync = () => setIsSystemDark(query.matches);
     sync();

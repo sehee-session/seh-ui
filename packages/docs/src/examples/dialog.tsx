@@ -1,14 +1,14 @@
 import { Button, Dialog } from '@seh-ui/react';
-import { type ComponentProps, useState } from 'react';
+import * as React from 'react';
 
 import { defineProps, type PageMeta } from '../page-meta';
 
-type RootProps = ComponentProps<typeof Dialog.Root>;
-type ContentProps = ComponentProps<typeof Dialog.Content>;
-type CloseProps = ComponentProps<typeof Dialog.Close>;
+type RootProps = React.ComponentProps<typeof Dialog.Root>;
+type ContentProps = React.ComponentProps<typeof Dialog.Content>;
+type CloseProps = React.ComponentProps<typeof Dialog.Close>;
 
 const DialogExample = () => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = React.useState(false);
 
   return (
     <>

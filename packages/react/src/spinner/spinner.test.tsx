@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { createRef } from 'react';
+import * as React from 'react';
 import { describe, expect, it } from 'vitest';
 import { Button, Spinner } from '../index';
 import * as styles from './spinner.css';
@@ -54,7 +54,7 @@ describe('Spinner', () => {
   });
 
   it('ref로 span 요소를 받는다', () => {
-    const ref = createRef<HTMLSpanElement>();
+    const ref = React.createRef<HTMLSpanElement>();
     render(<Spinner ref={ref} />);
 
     expect(ref.current).toBe(screen.getByRole('status'));
