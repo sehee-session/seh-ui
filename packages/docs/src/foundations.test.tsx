@@ -63,15 +63,12 @@ test('spacing과 size의 용도 구분을 적는다', () => {
   expect(screen.getByRole('table', { name: 'shadow' })).toBeInTheDocument();
 });
 
-test('typography 페이지가 열리고 설계 결정과 접근성이 채워져 있다', () => {
+test('typography 페이지가 열리고 접근성이 채워져 있다', () => {
   open('typography');
   expect(
     screen.getByRole('heading', { level: 1, name: 'typography' }),
   ).toBeInTheDocument();
-  expect(
-    screen.getAllByText(/as로 태그만 바꿀 수 있어서/).length,
-  ).toBeGreaterThan(0);
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
 });
 
 test.each(['tokens', 'typography'])(

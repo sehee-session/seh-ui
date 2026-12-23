@@ -4,6 +4,7 @@ import { beforeEach, expect, test } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/tabs';
+import { keyboardTable, openTab } from './page-test-utils';
 import tabsSource from '../../react/src/tabs/tabs.tsx?raw';
 
 const open = () => {
@@ -25,8 +26,7 @@ test('tabs 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'tabs' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
-  expect(screen.getAllByText(/자동 활성화 방식/)).not.toHaveLength(0);
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
 });
 
 test('props 표가 Root·List·Tab·Panel 순서로 있고 Root는 variant 값과 제어 props를 적는다', () => {
@@ -54,7 +54,7 @@ test('props 표가 Root·List·Tab·Panel 순서로 있고 Root는 variant 값�
 
 test('키보드 동작 표의 방향키·Home·End는 컴포넌트 핸들러가 처리하는 키와 같다', () => {
   open();
-  const table = screen.getByRole('table', { name: '키보드 동작' });
+  const table = keyboardTable();
   const documented = rowNames(table).filter((keys) =>
     /^(Arrow(Left|Right)|Home|End)$/.test(keys ?? ''),
   );
@@ -69,7 +69,7 @@ test('키보드 동작 표의 방향키·Home·End는 컴포넌트 핸들러가 
 
 test('키보드 동작 표의 방향키 설명에 활성화 방식과 비활성 탭 건너뜀이 있다', () => {
   open();
-  const table = screen.getByRole('table', { name: '키보드 동작' });
+  const table = keyboardTable();
   expect(
     within(table).getByRole('row', { name: /^ArrowRight/ }),
   ).toHaveTextContent('곧바로 선택');
@@ -107,6 +107,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
     expect(['auto', 'manual', 'none']).toContain(level),
   );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });

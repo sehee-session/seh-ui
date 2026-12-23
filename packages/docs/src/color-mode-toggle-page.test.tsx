@@ -2,7 +2,13 @@ import { fireEvent, screen, within } from '@testing-library/react';
 import { beforeEach, expect, test } from 'vitest';
 
 import { meta } from './examples/color-mode-toggle';
-import { expectNoAxeViolations, openPage, rowNames } from './page-test-utils';
+import {
+  expectNoAxeViolations,
+  keyboardTable,
+  openPage,
+  openTab,
+  rowNames,
+} from './page-test-utils';
 
 beforeEach(() => {
   window.location.hash = '';
@@ -29,7 +35,7 @@ test('color-mode-toggle 페이지가 라우팅으로 열리고 빈 칸이 없다
   expect(
     screen.getByRole('heading', { level: 1, name: 'color-mode-toggle' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
 });
 
 test('props 표가 컴포넌트가 다루는 props를 순서대로 적고 키보드 표가 있다', () => {
@@ -49,7 +55,7 @@ test('props 표가 컴포넌트가 다루는 props를 순서대로 적고 키보
   expect(within(table).getByRole('row', { name: /^size/ })).toHaveTextContent(
     "'sm' | 'md' | 'lg'",
   );
-  expect(rowNames(screen.getByRole('table', { name: '키보드 동작' }))).toEqual(
+  expect(rowNames(keyboardTable())).toEqual(
     meta.keyTable?.map(({ keys }) => keys),
   );
 });
@@ -116,6 +122,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
       expect(['auto', 'manual', 'none']).toContain(level),
     );
   openPage('color-mode-toggle');
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });

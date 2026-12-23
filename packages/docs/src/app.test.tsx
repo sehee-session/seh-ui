@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, expect, test } from 'vitest';
 
 import { App } from './app';
+import { openTab } from './page-test-utils';
 
 const goTo = (hash: string) => {
   act(() => {
@@ -62,10 +63,11 @@ test('없는 경로는 홈으로 보낸다', () => {
 test('페이지 틀에 네 칸이 있다', () => {
   window.location.hash = '#/button';
   render(<App />);
-  for (const name of ['미리보기', '소스 코드', '설계 결정', '접근성']) {
+  for (const name of ['미리보기', '소스 코드']) {
     expect(screen.getByRole('heading', { name })).toBeInTheDocument();
   }
-  for (const name of ['키보드', '스크린 리더', '색 대비']) {
+  openTab('접근성');
+  for (const name of ['접근성', '키보드', '스크린 리더', '색 대비']) {
     expect(screen.getByRole('heading', { name })).toBeInTheDocument();
   }
 });

@@ -4,6 +4,7 @@ import { beforeEach, expect, test } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/input';
+import { openTab } from './page-test-utils';
 
 const open = () => {
   window.location.hash = '#/input';
@@ -19,8 +20,7 @@ test('input 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'input' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
-  expect(screen.getAllByText(/border와 underline 두 변형/)).not.toHaveLength(0);
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
 });
 
 test('props 표의 이름은 Input이 받는 props와 같고 variant·size 값을 모두 적는다', () => {
@@ -56,7 +56,7 @@ test('미리보기에 오류·비활성 입력창과 Field로 연결된 입력�
   const field = within(preview).getByRole('textbox', { name: '이메일 (오류)' });
   expect(field).toBeInvalid();
   expect(field).toHaveAccessibleDescription(
-    '로그인에 쓰는 주소입니다. 올바른 주소가 아닙니다.',
+    '로그인에 쓰는 주소예요. 올바른 주소가 아니에요.',
   );
   expect(
     within(preview).getByRole('textbox', { name: '이메일 (비활성)' }),
@@ -72,6 +72,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
     expect(['auto', 'manual', 'none']).toContain(level),
   );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
 });
 

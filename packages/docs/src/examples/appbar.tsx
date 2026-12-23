@@ -63,15 +63,6 @@ const AppbarExample = () => {
 export default AppbarExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Appbar.Root> 안에 <Appbar.Leading>(왼쪽 로고나 뒤로 가기), <Appbar.Title>(제목), <Appbar.Actions>(오른쪽 버튼 묶음)를 순서대로 둬요. 세 부분 모두 선택이며 필요한 것만 써요.',
-    'Root는 header 요소, Leading과 Actions는 div, Title은 span이에요. 모두 해당 요소의 나머지 속성과 ref를 그대로 받아요. Appbar만의 props는 Root의 hideOnScroll 하나예요.',
-    'Root는 기본이 sticky라서 스크롤해도 화면 위에 붙어 있어요. sticky는 부모 요소 안에서만 붙으니, Root를 감싼 요소가 앱바 높이만 하면 함께 올라가요. 페이지 내용을 담은 요소 안에 바로 두세요.',
-    '<Appbar.Root hideOnScroll>은 아래로 스크롤한 만큼 점점 위로 밀려 사라지고, 어느 위치에서든 위로 올리면 바로 다시 나타나요. 창 스크롤과 가장 가까운 스크롤 상자를 모두 따라가요.',
-    '바 안에 키보드 포커스가 있거나 운영체제에서 동작 줄이기(prefers-reduced-motion)를 켰으면 hideOnScroll이어도 숨기지 않아요.',
-    'Title은 한 줄로 고정되고 넘치면 말줄임(...)으로 줄어들어요. Leading과 Actions는 줄어들지 않아요. 위 미리보기의 두 번째 앱바가 긴 제목 예예요.',
-    'Actions는 margin-left: auto라서 제목이 짧아도 항상 오른쪽 끝에 붙어요.',
-  ],
   propTables: [
     {
       title: 'Appbar.Root',
@@ -99,17 +90,6 @@ export const meta: PageMeta = {
         },
       ],
     },
-  ],
-  decisions: [
-    '기본이 position: sticky, top: 0, z-index: 20이에요. Select 목록(10)이나 Tooltip(1)보다 위에 있어서 본문 내용이 앱바 아래로 지나가요. top을 className으로 바꾸면 그 위치에 붙고 숨을 때도 그만큼 더 올라가요(appbar.css.ts).',
-    'hideOnScroll은 다시 렌더링하지 않고 translate만 바꿔요. 서버 렌더링 결과는 평범한 header이고 스크롤 감지는 브라우저에서만 시작해요(use-hide-on-scroll.ts).',
-    'CSS 스크롤 애니메이션은 스크롤 방향을 알 수 없어서, 스크롤 양을 JS로 따라가요.',
-    'Root는 네이티브 header 요소예요. 별도 role을 주지 않고 요소의 의미에 맡겨요(appbar.tsx).',
-    '높이는 최소 size 3xl(4rem)이고 위·오른쪽·왼쪽 안쪽 여백에 env(safe-area-inset-*)을 더해요. 노치가 있는 기기에서 내용이 가려지지 않게 하려는 처리예요(appbar.css.ts).',
-    'Leading과 Actions 안의 a·button에는 ::after 가상 요소로 최소 size 2xl(3rem)의 터치 영역을 넓혀요. 눈에 보이는 크기는 그대로 두고 누를 수 있는 면적만 키워요.',
-    'Leading과 Title은 같은 글꼴 크기(xl)·굵기(bold)·자간(-0.04em)을 써요. 같은 제목 줄로 읽히게 하려는 의도로 보이며, 이유는 코드에 없어 추론이에요.',
-    '배경은 bg, 글자는 text 토큰이에요. 경계선이나 그림자는 없어요. 아래 콘텐츠와 구분이 필요하면 사용하는 쪽에서 className으로 더해요.',
-    '앱바 안의 버튼과 링크는 각자의 포커스 표시를 가져요. Appbar 자체는 포커스 스타일이 없어요.',
   ],
   a11y: {
     keyboard: [

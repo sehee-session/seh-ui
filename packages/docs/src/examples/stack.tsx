@@ -51,14 +51,6 @@ const StackExample = () => (
 export default StackExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<VStack>은 자식을 세로로, <HStack>은 가로로 쌓아요. 둘 다 flex를 적용한 배치용 컴포넌트예요.',
-    'gap은 spacing 토큰 이름으로 정해요. 기본값은 md예요.',
-    'divider를 주면 항목 사이마다 장식용 Divider를 넣어요. VStack은 가로선, HStack은 세로선이에요. null이나 false인 자식은 항목으로 세지 않아서 선이 겹치지 않고, Fragment로 묶은 자식은 항목 하나예요.',
-    'align은 교차축, justify는 주축 정렬이에요. VStack에서 align은 가로 방향, justify는 세로 방향이에요. align의 기본값은 VStack이 stretch, HStack이 center예요.',
-    'wrap을 주면 자리가 모자랄 때 다음 줄로 넘어가요.',
-    'as로 그리는 태그를 바꿔요. 기본값은 div이고, 고른 태그의 속성을 그대로 받아요. 예를 들어 as="form"이면 action과 noValidate를 쓸 수 있어요.',
-  ],
   props: defineProps<Parameters<typeof VStack>[0]>()([
     {
       name: 'gap',
@@ -102,13 +94,6 @@ export const meta: PageMeta = {
       description: '컴포넌트 클래스 뒤에 합쳐져요.',
     },
   ]),
-  decisions: [
-    'direction prop을 가진 Stack 하나 대신 VStack과 HStack으로 나눴어요. 코드에서 이름만 보고 방향을 알 수 있어요.',
-    'gap은 spacing 토큰 이름만 받아요. 임의의 길이 값을 받으면 화면마다 간격이 달라지기 쉬워요.',
-    'divider가 넣는 선은 decorative예요. 배치를 위한 선이라 항목 수만큼 구분선이 읽히지 않게 했어요. 의미 있는 구분이 필요하면 Divider를 직접 넣어 주세요.',
-    'align과 justify는 자주 쓰는 값만 받아요. 그 밖의 정렬은 className으로 지정해 주세요.',
-    'as에 ul과 ol은 넣지 않았어요. 바로 아래에 li만 올 수 있어서 divider가 넣는 선과 맞지 않아요.',
-  ],
   a11y: {
     keyboard: [
       {

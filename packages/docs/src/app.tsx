@@ -137,6 +137,7 @@ export const App = () => {
       <main className="docs-main" inert={menuOpen}>
         {currentExample ? (
           <Page
+            key={currentExample.name}
             name={currentExample.name}
             Example={currentExample.Example}
             source={currentExample.source}
