@@ -34,14 +34,6 @@ const SwitchExample = () => {
 export default SwitchExample;
 
 export const meta: PageMeta = {
-  usage: [
-    'label prop에 글자를 주면 스위치를 label 요소로 감싸 글자를 눌러도 켜지고 꺼져요. label이 null이나 undefined면 label 요소 없이 스위치만 그려지므로 aria-label로 이름을 주어야 해요.',
-    '켜짐 여부는 checked와 onChange로 제어하거나 defaultChecked로 둬요. 네이티브 input의 방식 그대로예요. 예제의 첫 스위치처럼 켜짐·꺼짐 글자를 상태에 맞춰 바꿀 수 있어요.',
-    'type, role, size, children은 받지 않아요. 항상 role="switch"인 checkbox예요.',
-    '비활성은 disabled 속성으로 표현하며 트랙에 opacity 0.5가, label 글자에 textDim과 not-allowed 커서가 적용돼요.',
-    '오류 상태 스타일은 없어요. aria-invalid를 줘도 input에 속성이 전달될 뿐 모양이 바뀌지 않아요.',
-    'className은 input이 아니라 스위치 그림을 감싼 span에 붙어요. 나머지 속성(name, value, onChange, ref 등)은 input으로 전달돼요.',
-  ],
   props: defineProps<SwitchProps>()([
     {
       name: 'label',

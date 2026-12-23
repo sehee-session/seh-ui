@@ -11,6 +11,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/confirm';
+import { keyboardTable, openTab } from './page-test-utils';
 
 const showModal = vi.fn(function (this: HTMLDialogElement) {
   if (this.open) return;
@@ -64,7 +65,6 @@ test('confirm 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
     screen.getByRole('heading', { level: 1, name: 'confirm' }),
   ).toBeInTheDocument();
   expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
-  expect(screen.getAllByText(/세 가지 방법으로 열어요/)).not.toHaveLength(0);
 });
 
 test('Confirm과 confirm.open의 props 표, 키보드 동작 표가 있다', () => {
@@ -96,7 +96,7 @@ test('Confirm과 confirm.open의 props 표, 키보드 동작 표가 있다', () 
     'confirmVariant',
     'onConfirm',
   ]);
-  expect(rowNames(screen.getByRole('table', { name: '키보드 동작' }))).toEqual([
+  expect(rowNames(keyboardTable())).toEqual([
     'Enter, Space (트리거 또는 열기 버튼)',
     'Tab, Shift+Tab',
     'Escape',
@@ -188,6 +188,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
     ({ level }) => expect(['auto', 'manual', 'none']).toContain(level),
   );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });

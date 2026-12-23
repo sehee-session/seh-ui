@@ -69,15 +69,6 @@ const CheckboxExample = () => {
 export default CheckboxExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Checkbox>의 자식이 라벨 글자예요. 컴포넌트가 label 요소 안에 input을 넣고 글자를 뒤에 두므로 글자를 눌러도 토글돼요. 자식이 없으면 aria-label로 이름을 주어야 해요.',
-    '네이티브 checkbox input이라서 checked와 onChange로 제어하거나 defaultChecked로 두고 쓰는 방식을 그대로 따라요. type은 받지 않고 size도 받지 않아요.',
-    'indeterminate를 켜면 일부 선택 상태(가로 막대)가 돼요. 예제의 "과일 전체"처럼 자식 항목 중 일부만 선택했을 때 부모에 써요. 부모의 checked는 모두 선택했을 때만 켜요.',
-    'indeterminate는 값이 아니라 표시이므로 사용하는 쪽이 계산해 주어야 해요. 사용자가 눌러 checked가 바뀌어도 indeterminate는 prop이 시키는 대로 돌아가요.',
-    '오류 상태는 aria-invalid 속성으로 표현해요. aria-invalid가 있고 "false"가 아니면 테두리가 danger 색이 돼요.',
-    '비활성은 disabled 속성으로 표현하며 라벨 전체에 opacity 0.5와 not-allowed 커서가 적용돼요.',
-    'className은 input이 아니라 바깥 label에 붙어요. input의 나머지 속성(name, value, onChange, ref 등)은 input으로 전달되고 ref도 input을 가리켜요.',
-  ],
   props: defineProps<CheckboxProps>()([
     {
       name: 'indeterminate',

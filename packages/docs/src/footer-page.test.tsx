@@ -3,7 +3,12 @@ import axe from 'axe-core';
 import { beforeEach, expect, test } from 'vitest';
 
 import { meta } from './examples/footer';
-import { expectNoAxeViolations, openPage, rowNames } from './page-test-utils';
+import {
+  expectNoAxeViolations,
+  openPage,
+  openTab,
+  rowNames,
+} from './page-test-utils';
 
 beforeEach(() => {
   window.location.hash = '';
@@ -71,6 +76,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
       expect(['auto', 'manual', 'none']).toContain(level),
     );
   openPage('footer');
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });

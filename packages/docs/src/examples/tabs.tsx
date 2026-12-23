@@ -43,16 +43,6 @@ const TabsExample = () => (
 export default TabsExample;
 
 export const meta: PageMeta = {
-  usage: [
-    ...Object.entries(variantNotes).map(
-      ([name, note]) => `variant="${name}": ${note}`,
-    ),
-    '<Tabs.Root> 안에 <Tabs.List>, 그 안에 <Tabs.Tab value>, 목록 밖에 같은 value의 <Tabs.Panel>을 둬요. 탭과 패널은 value 문자열로 짝을 짓고 id, aria-controls, aria-labelledby는 Root가 만들어 줘요.',
-    '선택 상태는 두 방식 중 하나로 관리해요. defaultValue만 주면 Tabs가 스스로 관리하고, value와 onValueChange를 함께 주면 바깥에서 제어해요. 타입이 둘을 섞어 쓰지 못하게 막아요.',
-    '비활성 탭은 Tab에 disabled를 줘요. 방향키 이동에서 건너뛰고 opacity 0.5와 not-allowed 커서가 적용돼요.',
-    '선택되지 않은 Panel은 hidden이고 자식도 렌더링하지 않아요. 탭을 옮기면 이전 패널 안의 상태는 사라져요.',
-    'Tabs.List의 aria-label처럼 div의 나머지 속성은 그대로 전달돼요. 목록의 이름은 사용하는 쪽에서 줘요.',
-  ],
   propTables: [
     {
       title: 'Tabs.Root',

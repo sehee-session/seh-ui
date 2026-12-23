@@ -29,13 +29,6 @@ const DialogExample = () => {
 export default DialogExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Dialog.Root open={open} onOpenChange={setOpen}> 안에 <Dialog.Content>를 두고, Title, Description, Actions, Close를 조합해요. 열림 상태는 호출한 쪽이 들고 있어요. Root는 열림 상태를 스스로 바꾸지 않아요.',
-    '열기 버튼은 Dialog에 포함되어 있지 않아요. 이 페이지처럼 버튼에서 setOpen(true)를 불러요.',
-    'Dialog.Title과 Dialog.Description을 넣으면 dialog의 이름(aria-labelledby)과 설명(aria-describedby)으로 자동 연결돼요. 넣지 않으면 연결도 붙이지 않으므로, 이름이 없는 대화상자가 되지 않게 Title은 넣어요.',
-    'Esc, 배경(대화상자 바깥의 어두운 영역) 클릭, Dialog.Close 누르기는 모두 onOpenChange(false)를 불러요. 배경 클릭으로 닫지 않으려면 Content에 closeOnBackdropClick={false}를 줘요.',
-    '되돌릴 수 없는 동작을 확인받는 용도라면 Dialog가 아니라 Confirm을 써요. Confirm은 role="alertdialog"이고 처음 포커스를 취소 버튼에 둬요.',
-  ],
   propTables: [
     {
       title: 'Dialog.Root',

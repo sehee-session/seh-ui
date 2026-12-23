@@ -1,8 +1,7 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-import { expectNoAxeViolations, openPage } from './page-test-utils';
-import { getSections } from './page-sections';
+import { expectNoAxeViolations, openPage, openTab } from './page-test-utils';
 
 const scrollIntoView = vi.fn();
 
@@ -18,36 +17,30 @@ afterEach(() => {
 
 const getToc = () => screen.getByRole('navigation', { name: '이 페이지 목차' });
 
-test('섹션 제목이 순서대로 목차가 되고 접근성 하위 제목은 한 단계 들어간다', () => {
+test('섹션 제목이 순서대로 목차가 되고 탭마다 그 탭의 제목만 보인다', () => {
   openPage('button');
   const links = within(getToc()).getAllByRole('link');
   expect(links.map((link) => link.textContent)).toEqual([
-    '미리보기',
     '소스 코드',
-    '사용법',
-    '사용한 토큰',
     '설계 결정',
-    '접근성',
+  ]);
+  openTab('접근성');
+  const a11yLinks = within(getToc()).getAllByRole('link');
+  expect(a11yLinks.map((link) => link.textContent)).toEqual([
     '키보드',
     '스크린 리더',
     '색 대비',
   ]);
-  links.forEach((link) => {
+  a11yLinks.forEach((link) => {
     expect(
       document.getElementById((link as HTMLAnchorElement).hash.slice(1)),
     ).not.toBeNull();
   });
 });
 
-test('사용법이 없는 페이지는 목차에서도 사용법을 뺀다', () => {
-  expect(getSections().map(({ label }) => label)).not.toContain('사용법');
-  expect(getSections({ usage: ['a'] }).map(({ label }) => label)).toContain(
-    '사용법',
-  );
-});
-
 test('목차 링크를 누르면 해시 라우팅을 바꾸지 않고 그 제목으로 스크롤하고 포커스한다', () => {
   openPage('button');
+  openTab('접근성');
   const before = window.location.hash;
   fireEvent.click(within(getToc()).getByRole('link', { name: '색 대비' }));
   const heading = screen.getByRole('heading', { level: 3, name: '색 대비' });

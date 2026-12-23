@@ -51,13 +51,6 @@ const ColorModeToggleExample = () => {
 export default ColorModeToggleExample;
 
 export const meta: PageMeta = {
-  usage: [
-    'mode와 onModeChange를 함께 줘요. ColorModeToggle은 스스로 상태를 들고 있지 않고 받은 mode를 보여 주기만 하므로 상태는 사용하는 쪽이 가져요. 위 미리보기에서 세 크기 모두 같은 mode를 공유해요.',
-    '값은 light, dark, system 셋이에요. system을 실제 테마로 바꾸고 문서에 적용하는 일(data-theme 지정, matchMedia, 저장)은 ColorModeToggle이 하지 않아요. 미리보기의 예제가 matchMedia로 이 일을 하는 한 가지 방식이에요. 그 효과는 미리보기 상자 안에서만 보이고 이 문서 전체의 테마는 바뀌지 않아요.',
-    '누르면 라이트, 다크, 기기 설정 목록이 열리고 고르면 onModeChange(mode)가 불리고 목록이 닫혀요. 같은 모드를 다시 고르면 onModeChange는 불리지 않아요.',
-    'lightIcon, darkIcon, systemIcon으로 모드별 아이콘을 바꿔요. 지금 모드의 아이콘이 버튼 안에 보이고 목록 항목에도 같은 아이콘이 붙어요.',
-    '나머지 button 속성(disabled, className, aria-describedby 등)은 버튼에 넘어가요. 아래 표는 이 컴포넌트가 따로 다루는 것만 적었어요.',
-  ],
   props: defineProps<ToggleProps>()([
     {
       name: 'mode',

@@ -69,14 +69,6 @@ const ConfirmExample = () => {
 export default ConfirmExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '세 가지 방법으로 열어요. 이 페이지의 버튼이 순서대로 그 예시예요. 1) trigger에 버튼을 넘기면 Confirm이 그 버튼을 눌렀을 때 열려요. 2) open과 onOpenChange로 호출한 쪽이 열림 상태를 들고 있어요. 3) confirm.open({ ... })을 부르면 Promise가 돌아오고, 확인하면 true, 취소하면 false로 끝나요.',
-    'trigger와 open·onOpenChange는 함께 쓸 수 없어요(타입이 막아요). 둘 중 하나만 줘요.',
-    'confirm.open을 쓰려면 앱 어딘가에 <ConfirmProvider />를 한 번 둬요. Provider는 props가 없고, 요청을 한 번에 하나씩 차례로 보여 줘요. Provider가 없으면 confirm.open의 Promise는 끝나지 않아요.',
-    'onConfirm이 Promise를 돌려주면 끝날 때까지 확인·취소 버튼이 비활성이 되고 확인 버튼 글자가 "처리 중..."으로 바뀌어요. 끝나면 닫혀요. trigger 방식은 스스로 닫고, open 방식은 onConfirm 안에서 호출한 쪽이 닫아야 해요(이 페이지의 "나갈까요?" 예제처럼).',
-    'onConfirm이 에러를 던지면 에러를 삼키고 닫지 않은 채 버튼만 다시 활성이 돼요. 사용자에게 보이는 에러 안내는 없어요. 실패를 알리려면 onConfirm 안에서 직접 처리해요.',
-    'title과 description은 문자열(string)이에요. 이름과 설명으로 연결되기 때문에 ReactNode를 받지 않아요.',
-  ],
   propTables: [
     {
       title: 'Confirm',

@@ -49,15 +49,6 @@ const ToastExample = () => (
 export default ToastExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '앱 어딘가에 <ToastProvider />를 한 번 둬요. 토스트가 쌓이는 자리예요. 토스트를 띄우는 toast(...)는 컴포넌트 밖 어디서든 부를 수 있는 함수예요.',
-    'toast(message), toast.info, toast.success, toast.error, toast.warning, toast.loading로 종류별 토스트를 띄워요. 모두 토스트의 id를 돌려줘요. default에는 종류 아이콘이 없고 나머지는 종류별 아이콘이 붙어요.',
-    '두 번째 인자 options로 description(설명), duration(밀리초), id를 줘요. 기본 duration은 4000(4초)예요. loading은 기본이 Infinity라 스스로 사라지지 않아요.',
-    '이미 있는 id로 다시 부르면 새로 만들지 않고 그 토스트를 바꿔요. 이 페이지의 "loading → success"가 그 예시예요. const id = toast.loading(...) 뒤에 toast.success(..., { id })를 불러요.',
-    'toast.dismiss(id)는 그 토스트만, toast.dismiss()는 모든 토스트를 닫아요.',
-    '한 번에 보이는 토스트는 3개까지이고 나머지는 숨어 있다가 앞의 것이 닫히면 보여요. 마우스를 올리거나 포커스가 들어오면 펼쳐져요.',
-    '토스트는 오른쪽으로든 왼쪽으로든 80px 이상 밀어서 닫을 수 있어요. 설명 속 링크나 닫기 버튼에서 시작한 드래그는 무시해요.',
-  ],
   propTables: [
     {
       title: 'toast(message, options)',

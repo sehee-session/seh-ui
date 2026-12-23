@@ -4,6 +4,7 @@ import { beforeEach, expect, test } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/select';
+import { keyboardTable, openTab } from './page-test-utils';
 
 const open = () => {
   window.location.hash = '#/select';
@@ -88,11 +89,12 @@ test('props 표가 Root·Label·Trigger·Popup·Item 순서로 있고 Trigger는
 
 test('키보드 동작 표의 열림 상태 이동은 실제 동작과 같다: 열고, 비활성 항목을 건너뛰고, 끝에서 멈추고, Enter로 고른다', () => {
   open();
-  const table = screen.getByRole('table', { name: '키보드 동작' });
+  const table = keyboardTable();
   expect(
     within(table).getByRole('row', { name: /^ArrowDown, ArrowUp \(열림\)/ }),
   ).toHaveTextContent('끝에서 멈춰요');
 
+  openTab('미리보기');
   const button = trigger('과일');
   press(button, 'ArrowDown');
   expect(button).toHaveAttribute('aria-expanded', 'true');
@@ -127,7 +129,7 @@ test('Escape는 값을 바꾸지 않고 닫고, 다중 선택은 Enter로 골라
 
 test('키보드 동작 표에 적은 키가 빠지지 않았다', () => {
   open();
-  expect(rowNames(screen.getByRole('table', { name: '키보드 동작' }))).toEqual([
+  expect(rowNames(keyboardTable())).toEqual([
     'Tab',
     'ArrowDown, ArrowUp (닫힘)',
     'Enter, Space (닫힘)',
@@ -158,6 +160,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
     ({ level }) => expect(['auto', 'manual', 'none']).toContain(level),
   );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });

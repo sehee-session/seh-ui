@@ -142,22 +142,6 @@ const SelectExample = () => {
 export default SelectExample;
 
 export const meta: PageMeta = {
-  usage: [
-    ...Object.entries(variantNotes).map(
-      ([name, note]) => `variant="${name}": ${note}`,
-    ),
-    ...Object.entries(sizeNotes).map(
-      ([name, note]) => `size="${name}": ${note}`,
-    ),
-    '<Select.Root items> 안에 <Select.Label>, <Select.Trigger>, <Select.Popup>을 두고 Popup 안에 <Select.Item value>를 나열해요. Popup은 열렸을 때만 그려져요.',
-    'items는 값과 라벨의 목록이고 Trigger가 고른 값을 라벨로 바꿔 보여 줄 때 써요. Item은 따로 그려야 하므로 같은 목록을 한 번 더 돌려요.',
-    '값은 Input과 같은 두 방식 중 하나로 관리해요. defaultValue만 주면 Select가 스스로 기억하고, value와 onValueChange를 함께 주면 바깥에서 제어해요. 타입이 둘을 섞어 쓰지 못하게 막아요.',
-    'multiple을 주면 값이 string[]이 되고 항목을 누를 때마다 더하고 빼요. 목록은 열린 채로 있어요. 단일 선택은 항목을 고르면 닫혀요.',
-    'value가 null인 Item은 "선택 안 함" 항목이에요. 고르면 단일 선택은 null로, 다중 선택은 빈 배열로 비워요.',
-    '비활성은 Root의 disabled(전체) 또는 Trigger의 disabled, Item의 disabled(항목 하나)로 표현해요. 비활성 항목은 방향키 이동에서 건너뛰어요.',
-    '이름은 Select.Label이나 Trigger의 aria-label, aria-labelledby로 줘요. 예제 끝의 번호 선택처럼 화면에 라벨을 보이지 않을 때는 VisuallyHidden으로 감싼 Label을 써요.',
-    '오류 상태는 Input과 같아요. Trigger에 aria-invalid를 주면 테두리가 danger 색이 돼요. 이 페이지의 예제에는 오류 상태를 넣지 않았어요.',
-  ],
   propTables: [
     {
       title: 'Select.Root',

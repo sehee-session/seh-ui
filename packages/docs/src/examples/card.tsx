@@ -79,13 +79,6 @@ const CardExample = () => (
 export default CardExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Card.Root> 안에 <Card.Thumbnail>, <Card.Content>(안에 <Card.Title>과 <Card.Description>), <Card.Footer> 또는 <Card.Actions>를 필요한 것만 골라 둬요. 위 미리보기의 세 번째 카드처럼 썸네일 없이 Content만 써도 돼요.',
-    'direction="vertical"(기본)은 위에서 아래로 쌓고, "horizontal"은 왼쪽에 10rem(600px 이하 화면에서는 7rem) 썸네일, 오른쪽에 내용을 둬요. Footer와 Actions는 가로 카드에서도 전체 너비 한 줄을 차지해요(grid-column: 1 / -1).',
-    'Title은 한 줄, Description은 두 줄까지 보이고 넘치면 말줄임(...)이에요. 잘린 글도 DOM에는 전체가 남아요.',
-    'Card는 링크나 버튼이 아니에요. 카드 전체를 누르게 하려면 사용하는 쪽에서 Title을 링크로 감싸거나 Actions에 버튼을 둬요. Card는 테두리·배경·그림자도 그리지 않아 필요하면 className으로 더해요.',
-    'Title의 as 기본값은 h2예요. 카드가 어떤 헤딩 아래에 놓이는지에 맞춰 h3 등으로 바꿔야 문서의 헤딩 순서가 맞아요.',
-  ],
   propTables: [
     {
       title: 'Card.Root',

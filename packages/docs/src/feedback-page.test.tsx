@@ -4,6 +4,7 @@ import { beforeEach, expect, test } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/feedback';
+import { openTab } from './page-test-utils';
 
 const open = () => {
   window.location.hash = '#/feedback';
@@ -25,7 +26,6 @@ test('feedback 페이지가 라우팅으로 열리고 빈 칸이 없다', () => 
     screen.getByRole('heading', { level: 1, name: 'feedback' }),
   ).toBeInTheDocument();
   expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
-  expect(screen.getAllByText(/없는 칸은 비어 있는 영역도/)).not.toHaveLength(0);
 });
 
 test('props 표가 Feedback의 props를 순서대로 적는다', () => {
@@ -71,6 +71,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
       expect(['auto', 'manual', 'none']).toContain(level),
     );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });

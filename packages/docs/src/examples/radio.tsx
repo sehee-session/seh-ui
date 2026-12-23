@@ -36,15 +36,6 @@ const RadioExample = () => (
 export default RadioExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '같은 name을 가진 Radio가 한 그룹이 되어 하나만 선택돼요. 묶음 컴포넌트는 없고 name으로 묶는 네이티브 방식 그대로예요.',
-    '그룹의 이름은 예제처럼 fieldset과 legend로 사용하는 쪽이 줘요. 한 줄 설명이 필요한 오류 메시지도 사용하는 쪽이 이어요.',
-    'label prop에 글자를 주면 input을 label 요소로 감싸 글자를 눌러도 선택돼요. label이 없으면(undefined, null, false, 빈 문자열) label 요소 없이 input만 그려지므로 aria-label이나 외부 label로 이름을 주어야 해요.',
-    '선택 여부는 checked와 onChange로 제어하거나 defaultChecked로 둬요. 네이티브 input의 방식 그대로예요. type은 받지 않아요.',
-    '오류 상태는 aria-invalid 속성으로 표현해요. aria-invalid가 있고 "false"가 아니면 테두리가 danger 색이 돼요.',
-    '비활성은 disabled 속성이에요. 라디오에는 opacity 0.5와 not-allowed 커서가, label에는 textDim 글자와 not-allowed 커서가 적용돼요.',
-    'className은 label이 아니라 input에 붙어요(Checkbox는 label에 붙어요). 나머지 속성(name, value, onChange, ref 등)은 input으로 전달돼요.',
-  ],
   props: defineProps<RadioProps>()([
     {
       name: 'label',

@@ -40,12 +40,6 @@ const DividerExample = () => (
 export default DividerExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Divider />는 가로선(hr), <Divider orientation="vertical" />은 세로선(div)예요. 세로선은 flex 컨테이너 안에 두면 align-self: stretch로 컨테이너 높이만큼 늘어나요. 위 미리보기의 두 번째 줄이 그 예시예요.',
-    '가로선은 width 100%·높이 1px, 세로선은 너비 1px에 최소 높이 1em이에요. 색은 border 토큰이에요. 둘 다 margin 0이라 간격은 둘러싼 쪽의 gap이나 margin으로 줘요.',
-    '내용을 구분하는 의미가 있는 선이면 기본값 그대로 두고, 눈에 보이는 꾸밈일 뿐이면 decorative를 줘요. decorative는 role="none"을 붙여 보조 기술에서 선을 숨겨요.',
-    'children과 role은 받지 않아요(타입이 막아요). 나머지 hr·div 속성과 ref는 그대로 전달돼요.',
-  ],
   props: defineProps<HorizontalProps>()([
     {
       name: 'orientation',

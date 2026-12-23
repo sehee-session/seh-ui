@@ -5,19 +5,6 @@ import { defineProps, type PageMeta, unionType } from '../page-meta';
 
 type BadgeProps = ComponentProps<typeof Badge>;
 
-const variantNotes = {
-  neutral: 'surface 배경에 border 테두리와 text 글자. 기본값이에요.',
-  accent: 'accent 배경에 onAccent 글자',
-  success: 'success 배경에 onAccent 글자',
-  warning: 'warning 배경에 onAccent 글자',
-  danger: 'danger 배경에 onAccent 글자',
-} satisfies Record<(typeof variants)[number], string>;
-
-const sizeNotes = {
-  sm: 'size.md의 1.25배 높이, fontSize.xs, 좌우 여백 spacing.sm',
-  md: 'size.lg 높이, fontSize.sm, 좌우 여백 spacing.sm. 기본값이에요.',
-} satisfies Record<(typeof sizes)[number], string>;
-
 const variants = ['neutral', 'accent', 'success', 'warning', 'danger'] as const;
 
 const sizes = ['sm', 'md'] as const;
@@ -47,17 +34,6 @@ const BadgeExample = () => (
 export default BadgeExample;
 
 export const meta: PageMeta = {
-  usage: [
-    ...Object.entries(variantNotes).map(
-      ([name, note]) => `variant="${name}": ${note}`,
-    ),
-    ...Object.entries(sizeNotes).map(
-      ([name, note]) => `size="${name}": ${note}`,
-    ),
-    '<Badge variant="success">완료</Badge>처럼 짧은 글자로 상태나 분류를 붙여요. 글자가 내용이므로 색만으로 뜻을 전하지 않고 항상 글자를 함께 적어요.',
-    'Badge는 눌리지 않는 표시예요. 누르는 동작이 필요하면 Button이나 링크 안에 넣어 써요.',
-    '나머지 span 속성(id, style, aria-* 등)과 ref가 바깥 span에 그대로 넘어가요. children이 곧 글자예요.',
-  ],
   props: defineProps<BadgeProps>()([
     {
       name: 'variant',

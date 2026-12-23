@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/toast';
+import { openTab } from './page-test-utils';
 
 const open = () => {
   window.location.hash = '#/toast';
@@ -34,9 +35,6 @@ test('toast 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
     screen.getByRole('heading', { level: 1, name: 'toast' }),
   ).toBeInTheDocument();
   expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
-  expect(
-    screen.getAllByText(/ToastProvider \/>를 한 번 둬요/),
-  ).not.toHaveLength(0);
 });
 
 test('props 표가 toast 호출·메서드·ToastProvider 순서로 있다', () => {
@@ -70,7 +68,7 @@ test('미리보기에서 error만 alert이고 나머지는 aria-live="polite" �
   expect(document.activeElement).toBe(info);
 });
 
-test('사용법에 적은 대로 4초 뒤 사라지고 마우스를 올리면 멈춘다', () => {
+test('4초 뒤 사라지고 마우스를 올리면 멈춘다', () => {
   vi.useFakeTimers();
   open();
   const preview = screen.getByRole('region', { name: '미리보기' });
@@ -142,6 +140,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
       expect(['auto', 'manual', 'none']).toContain(level),
     );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });

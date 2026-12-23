@@ -49,14 +49,6 @@ const FieldExample = () => {
 export default FieldExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Field.Root> 안에 <Field.Label>, <Field.Control>, <Field.Description>, <Field.Error>를 둬요. Root가 id를 만들어 서로 이어 줘요. 사용하는 쪽이 id나 htmlFor를 맞출 필요가 없어요.',
-    'Field.Control은 자식 요소 하나를 복제해 id, aria-describedby, aria-invalid, disabled를 넣어 줘요. 이 속성을 받는 Input, Textarea 같은 요소와 함께 써요.',
-    'Root의 invalid를 켜면 Error가 그려지고 Control이 aria-invalid를 켜요. 꺼져 있으면 Error는 아무것도 그리지 않아요. 예제의 이메일 입력창은 @가 없는 글자를 치면 invalid가 켜져요.',
-    'Root의 disabled를 켜면 Control이 disabled가 되고 Label 글자가 textDim이 돼요.',
-    'Description은 있으면 항상 aria-describedby에 들어가고 Error는 invalid일 때만 들어가요. Control 자식이 이미 가진 aria-describedby는 지우지 않고 앞에 둬요.',
-    '이 컴포넌트는 label과 도움말 글자를 위아래로 쌓는 틀(Root는 세로 flex, 간격 spacing.xs)이고 입력 요소 자체의 모양은 정하지 않아요.',
-  ],
   propTables: [
     {
       title: 'Field.Root',

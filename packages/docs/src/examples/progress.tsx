@@ -7,12 +7,6 @@ type ProgressProps = ComponentProps<typeof Progress>;
 
 const sizes = ['sm', 'md', 'lg'] as const;
 
-const sizeNotes = {
-  sm: 'spacing.xs 높이',
-  md: 'spacing.sm 높이. 기본값이에요.',
-  lg: 'size.md 높이',
-} satisfies Record<(typeof sizes)[number], string>;
-
 const column: CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
@@ -31,16 +25,6 @@ const ProgressExample = () => (
 export default ProgressExample;
 
 export const meta: PageMeta = {
-  usage: [
-    ...Object.entries(sizeNotes).map(
-      ([name, note]) => `size="${name}": ${note}`,
-    ),
-    '<Progress value={40} aria-label="업로드" />처럼 value만 주면 0~100 사이의 막대가 돼요. 범위를 바꾸려면 max를 주고 value를 그 범위로 줘요. 이 페이지의 "크게"는 7/10이에요.',
-    'value를 주지 않으면 얼마나 남았는지 모르는 불확정 상태예요. 막대가 트랙을 가로질러 움직여요. aria-valuenow도 붙지 않아요.',
-    'value가 0보다 작거나 max보다 크면 0과 max 사이로 맞춰 그려요. max가 숫자가 아니거나 0 이하면 100으로 봐요.',
-    '이름은 aria-label이나 aria-labelledby로 줘요. 컴포넌트가 강제하지 않으므로 빼먹지 않도록 주의해요.',
-    '나머지 div 속성은 바깥 div에 그대로 넘어가고 ref도 받아요. children과 role은 받지 않아요.',
-  ],
   props: defineProps<ProgressProps>()([
     {
       name: 'value',

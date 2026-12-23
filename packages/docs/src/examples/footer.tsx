@@ -38,12 +38,6 @@ const FooterExample = () => (
 export default FooterExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Footer.Root> 안에 <Footer.Brand>(소개), <Footer.Links>(링크 묶음, 여러 개 가능), <Footer.Bottom>(저작권 등 맨 아래 줄)를 둬요. Links 안의 링크는 <Footer.Link>로 써요. 모두 선택이며 필요한 것만 써요.',
-    'Root는 footer, Brand와 Bottom은 div, Links는 nav, Link는 a예요. 모두 해당 요소의 나머지 속성과 ref를 받아요.',
-    'Links의 title을 주면 묶음 제목이 보이고, 그 제목이 nav의 이름(aria-labelledby)이 돼요. title을 주지 않으면 nav에 이름이 없으니 aria-label을 직접 주어야 해요.',
-    'Root는 flex wrap이라 좁은 화면에서 Brand와 Links가 아래로 내려가요. Bottom은 항상 한 줄 전체(flex-basis 100%)를 차지해요.',
-  ],
   propTables: [
     {
       title: 'Footer.Links',

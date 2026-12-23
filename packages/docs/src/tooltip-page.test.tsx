@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/tooltip';
+import { keyboardTable, openTab } from './page-test-utils';
 
 const open = () => {
   window.location.hash = '#/tooltip';
@@ -37,7 +38,6 @@ test('tooltip 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
     screen.getByRole('heading', { level: 1, name: 'tooltip' }),
   ).toBeInTheDocument();
   expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
-  expect(screen.getAllByText(/트리거 하나를 감싸요/)).not.toHaveLength(0);
 });
 
 test('props 표와 키보드 동작 표가 있고 placement는 값을 적는다', () => {
@@ -53,7 +53,7 @@ test('props 표와 키보드 동작 표가 있고 placement는 값을 적는다'
   expect(
     within(table).getByRole('row', { name: /^placement/ }),
   ).toHaveTextContent("'top' | 'bottom' | 'left' | 'right'");
-  expect(rowNames(screen.getByRole('table', { name: '키보드 동작' }))).toEqual([
+  expect(rowNames(keyboardTable())).toEqual([
     'Tab (트리거에 포커스가 들어옴)',
     'Tab (트리거에서 포커스가 나감)',
     'Escape (트리거 안에 포커스가 있을 때)',
@@ -122,6 +122,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
     ({ level }) => expect(['auto', 'manual', 'none']).toContain(level),
   );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });

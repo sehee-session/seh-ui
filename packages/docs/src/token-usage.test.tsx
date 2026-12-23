@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 
 import ButtonExample from './examples/button';
 import { Page } from './page';
+import { openTab } from './page-test-utils';
 import { getTokenUsage } from './token-usage';
 
 const tokensOf = (name: string, group: string) =>
@@ -55,10 +56,8 @@ test('토큰이 없는 페이지는 빈 목록이다', () => {
 test('컴포넌트 페이지에 사용한 토큰 섹션을 그린다', () => {
   render(<Page name="button" Example={ButtonExample} source="" />);
 
+  openTab('토큰');
   const section = screen.getByRole('region', { name: '사용한 토큰' });
 
   expect(within(section).getByText('radius.md')).toBeDefined();
-  expect(
-    screen.getAllByRole('link', { name: '사용한 토큰' }).length,
-  ).toBeGreaterThan(0);
 });

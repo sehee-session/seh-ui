@@ -77,12 +77,6 @@ const IconExample = () => (
 export default IconExample;
 
 export const meta: PageMeta = {
-  usage: [
-    'icon에는 이름(IconName)이나 svg 컴포넌트를 줘요. 이름은 위 미리보기에 있는 것이 전부예요. 미리보기의 목록은 코드의 glyphs 객체 키에서 읽어 만든 것이라 글리프가 늘면 따라 늘어나요.',
-    '이름 대신 svg props를 받는 컴포넌트를 주면(미리보기의 Heart) 같은 크기와 접근성 설정으로 그려요. 이름으로 쓰는 아이콘은 viewBox 0 0 24 24, 선 2px, 색 currentColor예요. 직접 만든 컴포넌트의 viewBox와 색은 그 컴포넌트가 정해요.',
-    '장식으로 쓸 때는 label을 주지 않아요. 옆에 글자가 있는 버튼(저장)이나 aria-label이 있는 아이콘 버튼(닫기)이 그 경우예요. 그 자체가 뜻을 전할 때만 label을 줘요(경고).',
-    '색은 currentColor라 부모의 글자색을 따라가고 style의 color로 바꿔요. 크기는 size로 고르며 기본값은 md예요.',
-  ],
   props: defineProps<IconProps>()([
     {
       name: 'icon',

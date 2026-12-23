@@ -68,19 +68,6 @@ const TextareaExample = () => (
 export default TextareaExample;
 
 export const meta: PageMeta = {
-  usage: [
-    ...Object.entries(variantNotes).map(
-      ([name, note]) => `variant="${name}": ${note}`,
-    ),
-    ...Object.entries(sizeNotes).map(
-      ([name, note]) => `size="${name}": ${note}`,
-    ),
-    'Input과 같은 스타일 파일(styles/field.css.ts)을 공유해요. 높이는 정해져 있지 않고 rows(기본 2줄)와 안쪽 위아래 여백으로 정해져요.',
-    '오류 상태는 aria-invalid 속성으로 표현해요. aria-invalid가 있고 "false"가 아니면 테두리(underline은 아래 선)가 danger 색으로 바뀌어요.',
-    '비활성은 disabled 속성으로 표현하며 opacity 0.5와 not-allowed 커서가 적용돼요.',
-    'textarea 요소의 나머지 속성(rows, placeholder, value, onChange, ref 등)은 그대로 전달돼요.',
-    '라벨, 설명, 오류 메시지를 연결하려면 <Field.Root>, <Field.Label>, <Field.Control>로 감싸 써요.',
-  ],
   props: defineProps<TextareaProps>()([
     {
       name: 'variant',

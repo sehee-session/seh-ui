@@ -69,13 +69,6 @@ const TableOfContentsExample = () => {
 export default TableOfContentsExample;
 
 export const meta: PageMeta = {
-  usage: [
-    'items에 { id, label, depth }를 순서대로 주고, 각 id와 같은 id를 가진 제목 요소를 문서에 둬요. 목차는 href="#id" 링크를 그리고 제목 요소를 document.getElementById로 찾아 현재 위치를 추적해요. depth는 1~3이고 기본 1이며 깊을수록 들여써요.',
-    '스크롤하는 곳이 창이 아니라 어떤 요소 안이면 그 요소의 ref를 scrollRef로 줘요. 위 미리보기가 그 예이며 왼쪽 영역을 스크롤하면 오른쪽 목차의 현재 항목이 바뀌어요. scrollRef가 없으면 문서 전체의 스크롤을 봐요.',
-    'offset은 위쪽을 가리는 고정 헤더 높이(px)이에요. 제목의 위쪽이 이 값 이하로 올라온 마지막 제목이 현재 항목이에요.',
-    '현재 항목은 스스로 추적해요(observedId). 바깥에서 정하려면 activeId를 주고 onActiveIdChange로 링크 클릭을 받아요. 링크를 누르면 추적하던 값이 클릭한 항목으로 바로 바뀌고 onActiveIdChange가 불려요.',
-    '이 문서는 주소를 #/이름 해시로 라우팅해요. 목차 링크의 href="#id"가 이 라우팅과 부딪혀 클릭하면 홈으로 돌아가므로 미리보기는 nav의 onClick에서 링크의 기본 이동을 막고 직접 스크롤해요. 해시 라우팅을 쓰지 않는 앱에서는 필요하지 않아요.',
-  ],
   propTables: [
     {
       title: 'TableOfContents',

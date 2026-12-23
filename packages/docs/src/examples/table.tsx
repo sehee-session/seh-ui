@@ -41,12 +41,6 @@ const classNameRow = {
 } as const;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Table.Root> 안에 <Table.Caption>, <Table.Header>(안에 <Table.Row>와 <Table.Head>), <Table.Body>(안에 <Table.Row>와 <Table.Cell>)를 둬요. 각 조각이 table, caption, thead, tbody, tr, th, td 하나씩에 대응해요.',
-    '첫 열이 행의 이름이면 그 칸을 <Table.Head scope="row">로 써요. 위 미리보기의 "Button" 칸이 그 예시예요. Head의 기본 scope는 "col"이에요.',
-    'Root는 table을 <div>로 한 번 감싸요. 감싼 div가 가로 스크롤을 맡고 table은 너비 100%예요. className은 table에, wrapperClassName은 감싸는 div에 붙어요.',
-    '정렬, 선택, 페이지 나누기, 고정 열 같은 기능은 없어요. 정렬 상태를 알리는 aria-sort도 Table이 만들지 않으므로 필요하면 Head에 직접 넘겨요.',
-  ],
   propTables: [
     {
       title: 'Table.Root',

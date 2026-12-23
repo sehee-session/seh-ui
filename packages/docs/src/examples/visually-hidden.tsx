@@ -24,12 +24,6 @@ const VisuallyHiddenExample = () => (
 export default VisuallyHiddenExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '화면에는 보이지 않지만 스크린 리더는 읽어야 하는 글자를 <VisuallyHidden> 안에 둬요. 위 미리보기에는 두 가지 쓰임이 있어요. 입력칸을 감싼 <label> 안에서 입력칸의 이름이 되는 것("제목")과, 아이콘만 있는 버튼 안에서 버튼의 이름이 되는 것("닫기")예요.',
-    '글자는 DOM에 그대로 있어요. display: none이나 hidden 속성과 달리 접근성 트리에서 빠지지 않아요. 그래서 이름이 필요한 요소 안쪽에 두면 그 요소의 이름에 포함돼요.',
-    '그릴 요소는 항상 span이에요. as 같은 props는 없고 span의 속성(id, className 등)을 그대로 받아요. 다른 요소의 aria-describedby가 가리키는 id를 줄 수도 있어요(ColorModeToggle이 지금 모드를 이렇게 알려요).',
-    '화면에 이미 보이는 글자의 이름을 중복해서 숨겨 두지 않아요. 보이는 글자가 이름 역할을 하면 VisuallyHidden은 필요 없어요.',
-  ],
   props: defineProps<HiddenProps>()([
     {
       name: 'children',

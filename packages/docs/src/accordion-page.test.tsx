@@ -2,7 +2,13 @@ import { fireEvent, screen, within } from '@testing-library/react';
 import { beforeEach, expect, test } from 'vitest';
 
 import { meta } from './examples/accordion';
-import { expectNoAxeViolations, openPage, rowNames } from './page-test-utils';
+import {
+  expectNoAxeViolations,
+  keyboardTable,
+  openPage,
+  openTab,
+  rowNames,
+} from './page-test-utils';
 
 const press = (key: string) =>
   fireEvent.keyDown(document.activeElement as Element, { key });
@@ -55,7 +61,7 @@ test('props 표가 Root·Item·Trigger·Panel 순서로 있고 Root는 type 값�
 
 test('키보드 동작 표의 키가 실제로 Trigger 사이 포커스를 옮긴다', () => {
   openPage('accordion');
-  const table = screen.getByRole('table', { name: '키보드 동작' });
+  const table = keyboardTable();
   expect(rowNames(table)).toEqual([
     'Tab',
     'ArrowDown',
@@ -66,6 +72,7 @@ test('키보드 동작 표의 키가 실제로 Trigger 사이 포커스를 옮�
     'Enter, Space',
     'ArrowLeft, ArrowRight',
   ]);
+  openTab('미리보기');
   const triggers = screen
     .getByRole('region', { name: '미리보기' })
     .querySelectorAll<HTMLButtonElement>('[data-accordion-trigger]');
@@ -166,6 +173,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
     expect(['auto', 'manual', 'none']).toContain(level),
   );
   openPage('accordion');
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });

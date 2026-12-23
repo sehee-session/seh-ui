@@ -34,7 +34,6 @@ export const unionType = (values: readonly string[]) =>
   values.map((value) => `'${value}'`).join(' | ');
 
 export type PageMeta = {
-  usage?: string[];
   props?: PropRow[];
   propTables?: PropTable[];
   keyTable?: KeyRow[];

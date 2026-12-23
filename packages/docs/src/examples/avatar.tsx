@@ -44,12 +44,6 @@ const AvatarExample = () => (
 export default AvatarExample;
 
 export const meta: PageMeta = {
-  usage: [
-    'name은 필수예요. 이미지가 있으면 사람이 아니라 이 name이 접근성 이름이 되고, 이미지가 없으면 name의 첫 글자가 화면에 보여요. 위 미리보기의 첫 줄이 이미지가 있는 경우, 둘째 줄이 이니셜이에요.',
-    'src가 없거나 null이거나 이미지가 깨지면(onError) 이니셜로 바꿔요. 깨진 뒤 src가 다른 값으로 바뀌면 다시 이미지를 시도해요. 미리보기 둘째 줄 마지막의 "깨진 이미지"가 깨진 src의 예시예요.',
-    '이니셜은 이름 앞뒤 공백을 지우고 NFC로 정규화한 뒤 첫 글자(grapheme) 하나를 대문자로 바꾼 것이에요. 한글은 첫 글자 그대로예요. 두 글자 이니셜은 만들지 않아요.',
-    '크기는 size로 골라요. 기본값은 md예요. 그 밖의 span 속성(className 등)은 바깥 span에 그대로 넘어가요. children은 받지 않아요.',
-  ],
   props: defineProps<AvatarProps>()([
     {
       name: 'name',

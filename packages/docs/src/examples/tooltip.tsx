@@ -31,25 +31,7 @@ const TooltipExample = () => (
 
 export default TooltipExample;
 
-const placementNotes = {
-  top: '트리거 위, 가로 가운데. 기본값이에요.',
-  bottom: '트리거 아래, 가로 가운데',
-  left: '트리거 왼쪽, 세로 가운데',
-  right: '트리거 오른쪽, 세로 가운데',
-} satisfies Record<(typeof placements)[number], string>;
-
 export const meta: PageMeta = {
-  usage: [
-    ...Object.entries(placementNotes).map(
-      ([name, note]) => `placement="${name}": ${note}`,
-    ),
-    '<Tooltip content="설정"><Button>...</Button></Tooltip>처럼 트리거 하나를 감싸요. 트리거에 마우스를 올리거나 포커스가 들어오면 content가 보여요.',
-    'children은 React 요소 하나여야 해요. Tooltip이 그 요소에 aria-describedby를 이어 붙여요. 트리거가 이미 가진 aria-describedby는 지우지 않고 뒤에 합쳐요.',
-    '트리거는 키보드로 포커스를 받을 수 있어야 해요. 이 페이지의 버튼처럼 button이나 링크를 써요. 포커스를 받지 못하는 요소를 감싸면 키보드 사용자는 열 수 없어요.',
-    '글자 없이 아이콘만 있는 트리거는 이름을 따로 줘요. 마지막 예제의 aria-label="설정"이 그 예시예요. Tooltip의 content는 이름이 아니라 부가 설명(aria-describedby)으로 연결돼요.',
-    'delay는 밀리초예요. 0보다 크면 그만큼 지나야 보이고, 그 전에 벗어나면 열리지 않아요. 마지막 예제는 300이에요.',
-    '나머지 span 속성(id, style, aria-* 등)은 트리거를 감싼 바깥 span에 넘어가요. onMouseEnter, onMouseLeave, onFocus, onBlur, onKeyDown은 호출한 쪽 것도 함께 실행돼요.',
-  ],
   props: defineProps<TooltipProps>()([
     {
       name: 'content',

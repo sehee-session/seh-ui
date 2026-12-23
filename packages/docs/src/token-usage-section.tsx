@@ -11,7 +11,7 @@ export const TokenUsageSection = ({
   usage: TokenUsage[];
 }) => (
   <section className="docs-section" aria-labelledby="docs-tokens">
-    <h2 id="docs-tokens" className="docs-section-title">
+    <h2 id="docs-tokens" className="docs-sr-only">
       사용한 토큰
     </h2>
     {usage.map((item) => (

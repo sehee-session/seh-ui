@@ -48,12 +48,6 @@ const FeedbackExample = () => (
 export default FeedbackExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Feedback title>로 상태를 알리는 블록을 그려요. thumbnail, description, action은 있을 때만 그려지고 없는 칸은 비어 있는 영역도 남기지 않아요.',
-    '오류나 빈 목록처럼 화면의 한 자리를 채우는 안내에 써요. thumbnail에는 Icon 같은 그림, action에는 Button이나 링크를 넣어요.',
-    'null, undefined, false, true, 빈 문자열은 비어 있는 것으로 보고 생략해요. 숫자 0은 내용으로 보고 그려요.',
-    '나머지 div 속성(id, aria-*, style 등)은 바깥 div에 그대로 넘어가요.',
-  ],
   props: defineProps<FeedbackProps>()([
     {
       name: 'title',

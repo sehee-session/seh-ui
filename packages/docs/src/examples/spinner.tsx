@@ -42,23 +42,7 @@ const SpinnerExample = () => (
 
 export default SpinnerExample;
 
-const sizeNotes = {
-  sm: 'size.sm 정사각형',
-  md: 'size.md 정사각형. 기본값이에요.',
-  lg: 'size.lg 정사각형',
-} satisfies Record<(typeof sizes)[number], string>;
-
 export const meta: PageMeta = {
-  usage: [
-    ...Object.entries(sizeNotes).map(
-      ([name, note]) => `size="${name}": ${note}`,
-    ),
-    '<Spinner />는 불러오는 중임을 알리는 도는 원이에요. 색은 글자 색(currentColor)을 따르므로 style의 color나 부모의 color로 바꿔요.',
-    '크기를 더 키우려면 style의 width와 height를 줘요. 이 페이지의 "크게 보기" 예제처럼 size 토큰으로 정해요.',
-    '이름은 label로 정해요. 기본은 "불러오는 중"이고 화면에는 보이지 않으며 스크린 리더에만 읽혀요.',
-    '버튼 안처럼 바깥에서 이미 상태를 알리는 곳에서는 aria-hidden을 주어 알림을 꺼요. 이 페이지의 비활성 버튼 두 개가 그 예시예요. 그렇게 하지 않으면 버튼의 이름에 "불러오는 중"이 섞여요.',
-    '나머지 span 속성(id, style, aria-* 등)은 바깥 span에 그대로 넘어가고 ref도 받아요. children은 받지 않아요.',
-  ],
   props: defineProps<SpinnerProps>()([
     {
       name: 'size',

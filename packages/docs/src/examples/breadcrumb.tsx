@@ -22,12 +22,6 @@ const BreadcrumbExample = () => (
 export default BreadcrumbExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Breadcrumb.Root> 안에 <Breadcrumb.Item>을 상위 단계부터 순서대로 둬요. 각 Item 안에는 이동할 수 있는 단계는 <Breadcrumb.Link>, 현재 페이지는 <Breadcrumb.Page>를 넣어요. 현재 페이지는 맨 마지막 Item에 둬요.',
-    '구분자 "/"는 두 번째 Item부터 CSS(::before)로 그려요. 마크업에 구분자를 따로 쓰지 않아요.',
-    'Root는 nav, Item은 li, Link는 a, Page는 span이에요. Root가 안쪽에 ol을 만들어 Item을 감싸요. Root에 넘긴 className은 nav에, listClassName은 ol에 붙어요.',
-    'Root의 aria-label 기본값은 "현재 위치"예요. 한 페이지에 breadcrumb이 둘 이상이거나 다른 말을 쓰고 싶으면 aria-label을 줘요.',
-  ],
   propTables: [
     {
       title: 'Breadcrumb.Root',

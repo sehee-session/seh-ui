@@ -63,15 +63,6 @@ const AppbarExample = () => {
 export default AppbarExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Appbar.Root> 안에 <Appbar.Leading>(왼쪽 로고나 뒤로 가기), <Appbar.Title>(제목), <Appbar.Actions>(오른쪽 버튼 묶음)를 순서대로 둬요. 세 부분 모두 선택이며 필요한 것만 써요.',
-    'Root는 header 요소, Leading과 Actions는 div, Title은 span이에요. 모두 해당 요소의 나머지 속성과 ref를 그대로 받아요. Appbar만의 props는 Root의 hideOnScroll 하나예요.',
-    'Root는 기본이 sticky라서 스크롤해도 화면 위에 붙어 있어요. sticky는 부모 요소 안에서만 붙으니, Root를 감싼 요소가 앱바 높이만 하면 함께 올라가요. 페이지 내용을 담은 요소 안에 바로 두세요.',
-    '<Appbar.Root hideOnScroll>은 아래로 스크롤한 만큼 점점 위로 밀려 사라지고, 어느 위치에서든 위로 올리면 바로 다시 나타나요. 창 스크롤과 가장 가까운 스크롤 상자를 모두 따라가요.',
-    '바 안에 키보드 포커스가 있거나 운영체제에서 동작 줄이기(prefers-reduced-motion)를 켰으면 hideOnScroll이어도 숨기지 않아요.',
-    'Title은 한 줄로 고정되고 넘치면 말줄임(...)으로 줄어들어요. Leading과 Actions는 줄어들지 않아요. 위 미리보기의 두 번째 앱바가 긴 제목 예예요.',
-    'Actions는 margin-left: auto라서 제목이 짧아도 항상 오른쪽 끝에 붙어요.',
-  ],
   propTables: [
     {
       title: 'Appbar.Root',

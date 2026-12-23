@@ -99,17 +99,6 @@ const ButtonExample = () => (
 export default ButtonExample;
 
 export const meta: PageMeta = {
-  usage: [
-    ...Object.entries(variantNotes).map(
-      ([name, note]) => `variant="${name}": ${note}`,
-    ),
-    ...Object.entries(sizeNotes).map(
-      ([name, note]) => `size="${name}": ${note}`,
-    ),
-    '비활성은 disabled prop으로 표현하며 opacity 0.5와 not-allowed 커서가 적용돼요. 로딩 상태 prop은 없어요.',
-    'button 요소의 나머지 속성(onClick, aria-label 등)은 그대로 전달돼요.',
-    '<a> 같은 다른 요소에 같은 모양을 입히려면 buttonClassName({ variant, size, className })으로 클래스를 만들어 써요.',
-  ],
   props: defineProps<ButtonProps>()([
     {
       name: 'variant',

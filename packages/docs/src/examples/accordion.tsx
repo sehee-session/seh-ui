@@ -72,14 +72,6 @@ const AccordionExample = () => (
 export default AccordionExample;
 
 export const meta: PageMeta = {
-  usage: [
-    '<Accordion.Root> 안에 <Accordion.Item value>를 두고, 각 Item 안에 <Accordion.Trigger>(눌러서 여닫는 제목)와 <Accordion.Panel>(내용)을 둬요. 열림 상태는 Item의 value 문자열 배열로 관리해요.',
-    'type="single"(기본)은 한 번에 하나만 열려서 다른 항목을 열면 앞의 항목이 닫히고, 열린 항목을 다시 누르면 닫혀요(전부 닫힌 상태가 가능). type="multiple"은 항목이 서로 독립적으로 열고 닫혀요.',
-    '열림 상태는 두 방식 중 하나로 관리해요. defaultValue(string[])만 주면 Accordion이 스스로 관리하고, value와 onValueChange를 함께 주면 바깥에서 제어해요. 타입이 둘을 섞어 쓰지 못하게 막아요. single에서도 값은 항상 배열이에요.',
-    'Trigger는 안에 헤딩(role="heading")을 감싸요. headingLevel로 1~6을 고르며 기본은 3이에요. 아코디언이 놓이는 곳의 헤딩 순서에 맞춰 주어야 해요.',
-    'Item이나 Trigger에 disabled를 주면 열 수 없고 방향키 이동에서 건너뛰어요. 닫힌 Panel은 hidden이지만 자식은 렌더링돼요.',
-    'Panel은 role="region"이고 Trigger의 글로 이름을 얻어요. 한 페이지에 Panel이 많을 때 같은 제목이 반복되면 이름이 같은 landmark가 중복돼요. 이 페이지의 미리보기도 한때 그랬어요. 위 미리보기는 두 아코디언의 제목을 서로 다르게 써서 피했어요.',
-  ],
   propTables: [
     {
       title: 'Accordion.Root',

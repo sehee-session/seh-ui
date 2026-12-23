@@ -4,6 +4,7 @@ import { beforeEach, expect, test } from 'vitest';
 
 import { App } from './app';
 import { meta } from './examples/switch';
+import { keyboardTable, openTab } from './page-test-utils';
 
 const open = () => {
   window.location.hash = '#/switch';
@@ -42,11 +43,7 @@ test('props 표의 이름이 컴포넌트 props와 같고 키보드 표에 Space
     'aria-label',
     'className',
   ]);
-  expect(names(screen.getByRole('table', { name: '키보드 동작' }))).toEqual([
-    'Tab',
-    'Space',
-    'Enter',
-  ]);
+  expect(names(keyboardTable())).toEqual(['Tab', 'Space', 'Enter']);
 });
 
 test('첫 스위치는 켜짐·꺼짐 글자가 상태를 따라 바뀐다', () => {
@@ -81,6 +78,7 @@ test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워
     ({ level }) => expect(['auto', 'manual', 'none']).toContain(level),
   );
   open();
+  openTab('접근성');
   expect(screen.getAllByText('미확인').length).toBeGreaterThan(0);
   expect(screen.getAllByText('직접 확인').length).toBeGreaterThan(0);
 });
