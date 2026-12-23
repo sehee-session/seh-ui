@@ -71,7 +71,7 @@ test('typography 페이지가 열리고 설계 결정과 접근성이 채워져 
   expect(
     screen.getAllByText(/as로 태그만 바꿀 수 있어서/).length,
   ).toBeGreaterThan(0);
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
 });
 
 test.each(['tokens', 'typography'])(

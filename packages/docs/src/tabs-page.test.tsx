@@ -25,7 +25,7 @@ test('tabs 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'tabs' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
   expect(screen.getAllByText(/자동 활성화 방식/)).not.toHaveLength(0);
 });
 

@@ -16,7 +16,7 @@ test('accordion 페이지가 라우팅으로 열리고 빈 칸이 없다', () =>
   expect(
     screen.getByRole('heading', { level: 1, name: 'accordion' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
 });
 
 test('props 표가 Root·Item·Trigger·Panel 순서로 있고 Root는 type 값과 제어 props를 적는다', () => {

@@ -13,7 +13,7 @@ test('table-of-contents 페이지가 라우팅으로 열리고 빈 칸이 없다
   expect(
     screen.getByRole('heading', { level: 1, name: 'table-of-contents' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
 });
 
 test('props 표가 컴포넌트 props 순서대로 있고 title 기본값을 적는다', () => {

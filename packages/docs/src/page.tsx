@@ -139,7 +139,7 @@ export const Page = ({ name, Example, source, meta }: PageProps) => (
             ))}
           </ul>
         ) : (
-          <p className="docs-empty">아직 작성하지 않았습니다.</p>
+          <p className="docs-empty">아직 작성하지 않았어요.</p>
         )}
       </section>
 
@@ -166,7 +166,7 @@ export const Page = ({ name, Example, source, meta }: PageProps) => (
                   ))}
                 </ul>
               ) : (
-                <p className="docs-empty">아직 작성하지 않았습니다.</p>
+                <p className="docs-empty">아직 작성하지 않았어요.</p>
               )}
             </div>
           );

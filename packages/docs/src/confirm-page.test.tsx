@@ -63,8 +63,8 @@ test('confirm 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'confirm' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
-  expect(screen.getAllByText(/세 가지 방법으로 엽니다/)).not.toHaveLength(0);
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
+  expect(screen.getAllByText(/세 가지 방법으로 열어요/)).not.toHaveLength(0);
 });
 
 test('Confirm과 confirm.open의 props 표, 키보드 동작 표가 있다', () => {
@@ -131,7 +131,7 @@ test('Escape는 취소와 같아 닫고 confirm.open의 결과는 false다', asy
     fireEvent.keyDown(alertDialog(), { key: 'Escape' });
   });
   expect(screen.queryByRole('alertdialog', { hidden: true })).toBeNull();
-  expect(screen.getByText('발행을 취소했습니다.')).toBeInTheDocument();
+  expect(screen.getByText('발행을 취소했어요.')).toBeInTheDocument();
 });
 
 test('cancel 이벤트도 막고 취소로 처리한다', () => {
@@ -166,7 +166,7 @@ test('확인하면 처리 중에는 버튼이 비활성이고 Escape가 닫지 �
     await vi.advanceTimersByTimeAsync(1000);
   });
   expect(screen.queryByRole('alertdialog', { hidden: true })).toBeNull();
-  expect(screen.getByText('삭제했습니다.')).toBeInTheDocument();
+  expect(screen.getByText('삭제했어요.')).toBeInTheDocument();
 });
 
 test('confirm.open은 확인하면 true로 끝난다', async () => {
@@ -177,7 +177,7 @@ test('confirm.open은 확인하면 true로 끝난다', async () => {
   await act(async () => {
     await vi.advanceTimersByTimeAsync(1000);
   });
-  expect(screen.getByText('발행했습니다.')).toBeInTheDocument();
+  expect(screen.getByText('발행했어요.')).toBeInTheDocument();
 });
 
 test('접근성 항목마다 확인 수준이 있고 세 영역이 모두 채워져 있다', () => {

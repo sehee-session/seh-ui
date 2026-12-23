@@ -19,7 +19,7 @@ test('input 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'input' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
   expect(screen.getAllByText(/border와 underline 두 변형/)).not.toHaveLength(0);
 });
 
@@ -56,7 +56,7 @@ test('미리보기에 오류·비활성 입력창과 Field로 연결된 입력�
   const field = within(preview).getByRole('textbox', { name: '이메일 (오류)' });
   expect(field).toBeInvalid();
   expect(field).toHaveAccessibleDescription(
-    '로그인에 쓰는 주소입니다. 올바른 주소가 아닙니다.',
+    '로그인에 쓰는 주소예요. 올바른 주소가 아니에요.',
   );
   expect(
     within(preview).getByRole('textbox', { name: '이메일 (비활성)' }),

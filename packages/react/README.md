@@ -1,6 +1,6 @@
 # @seh-ui/react
 
-seh-ui의 React 컴포넌트입니다.
+seh-ui의 React 컴포넌트예요.
 
 ## 설치
 
@@ -8,11 +8,11 @@ seh-ui의 React 컴포넌트입니다.
 pnpm add @seh-ui/react react react-dom
 ```
 
-React 19 이상이 필요합니다.
+React 19 이상이 필요해요.
 
 ## 스타일 불러오기
 
-앱 진입점에서 CSS 두 개를 한 번 import합니다. 빠지면 컴포넌트가 스타일 없이 나옵니다.
+앱 진입점에서 CSS 두 개를 한 번 import해요. 빠지면 컴포넌트가 스타일 없이 나와요.
 
 ```tsx
 import '@seh-ui/react/styles.css';
@@ -24,7 +24,7 @@ import '@seh-ui/react/global.css';
 | `styles.css` | 컴포넌트 스타일과 색, 크기 같은 CSS 변수 |
 | `global.css` | 리셋과 제목, 본문 기본 스타일            |
 
-`global.css`가 필요 없다면 `styles.css`만 불러도 됩니다.
+`global.css`가 필요 없다면 `styles.css`만 불러도 돼요.
 
 ## 사용
 
@@ -41,11 +41,11 @@ export const Example = () => (
 );
 ```
 
-`Button`의 `variant`는 `primary`, `secondary`, `ghost`, `icon`, `danger`입니다.
+`Button`의 `variant`는 `primary`, `secondary`, `ghost`, `icon`, `danger`예요.
 
 ### 토스트와 확인 창
 
-`ToastProvider`와 `ConfirmProvider`를 앱에 한 번 넣어 두면 어디서든 함수로 호출할 수 있습니다.
+`ToastProvider`와 `ConfirmProvider`를 앱에 한 번 넣어 두면 어디서든 함수로 호출할 수 있어요.
 
 ```tsx
 import { ConfirmProvider, ToastProvider, confirm, toast } from '@seh-ui/react';
@@ -71,9 +71,9 @@ const remove = async () => {
 
 ## 라이트·다크 모드
 
-`<html>`에 `data-theme="light"` 또는 `data-theme="dark"`를 붙이면 그 모드로 고정됩니다. 붙이지 않으면 기기 설정을 따릅니다.
+`<html>`에 `data-theme="light"` 또는 `data-theme="dark"`를 붙이면 그 모드로 고정돼요. 붙이지 않으면 기기 설정을 따라요.
 
-`ColorModeToggle`은 상태를 직접 관리하지 않으니, 선택한 값을 저장하고 `data-theme`에 반영하는 코드는 앱에서 작성합니다.
+`ColorModeToggle`은 상태를 직접 관리하지 않으니, 선택한 값을 저장하고 `data-theme`에 반영하는 코드는 앱에서 작성해요.
 
 ```tsx
 import { ColorModeToggle, type ColorMode } from '@seh-ui/react';
@@ -98,7 +98,7 @@ export const Toggle = () => {
 
 ## CSS 변수와 토큰
 
-`vars`로 색, 간격 같은 토큰을 CSS 변수로 쓸 수 있습니다.
+`vars`로 색, 간격 같은 토큰을 CSS 변수로 쓸 수 있어요.
 
 ```tsx
 import { vars } from '@seh-ui/react';

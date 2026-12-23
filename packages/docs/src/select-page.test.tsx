@@ -38,7 +38,7 @@ test('select 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'select' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
   expect(screen.getAllByText(/role="combobox"인 button/)).not.toHaveLength(0);
 });
 
@@ -91,7 +91,7 @@ test('키보드 동작 표의 열림 상태 이동은 실제 동작과 같다: �
   const table = screen.getByRole('table', { name: '키보드 동작' });
   expect(
     within(table).getByRole('row', { name: /^ArrowDown, ArrowUp \(열림\)/ }),
-  ).toHaveTextContent('끝에서 멈춥니다');
+  ).toHaveTextContent('끝에서 멈춰요');
 
   const button = trigger('과일');
   press(button, 'ArrowDown');

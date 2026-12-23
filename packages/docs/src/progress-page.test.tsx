@@ -25,8 +25,8 @@ test('progress 페이지가 라우팅으로 열리고 빈 칸이 없다', () => 
   expect(
     screen.getByRole('heading', { level: 1, name: 'progress' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
-  expect(screen.getAllByText(/불확정 상태입니다/)).not.toHaveLength(0);
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
+  expect(screen.getAllByText(/불확정 상태예요/)).not.toHaveLength(0);
 });
 
 test('props 표가 Progress의 props를 순서대로 적고 size는 값을 적는다', () => {

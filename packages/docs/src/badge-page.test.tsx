@@ -24,8 +24,8 @@ test('badge 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'badge' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
-  expect(screen.getAllByText(/눌리지 않는 표시입니다/)).not.toHaveLength(0);
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
+  expect(screen.getAllByText(/눌리지 않는 표시예요/)).not.toHaveLength(0);
 });
 
 test('props 표가 Badge의 props를 순서대로 적고 variant·size는 값을 적는다', () => {

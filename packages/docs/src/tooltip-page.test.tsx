@@ -36,8 +36,8 @@ test('tooltip 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'tooltip' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
-  expect(screen.getAllByText(/트리거 하나를 감쌉니다/)).not.toHaveLength(0);
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
+  expect(screen.getAllByText(/트리거 하나를 감싸요/)).not.toHaveLength(0);
 });
 
 test('props 표와 키보드 동작 표가 있고 placement는 값을 적는다', () => {

@@ -33,9 +33,9 @@ test('toast 페이지가 라우팅으로 열리고 빈 칸이 없다', () => {
   expect(
     screen.getByRole('heading', { level: 1, name: 'toast' }),
   ).toBeInTheDocument();
-  expect(screen.queryByText('아직 작성하지 않았습니다.')).toBeNull();
+  expect(screen.queryByText('아직 작성하지 않았어요.')).toBeNull();
   expect(
-    screen.getAllByText(/ToastProvider \/>를 한 번 둡니다/),
+    screen.getAllByText(/ToastProvider \/>를 한 번 둬요/),
   ).not.toHaveLength(0);
 });
 
