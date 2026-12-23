@@ -1,5 +1,11 @@
 import { Appbar } from '@seh-ui/react';
-import { type ComponentType, useEffect, useRef, useState } from 'react';
+import {
+  type ComponentType,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 
 import { Home } from './home';
 import { useHashRoute } from './route';
@@ -27,7 +33,18 @@ const examples = Object.entries(modules).map(([path, module]) => ({
 
 const names = examples.map(({ name }) => name);
 
+const mobileQuery = '(max-width: 768px)';
+
+const subscribeMobile = (onChange: () => void) => {
+  const query = window.matchMedia?.(mobileQuery);
+  query?.addEventListener('change', onChange);
+  return () => query?.removeEventListener('change', onChange);
+};
+
+const getMobile = () => window.matchMedia?.(mobileQuery).matches ?? false;
+
 export const App = () => {
+  const mobile = useSyncExternalStore(subscribeMobile, getMobile);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const current = useHashRoute(names);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -88,7 +105,7 @@ export const App = () => {
       <Appbar.Root
         ref={header}
         className="docs-header"
-        hideOnScroll={!menuOpen}
+        hideOnScroll={mobile && !menuOpen}
       >
         <button
           ref={menuButton}
