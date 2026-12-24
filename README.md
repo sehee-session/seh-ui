@@ -35,7 +35,7 @@ pnpm dev
 | `pnpm test`      | 테스트                             |
 | `pnpm format`    | Prettier로 포맷                    |
 
-코드 스타일, 브랜치, 커밋 규칙은 [CLAUDE.md](CLAUDE.md)를 봐 주세요.
+코드 스타일, 브랜치, 커밋 규칙은 [AGENTS.md](AGENTS.md)를 봐 주세요.
 
 ## 라이선스
 
